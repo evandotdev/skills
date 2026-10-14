@@ -20,10 +20,8 @@ npx skills add .
 
 ## Skills
 
-| Skill                                             | For                                                                   |
-| ------------------------------------------------- | --------------------------------------------------------------------- |
-| [`/commit`](skills/commit/SKILL.md)               | Create a Conventional Commits-style git commit. User-invoked only.    |
-| [`/cook`](skills/cook/SKILL.md)                   | Pick a recipe from `skills/cook/recipes/` and run its steps in order. |
-| [`/new-skill`](skills/new-skill/SKILL.md)         | Create a new skill in `skills/`.                                      |
-| [`/setup`](skills/setup/SKILL.md)                 | Install these skills into the current project. User-invoked only.     |
-| [`/example-skill`](skills/example-skill/SKILL.md) | Placeholder. Replace or delete.                                       |
+| Skill                               | For                                                                   |
+| ----------------------------------- | --------------------------------------------------------------------- |
+| [`/commit`](skills/commit/SKILL.md) | Create a Conventional Commits-style git commit.                       |
+| [`/cook`](skills/cook/SKILL.md)     | Pick a recipe from `skills/cook/recipes/` and run its steps in order. |
+| [`/setup`](skills/setup/SKILL.md)   | Install these skills into the current project.                        |
