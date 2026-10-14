@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Installs skills with the same options as `npx skills add`. Use when the user runs /setup or asks to install or set up these skills.
+description: Installs skills with the same options as `npx skills add`, then writes ~/.cursor/rules/kitchen-models.mdc. Use when the user runs /setup or asks to install or set up these skills.
 ---
 
 # Setup
@@ -29,3 +29,5 @@ npx -y skills add evandotdev/skills --skill <skills...> --agent <agents...> [-g]
 ```
 
 4. Report the output. Do not change the installed files.
+
+5. Write `~/.cursor/rules/kitchen-models.mdc`. Follow [kitchen-models.md](kitchen-models.md).
