@@ -8,6 +8,10 @@ description: Routes a task to one of the user's recipes and runs it. Use when th
 Pick one recipe from this folder (`skills/cook/recipes/` from repository root or `recipes/` in this folder).
 Run it.
 
+## Non-negotiables
+
+The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.
+
 ## Steps
 
 1. Read only the first line of each recipe: `grep -H -m 1 '' recipes/*.md`.
@@ -17,7 +21,7 @@ Run it.
 - If no recipe matches, or more than one matches, do not guess. Ask the user.
 
 3. Tell the user which recipe you picked.
-4. Read the picked recipe in full. Create a todo list. Copy the recipe's steps into it verbatim, in order.
+4. Read the picked recipe in full. Open the todo list per Recipes.
 5. Run each step in order:
 
 - Step names a skill (`/skill-name`): read that skill's `SKILL.md` and follow it. If the skill is not installed, stop and tell the user.
@@ -25,3 +29,13 @@ Run it.
 - Step fails: stop and report the failure. Do not skip to the next step.
 
 6. Report what each step did. If the recipe ends with a `**Reply:**` line, the report must contain every item it names.
+
+# Recipes
+
+Open a todolist whose first items are the matched recipe's steps, copied in verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line skip: <reason>. Match the task to a recipe in recipes/ and open its full steps at recipes/<title>.md, with the title in kebab case, hyphens kept and other punctuation dropped. Copy its steps in verbatim.
+
+# Principles
+
+Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the principle-<title> skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
+
+- **Smallest Change**: when editing code, evaluating diff size, or tempted to add abstractions, layers, or options.
