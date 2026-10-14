@@ -33,16 +33,16 @@ Create a git commit for the current changes using a concise Conventional Commits
 
 ```bash
 git log --pretty=format:%s \
-   | grep -Ei '^(feat|fix|build|chore|ci|docs|style|refactor|perf|test|revert)(\([^()]+\))?(!)?: ' \
-   | sed -nE 's/^[^()]*\(([^()]+)\)(!)?: .*/\1/p' \
-   | tr '[:upper:]' '[:lower:]' \
-   | tr ',' '\n' \
-   | sed -E 's/^[[:space:]]+|[[:space:]]+$//g' \
-   | sed '/^$/d' \
-   | sort \
-   | uniq -c \
-   | sort -nr \
-   | head -n 50
+| grep -Ei '^(feat|fix|build|chore|ci|docs|style|refactor|perf|test|revert)(\([^()]+\))?(!)?: ' \
+| sed -nE 's/^[^()]*\(([^()]+)\)(!)?: .*/\1/p' \
+| tr '[:upper:]' '[:lower:]' \
+| tr ',' '\n' \
+| sed -E 's/^[[:space:]]+|[[:space:]]+$//g' \
+| sed '/^$/d' \
+| sort \
+| uniq -c \
+| sort -nr \
+| head -n 50
 ```
 
 5. If there are ambiguous extra files, ask the user for clarification before committing.
