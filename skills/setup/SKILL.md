@@ -1,6 +1,6 @@
 ---
 name: setup
-description: <TODO>
+description: Installs skills with the same options as `npx skills add`. Use when the user runs /setup or asks to install or set up these skills.
 ---
 
 # Setup
