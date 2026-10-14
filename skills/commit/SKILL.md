@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Creates a git commit. Use when making git commits, writing a commit message, or when the user asks to commit.
+description: Creates a CC style git commit, use when making git commits, writing a commit message, or when the user asks to commit.
 ---
 
 ## Format
