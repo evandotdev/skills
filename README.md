@@ -20,8 +20,8 @@ npx skills add .
 
 ## Skills
 
-| Skill                               | For                                                                   |
-| ----------------------------------- | --------------------------------------------------------------------- |
-| [`/commit`](skills/commit/SKILL.md) | Create a Conventional Commits-style git commit.                       |
-| [`/cook`](skills/cook/SKILL.md)     | Pick a recipe from `skills/cook/recipes/` and run its steps in order. |
-| [`/setup`](skills/setup/SKILL.md)   | Install these skills into the current project.                        |
+| Skill                               | For                                                                    |
+| ----------------------------------- | ---------------------------------------------------------------------- |
+| [`/commit`](skills/commit/SKILL.md) | Create a Conventional Commits-style git commit.                        |
+| [`/cook`](skills/cook/SKILL.md)     | Pick a recipe from `skills/cook/recipes/` and run its steps in order.  |
+| [`/setup`](skills/setup/SKILL.md)   | Install these skills, then write `~/.cursor/rules/kitchen-models.mdc`. |
