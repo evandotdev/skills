@@ -1,14 +1,19 @@
 # Authoring or modifying a skill
 
 1. Use `create-skill` skill in Cursor (built-in), or `skill-creator` skill in Claude Code (built-in).
-2. Validate the skill frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.
-3. Validate `SKILL.md` length. Count non-empty lines, excluding frontmatter:
+2. Validation:
+
+- frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.
+- `SKILL.md` length. If file exceeds 50 lines, move detail into reference files linked one level deep from `SKILL.md`, then count again.
 
 ```bash
+# count non-empty lines incl frontmatter
 awk '/^---$/ { fm++; next } fm < 2 { next } NF { count++ } END { print count+0 }' SKILL.md
+# to excl frontmatter
+grep -c '.' <file>
 ```
 
-For files without frontmatter, use `grep -c '.' <file>`. If `SKILL.md` exceeds 50 lines, move detail into reference files linked one level deep from `SKILL.md`, then count again.
+- language force. Use directive & imperative language. Keep advisory language only for a default the agent may override, and state the override condition.
 
 **When in doubt, delete. Keep only text that changes a decision, link to other skills instead of repeating them, and propose a new skill when a workflow keeps coming up.**
 
