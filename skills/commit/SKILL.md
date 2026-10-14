@@ -1,9 +1,7 @@
 ---
 name: commit
-description: Creates a Conventional Commits-style git commit from the current changes. Use when making git commits, writing a commit message, or when the user asks to commit.
+description: Creates a git commit. Use when making git commits, writing a commit message, or when the user asks to commit.
 ---
-
-Create a git commit for the current changes using a concise Conventional Commits-style subject.
 
 ## Format
 
@@ -12,17 +10,17 @@ Create a git commit for the current changes using a concise Conventional Commits
 ```
 
 - `type` (required): fix, feat, build, chore, ci, docs, style, refactor, perf, test
-- `scope` (optional): prefer existing scope from step 4
+- `scope` (optional): use an existing scope from step 4 if one fits
 - `description` (required): imperative, <= 72 chars, no trailing period
 
 ## Notes
 
 - Imperative present tense.
-- No body. If body is needed, the commit is too large and should be split into smaller ones.
+- No body. If a body is needed, the commit is too large: split it into smaller commits.
 - No breaking-change markers, footers, or `Signed-off-by`.
 - Commit only; no push.
 - Unsure if file belongs? Ask user.
-- Prefer small, narrow-scope commits.
+- Split changes into small, narrow-scope commits.
 
 ## Steps
 
