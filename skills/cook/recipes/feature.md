@@ -1,21 +1,16 @@
 # Feature
 
-1. `/how` over the affected subsystem
+1. **Understand.** Write the acceptance criteria and what is out of scope. If a product decision is unclear, ask the user with `AskQuestion` before Design.
+2. **Explore.** `/how` over the affected subsystem, the patterns it already uses, and the tests around it.
+3. **Design.** Name the data shape, then decide which modules and layers change and how they interact. Use `/principle-domain-modeling` and `/ubiquitous-language`. If the choice is not clear, compare 2 or 3 options, score each 1-10 on domain fit, diff size, and risk, and pick the highest.
+4. **Foundations.** Refactor or delete code so the feature fits as if the design was there from the start. Do not keep backwards compatibility unless the user asks. Commit this before new behavior. `/principle-write-less-code`, `/commit`
+5. **Plan.** Split the work into small units in the todo list. Mark what must happen first and what can run in parallel. Finish a unit that others depend on before you delegate them.
+6. **Implement.** Spawn one `generalPurpose` subagent per unit. Give it file paths to the design and its files, its success criteria, and the principle skills to read. Each subagent follows local patterns and checks inputs only at system boundaries. `/principle-write-less-code`, `/principle-single-source-of-truth`
+7. **Test.** Test behavior as callers see it: unit tests, plus integration tests where code crosses a boundary.
+8. **Verify against the real thing.** Run the feature and read the actual output. UX/UI: use Cursor's built-in browser. CLI or API: run it and read the response. Type checks, lint, and tests alone are not proof. On failure, fix and repeat steps 7-8. Continue only when both pass.
+9. **Clean up.** Delete dead code, debug output, and comments that only explain what the code does. `/principle-write-less-code`, `/principle-single-source-of-truth`
+10. **Commit.** Small, ordered commits. Each leaves the codebase working. `/commit`
+11. **Open a PR.** State what changed, why, how you verified it, and open decisions.
+12. **Review and CI.** Fix review comments and CI failures. Ask the user for permission to merge.
 
----
-
-1. **Understand the request.** Write down the user problem, what counts as done (acceptance criteria), and what is out of scope. Ask about product decisions that are unclear.
-1. **Read the existing code.** Find the subsystem the feature touches, the patterns it already uses, the code that calls it, and the tests around it.
-1. **Design.** Name the data shape first. Then decide which modules and layers change and how they connect. Compare 2 or 3 options when the choice is not clear. `/principle-domain-modeling`, `/ubiquitous-language`
-1. **Plan the work.** Split it into small units that you can check one by one. Decide what must happen first and what can run in parallel.
-1. **Prepare the codebase, if needed.** Refactor or delete code so the feature fits cleanly. Keep this in its own commits, separate from the new behavior. `/principle-write-less-code`
-1. **Implement each unit.** Make the smallest change, follow the local patterns, and check inputs only at system boundaries. `/principle-write-less-code`
-1. **Test.** Test behavior from the caller's side: unit tests, plus integration tests where the code crosses a boundary.
-1. **Verify against the real thing.** Run the feature and look at the actual output or UI. Type checks, lint, and the test suite are not enough on their own.
-1. **Clean up.** Remove dead code, debug output, and comments that only explain what the code does. `/principle-write-less-code`
-1. **Commit in small, ordered commits.** Each commit should leave the codebase in a working state. `/commit`
-1. **Open a PR.** Explain what changed, why, how you verified it, and any open decisions.
-1. **Handle review and CI**, then merge.
-1. **After release,** watch the logs and metrics.
-
-**Reply:** what you built, the data shape chosen and why, verification evidence, open decisions.
+**Reply:** what you built, key design decisions, the data shape chosen and why, verification evidence, open decisions.
