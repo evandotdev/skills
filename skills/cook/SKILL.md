@@ -38,4 +38,6 @@ Open a todolist whose first items are the matched recipe's steps, copied in verb
 
 Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the principle-<title> skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
 
-- **Smallest Change**: when editing code, evaluating diff size, or tempted to add abstractions, layers, or options.
+- **Domain Modeling**: before writing logic, when choosing core types and data structures.
+- **Single Source of Truth**: when the same choice, value, or rule appears in more than one place, or when you brief a subagent.
+- **Write Less Code**: when editing code, evaluating diff size, or tempted to add abstractions, layers, or options.
