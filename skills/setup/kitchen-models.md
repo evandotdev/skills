@@ -10,7 +10,9 @@ Enumerate the model slugs you can pass to a `Task` subagent in this session. If 
 
 ### 2. Load current state
 
-Collect names. Recipes: file stems of `skills/cook/recipes/*.md`, else `.agents/skills/cook/recipes/*.md`, else `~/.agents/skills/cook/recipes/*.md`. Skills: frontmatter `name` of each `*/SKILL.md` in the parent of `cook/recipes`. Skip `cook` and `setup`. If a recipe and a skill share a name, label the recipe `recipe <name>`.
+Collect names. Recipes: file stems of `skills/cook/recipes/*.md`, else `.agents/skills/cook/recipes/*.md`, else `~/.agents/skills/cook/recipes/*.md`. Skills: frontmatter `name` of each `*/SKILL.md` in the parent of `cook/recipes`. Skip `/cook` and `/setup`. If a recipe and a skill share a name, label the recipe `recipe <name>`.
+
+Collect named roles. Search each skill's `SKILL.md` and its reference files for lines that mention `kitchen-models.mdc`. Each mention of the form ``the `<role>` line`` names a role, for example `how explorer` and `how explainer` in the `/how` skill. Add each role as a name, in file order. A skill with roles uses its role names instead of its own name.
 
 Set defaults. A skill defaults to the value of its `Default Model:` line in `SKILL.md`. A skill with no such line, and every recipe, defaults to `inherit-parent`. If `~/.cursor/rules/kitchen-models.mdc` exists, read its `# budget` line and its values as the current choices. Drop any line whose name was not collected.
 
@@ -44,7 +46,8 @@ alwaysApply: true
 # budget: medium (high)
 
 commit: cursor-grok-4.6-high-fast
-setup: claude-sonnet-5-5-medium
+how explorer: cursor-grok-4.6-high-fast
+how explainer: claude-sonnet-5-5-medium
 ```
 
 ### 6. Confirm
