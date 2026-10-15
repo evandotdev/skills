@@ -1,5 +1,14 @@
 - Keep all responses brief and concise. No filler words.
 
+# COMMIT SCOPE GUIDELINES
+Add as needed if scope doesn't match below
+
+- `skill`: skills and recipes in general (`/cook`, recipes, skill authoring).
+- `principle`: `principle-*` skills.
+- `domain`: domain language (`/ubiquitous-language`).
+- `git`: git workflow skills (`/commit`).
+- `build`: repo setup and install (`/setup`).
+
 # SKILL GUIDELINES
 
 - Skill must exist only inside of `skills/`
