@@ -9,6 +9,7 @@ Add as needed if scope doesn't match below
 - `domain`: domain language (`/ubiquitous-language`).
 - `git`: git workflow skills (`/commit`).
 - `build`: repo setup and install (`/setup`).
+- `wip`: skills and recipes still in progress.
 
 # SKILL GUIDELINES
 
