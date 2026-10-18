@@ -15,7 +15,7 @@ grep -c '.' <file>
 
 - language force. Use directive & imperative language. Keep advisory language only for a default the agent may override, and state the override condition.
 
-3. In `SKILL.md` optionally add a `Default Model: ` if user specifies during skill create/edit, do not add this field if no default was specified.
+3. If the user specifies a default model during skill create/edit, add the name and model to the defaults table in `skills/setup/kitchen-models.md`. Do not add a row if no default was specified.
 
 **When in doubt, delete. Keep only text that changes a decision, link to other skills instead of repeating them, and propose a new skill when a workflow keeps coming up.**
 
