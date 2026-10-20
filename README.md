@@ -4,6 +4,11 @@
 
 [Mattpocock's skills](https://github.com/mattpocock/skills) and [Poteto's pstack](https://github.com/cursor/plugins/tree/main/pstack) were too good, but I didn't understand a lot of it so just building my own after tinkering a lot of this stuff when I used to use Pi.
 
+# Tech Stack / Tools I Use
+- This repository's skills
+- Cursor Pro+, mainly on Grok 4.6 High
+- Claude Code, mainly for Opus 5.5 Low
+
 ## Layout
 
 - `skills/` -> modular, repeatable steps that recipes can call.
