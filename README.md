@@ -33,6 +33,7 @@ npx skills add .
 | [`/principle-write-less-code`](skills/principle-write-less-code/SKILL.md)               | Make the smallest coherent change that solves the problem.                                      |
 | [`/reddit-market-research`](skills/reddit-market-research/SKILL.md)                     | Collect Reddit pain points, products, and pricing with an authenticated browser.                |
 | [`/resolve-merge-conflicts`](skills/resolve-merge-conflicts/SKILL.md)                   | Resolve git merge conflicts by keeping both sides' intent, then verify.                         |
+| [`/submit-indexnow`](skills/submit-indexnow/SKILL.md)                                   | Submit changed URLs to IndexNow and check receipt in Bing Webmaster Tools.                      |
 | [`/setup`](skills/setup/SKILL.md)                                                       | Install these skills, then write `~/.cursor/rules/kitchen-models.mdc`.                          |
 | [`/ubiquitous-language`](skills/ubiquitous-language/SKILL.md)                           | Keep domain terms consistent by documenting them in `CONTEXT.md`.                               |
 
