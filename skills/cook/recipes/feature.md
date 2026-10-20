@@ -7,7 +7,7 @@
 5. **Plan.** Split the work into small units in the todo list. Mark what must happen first and what can run in parallel. Finish a unit that others depend on before you delegate them.
 6. **Implement.** Spawn one `generalPurpose` subagent per unit. Give it file paths to the design and its files, its success criteria, and the principle skills to read. Each subagent follows local patterns and checks inputs only at system boundaries. `/principle-write-less-code`, `/principle-single-source-of-truth`
 7. **Test.** Test behavior as callers see it: unit tests, plus integration tests where code crosses a boundary.
-8. **Verify against the real thing.** Run the feature and read the actual output. UX/UI: use Cursor's built-in browser. CLI or API: run it and read the response. Type checks, lint, and tests alone are not proof. On failure, fix and repeat steps 7-8. Continue only when both pass.
+8. **Verify against the real thing.** Run the feature and read the actual output. UX/UI: use the harness's built-in browser (Cursor browser, or Claude Code's browser pane / Claude in Chrome). CLI or API: run it and read the response. Type checks, lint, and tests alone are not proof. On failure, fix and repeat steps 7-8. Continue only when both pass.
 9. **Clean up.** Delete dead code, debug output, and comments that only explain what the code does. `/principle-write-less-code`, `/principle-single-source-of-truth`
 10. **Commit.** Small, ordered commits. Each leaves the codebase working. `/commit`
 11. **Open a PR.** State what changed, why, how you verified it, and open decisions.

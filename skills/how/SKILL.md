@@ -19,19 +19,20 @@ When in doubt, take the simple path. If the scope is ambiguous, state your inter
 # Explorer (Complex Only)
 
 Use decomposition (split complex question into focused subquestions) and/or expansion (rewording/enriching question with related concepts) where fit, but you must not change semantics.
-For each of the questions, spawn a new Explore subagent (Cursor's built-in)
+For each of the questions, spawn a new built-in Explore subagent (Cursor: `subagent_type: explore`, `readonly: true`; Claude Code: `subagent_type: Explore`).
 Build each prompt from [references/explorer-prompt.md](references/explorer-prompt.md).
 
 - Use 2-4 subquestions. Each covers a distinct slice with no overlap.
-- Spawn every explorer in one message so they run in parallel. Use `subagent_type: explore` and `readonly: true`.
+- Spawn every explorer in one message so they run in parallel.
 - Set `model` to the `how explorer` line in `~/.cursor/rules/kitchen-models.mdc`. With no line, inherit model from parent chat.
+- Claude Code also reads `~/.cursor/rules/kitchen-models.mdc`. Pass the slug's family (`opus`, `sonnet`, `haiku`) as `model`; for a non-Claude slug, inherit.
 - Wait for every explorer to return before the Explainer step.
 
 # Explainer
 
 Build the prompt from [references/explainer-prompt.md](references/explainer-prompt.md).
 
-- Spawn one subagent with `subagent_type: generalPurpose` and `readonly: true`.
+- Spawn one read-only general-purpose subagent (Cursor: `subagent_type: generalPurpose`, `readonly: true`; Claude Code: `subagent_type: general-purpose`, told not to edit files).
 - Set `model` to the `how explainer` line in `~/.cursor/rules/kitchen-models.mdc`. With no line, inherit model from parent chat.
 - Simple path: delete the Explorer findings section from the prompt.
 - Complex path: paste every explorer's output into `{explorer_findings}` unchanged.

@@ -1,12 +1,12 @@
 # Write kitchen-models.mdc
 
-Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the model per recipe and per skill.
+Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the model per recipe and per skill. It is the single model config for every harness: Claude Code skills read the same file.
 
 ## Steps
 
 ### 1. Detect available models
 
-Enumerate the model slugs you can pass to a `Task` subagent in this session. If you cannot detect any, ask the user to paste the slugs they have access to. Never write a real slug you have not confirmed is available. `inherit-parent` is always valid and is the default. Never write `inherit-parent` in `~/.cursor/rules/kitchen-models.mdc`. A name with no line uses it.
+Enumerate the model slugs you can pass to a subagent in this session. If you cannot detect any, ask the user to paste the slugs they have access to. Never write a real slug you have not confirmed is available. `inherit-parent` is always valid and is the default. Never write `inherit-parent` in `~/.cursor/rules/kitchen-models.mdc`. A name with no line uses it.
 
 ### 2. Load current state
 
@@ -35,7 +35,7 @@ Set defaults. Each name defaults to its value in the table below. A name not in 
 
 ### 3. Budget, map, and confirm
 
-**(a) Ask for a budget.** Use AskQuestion. Offer these five options with these exact labels, and name the current budget when the rule records one. With no rule, say that `defaults` is the default.
+**(a) Ask for a budget.** Ask with AskQuestion (Cursor) or AskUserQuestion (Claude Code). Offer these five options with these exact labels, and name the current budget when the rule records one. With no rule, say that `defaults` is the default.
 
 - `defaults — keep suggested reasoning`
 - `unlimited — max reasoning`
@@ -45,7 +45,7 @@ Set defaults. Each name defaults to its value in the table below. A name not in 
 
 **(b) Apply it.** `defaults` changes no slug. `unlimited`, `large`, `medium`, and `small` set the reasoning token of every real slug to `max`, `xhigh`, `high`, or `medium`. The reasoning token is the last token, or the one before a trailing `fast`, on the ladder `max` > `xhigh` > `high` > `medium` > `low`. If the result is not a detected slug, use the same family's detected slug with the highest reasoning at or below the target, else mark the name as needing a choice. `inherit-parent` does not change.
 
-**(c) Show the names and confirm.** Show every name with its value, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped. Use AskQuestion to ask whether to accept as-is or change specific names. Offer the detected slugs plus `inherit-parent`.
+**(c) Show the names and confirm.** Show every name with its value, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped. Ask with AskQuestion (Cursor) or AskUserQuestion (Claude Code) to ask whether to accept as-is or change specific names. Offer the detected slugs plus `inherit-parent`.
 
 ### 4. Validate
 
