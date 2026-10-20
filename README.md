@@ -11,7 +11,7 @@
 
 ## Layout
 
-- `skills/` -> modular, repeatable steps that recipes can call.
+- `skills/<name>/` or `skills/<group>/<name>/` -> modular, repeatable steps that recipes can call. Slash command is `/<name>`.
 - `skills/cook/recipes/` -> workflows to achieve X. Run with `/cook`.
 
 ## Install
@@ -36,14 +36,16 @@ npx skills add .
 | [`/principle-domain-modeling`](skills/principle-domain-modeling/SKILL.md)               | Model the domain with Domain-Driven Design building blocks.                                     |
 | [`/principle-single-source-of-truth`](skills/principle-single-source-of-truth/SKILL.md) | Keep each choice, value, or rule in one place and derive the rest.                              |
 | [`/principle-write-less-code`](skills/principle-write-less-code/SKILL.md)               | Make the smallest coherent change that solves the problem.                                      |
-| [`/reddit-market-research`](skills/reddit-market-research/SKILL.md)                     | Collect Reddit pain points, products, and pricing with an authenticated browser.                |
 | [`/resolve-merge-conflicts`](skills/resolve-merge-conflicts/SKILL.md)                   | Resolve git merge conflicts by keeping both sides' intent, then verify.                         |
-| [`/submit-indexnow`](skills/submit-indexnow/SKILL.md)                                   | Submit changed URLs to IndexNow and check receipt in Bing Webmaster Tools.                      |
 | [`/setup`](skills/setup/SKILL.md)                                                       | Install these skills, then write `~/.cursor/rules/kitchen-models.mdc`.                          |
 | [`/ubiquitous-language`](skills/ubiquitous-language/SKILL.md)                           | Keep domain terms consistent by documenting them in `CONTEXT.md`.                               |
+
+### Sales
+
+| Skill                                                                                            | For                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| [`/submit-indexnow`](skills/sales/submit-indexnow/SKILL.md)                                      | Submit changed URLs to IndexNow and check receipt in Bing Webmaster Tools.               |
 
 ## Credits
 
 `/create-verification-skill` and `/maintain-verification-skill` are copied from [pstack](https://github.com/cursor/plugins/tree/main/pstack), MIT License, Copyright (c) 2026 Lauren Tan. See the `LICENSE` file in each skill folder.
-
-`/reddit-market-research` is ported from [evandotdev/matt-skills](https://github.com/evandotdev/matt-skills) (`skills/in-progress/reddit-market-research`).

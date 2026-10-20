@@ -14,7 +14,9 @@ Add as needed if scope doesn't match below
 # SKILL GUIDELINES
 
 - Skill must exist only inside of `skills/`
-- Skills in `skills/` must be listed in the top level README.md under the `skills` heading, and must be linked to the SKILL.md
+- Path is `skills/<name>/SKILL.md` or `skills/<group>/<name>/SKILL.md`. One group level only. Group folders have no `SKILL.md`.
+- Frontmatter `name` matches the leaf directory. Slash command is `/<name>` in Cursor and Claude Code.
+- Skills in `skills/` must be listed in the top level README.md under the `skills` heading, grouped by folder, and must be linked to the SKILL.md
 
 # RECIPE GUIDELINES
 

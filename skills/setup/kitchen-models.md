@@ -10,7 +10,7 @@ Enumerate the model slugs you can pass to a subagent in this session. If you can
 
 ### 2. Load current state
 
-Collect names. Recipes: file stems of `skills/cook/recipes/*.md`, else `.agents/skills/cook/recipes/*.md`, else `~/.agents/skills/cook/recipes/*.md`. Skills: frontmatter `name` of each `*/SKILL.md` in the parent of `cook/recipes`. Skip `/cook` and `/setup`. If a recipe and a skill share a name, label the recipe `recipe <name>`.
+Collect names. Recipes: file stems of `skills/cook/recipes/*.md`, else `.agents/skills/cook/recipes/*.md`, else `~/.agents/skills/cook/recipes/*.md`. Skills: frontmatter `name` of each `skills/<name>/SKILL.md` and `skills/<group>/<name>/SKILL.md` (same fallbacks under `.agents/skills/` and `~/.agents/skills/`). Skip `/cook` and `/setup`. If a recipe and a skill share a name, label the recipe `recipe <name>`.
 
 Collect named roles. Search each skill's `SKILL.md` and its reference files for lines that mention `kitchen-models.mdc`. Each mention of the form ``the `<role>` line`` names a role, for example `how explorer` and `how explainer` in the `/how` skill. Add each role as a name, in file order. A skill with roles uses its role names instead of its own name.
 
@@ -53,7 +53,7 @@ Every real slug written must be in the detected set. If one is not available, st
 
 ### 5. Write the rule
 
-Overwrite the whole file so re-runs stay idempotent. Write a line only for a name with a real slug. Write recipes first, then skills, each in file order. Shape:
+Overwrite the whole file so re-runs stay idempotent. Write a line only for a name with a real slug. Write recipes first, then ungrouped skills, then grouped skills by group then name, each in file order. Shape:
 
 ```
 ---
