@@ -27,6 +27,7 @@ npx skills add .
 
 | Skill                                                                                   | For                                                                                             |
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [`/answer`](skills/answer/SKILL.md)                                                     | Extract the last assistant message's questions and answer them in an interactive Q&A flow.      |
 | [`/commit`](skills/commit/SKILL.md)                                                     | Create a Conventional Commits-style git commit.                                                 |
 | [`/cook`](skills/cook/SKILL.md)                                                         | Pick a recipe from `skills/cook/recipes/` and run its steps in order.                           |
 | [`/handoff`](skills/handoff/SKILL.md)                                                   | Compact the current conversation so another agent can continue the work.                        |
@@ -37,6 +38,7 @@ npx skills add .
 | [`/principle-single-source-of-truth`](skills/principle-single-source-of-truth/SKILL.md) | Keep each choice, value, or rule in one place and derive the rest.                              |
 | [`/principle-write-less-code`](skills/principle-write-less-code/SKILL.md)               | Make the smallest coherent change that solves the problem.                                      |
 | [`/resolve-merge-conflicts`](skills/resolve-merge-conflicts/SKILL.md)                   | Resolve git merge conflicts by keeping both sides' intent, then verify.                         |
+| [`/setup-claude`](skills/setup-claude/SKILL.md)                                         | Apply preferred Claude Code settings to `~/.claude/settings.json` without touching other keys.  |
 | [`/setup`](skills/setup/SKILL.md)                                                       | Install these skills, then write `~/.cursor/rules/kitchen-models.mdc`.                          |
 | [`/ubiquitous-language`](skills/ubiquitous-language/SKILL.md)                           | Keep domain terms consistent by documenting them in `CONTEXT.md`.                               |
 
