@@ -1,4 +1,5 @@
 - Keep all responses brief and concise. No filler words.
+- Do not create any worktrees, work directly on the `main` branch.
 
 # COMMIT SCOPE GUIDELINES
 
