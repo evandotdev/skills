@@ -24,8 +24,7 @@ Build each prompt from [references/explorer-prompt.md](references/explorer-promp
 
 - Use 2-4 subquestions. Each covers a distinct slice with no overlap.
 - Spawn every explorer in one message so they run in parallel.
-- Set `model` to the `how explorer` line in `~/.cursor/rules/kitchen-models.mdc`. With no line, inherit model from parent chat.
-- Claude Code also reads `~/.cursor/rules/kitchen-models.mdc`. Pass the slug's family (`opus`, `sonnet`, `haiku`) as `model`; for a non-Claude slug, inherit.
+- Set `model` and `effort` from the `how explorer` entry in `~/.cursor/rules/kitchen-models.mdc`, as its header says.
 - Wait for every explorer to return before the Explainer step.
 
 # Explainer
@@ -33,7 +32,7 @@ Build each prompt from [references/explorer-prompt.md](references/explorer-promp
 Build the prompt from [references/explainer-prompt.md](references/explainer-prompt.md).
 
 - Spawn one read-only general-purpose subagent (Cursor: `subagent_type: generalPurpose`, `readonly: true`; Claude Code: `subagent_type: general-purpose`, told not to edit files).
-- Set `model` to the `how explainer` line in `~/.cursor/rules/kitchen-models.mdc`. With no line, inherit model from parent chat.
+- Set `model` and `effort` from the `how explainer` entry in `~/.cursor/rules/kitchen-models.mdc`, as its header says.
 - Simple path: delete the Explorer findings section from the prompt.
 - Complex path: paste every explorer's output into `{explorer_findings}` unchanged.
 
