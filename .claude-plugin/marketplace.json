@@ -1,0 +1,13 @@
+{
+  "name": "skills",
+  "plugins": [
+    {
+      "name": "wip",
+      "source": "./",
+      "skills": [
+        "./skills/wip/reddit-market-research",
+        "./skills/wip/seo-competitive-analysis"
+      ]
+    }
+  ]
+}

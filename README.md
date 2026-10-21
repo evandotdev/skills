@@ -48,6 +48,13 @@ npx skills add .
 | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
 | [`/submit-indexnow`](skills/sales/submit-indexnow/SKILL.md)                                      | Submit changed URLs to IndexNow and check receipt in Bing Webmaster Tools.               |
 
+### WIP
+
+| Skill                                                                                            | For                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| [`/reddit-market-research`](skills/wip/reddit-market-research/SKILL.md)                          | Collect market research from Reddit with parallel subagents per subreddit.               |
+| [`/seo-competitive-analysis`](skills/wip/seo-competitive-analysis/SKILL.md)                      | Audit a product's SEO against ranking competitors and recommend an N-phase plan.         |
+
 ## Credits
 
 `/create-verification-skill` and `/maintain-verification-skill` are copied from [pstack](https://github.com/cursor/plugins/tree/main/pstack), MIT License, Copyright (c) 2026 Lauren Tan. See the `LICENSE` file in each skill folder.
