@@ -31,6 +31,7 @@ npx skills add .
 | [`/commit`](skills/commit/SKILL.md)                                                     | Create a Conventional Commits-style git commit.                                                 |
 | [`/cook`](skills/cook/SKILL.md)                                                         | Pick a recipe from `skills/cook/recipes/` and run its steps in order.                           |
 | [`/handoff`](skills/handoff/SKILL.md)                                                   | Compact the current conversation so another agent can continue the work.                        |
+| [`/resume-from-handoff`](skills/resume-from-handoff/SKILL.md)                           | Find a handoff document and continue the session from it.                                       |
 | [`/create-verification-skill`](skills/create-verification-skill/SKILL.md)               | Generate a project-local skill that drives the app like a user and captures proof. From pstack. |
 | [`/how`](skills/how/SKILL.md)                                                           | Explain how a subsystem or code path works, with parallel explorers for complex questions.      |
 | [`/maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md)           | Audit a verification skill and its feature map against source and live runs. From pstack.       |
