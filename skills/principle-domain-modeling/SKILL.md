@@ -15,3 +15,4 @@ disable-model-invocation: true
 - **Put behavior on the model.** Domain operations live on the entity or a domain service, not in controllers or repositories.
 - **Keep the domain pure.** Domain types do not import HTTP, database, or framework code. Repositories load and save whole aggregates.
 - **Name what happened.** Record significant changes as past-tense domain events (`OrderPlaced`) when other parts of the system react to them.
+- **Record hard decisions.** Write an ADR per [ADR-FORMAT.md](ADR-FORMAT.md) when a decision passes its three-part test.
