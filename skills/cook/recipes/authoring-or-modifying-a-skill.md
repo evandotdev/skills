@@ -16,7 +16,7 @@ grep -c '.' <file>
 - language force. Use directive & imperative language. Keep advisory language only for a default the agent may override, and state the override condition.
 
 3. Path is `skills/<name>/` or `skills/<group>/<name>/`. One group level. Group folders have no `SKILL.md`. Frontmatter `name` matches the leaf directory.
-4. If the user specifies a default model during skill create/edit, add the name and model to the defaults table in `skills/setup/kitchen-models.md`. Do not add a row if no default was specified.
+4. If the user specifies a default model during skill create/edit, add the name and model to the defaults table in `skills/setup-kitchen/kitchen-models.md`. Do not add a row if no default was specified.
 
 **When in doubt, delete. Keep only text that changes a decision, link to other skills instead of repeating them, and propose a new skill when a workflow keeps coming up.**
 
