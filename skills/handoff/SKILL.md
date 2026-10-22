@@ -8,10 +8,11 @@ disable-model-invocation: true
 
 Write a handoff document of the current conversation so an agent can continue the work. Only include goal(s), key decisions made, output artifacts, current state, next steps, and open questions.
 
-Save to `<repo-root>/.agents/handoff/<harness>-<chat_uuid>.md`. `<repo-root>` is the main repository root, also from a worktree: `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`. Ensure `.agents/handoff/` is in `.gitignore` first.
+Save to `<repo-root>/.agents/handoff/<harness>-<intent>-<DDMMYYYY-HHMMSS>.md`. `<repo-root>` is the main repository root, also from a worktree: `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`. Ensure `.agents/handoff/` is in `.gitignore` first.
 
 - `<harness>`: `cursor`, `claude-code`, or `codex`.
-- `<chat_uuid>`: the current chat ID. If unknown, use the current ISO8601 timestamp.
+- `<intent>`: the user's goal for the next session, in kebab case, 2-6 words.
+- `<DDMMYYYY-HHMMSS>`: current local time.
 
 Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
 
