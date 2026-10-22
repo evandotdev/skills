@@ -5,6 +5,7 @@
       "name": "wip",
       "source": "./",
       "skills": [
+        "./skills/wip/ask-chef",
         "./skills/wip/reddit-market-research",
         "./skills/wip/seo-competitive-analysis"
       ]
