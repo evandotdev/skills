@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Write a handoff document of the current conversation so an agent can continue the work. Only include goal(s), key decisions made, output artifacts, current state, next steps, and open questions.
 
-Save to `<repo-root>/.agents/tmp/<harness>-<chat_uuid>.md`. Ensure `.agents/tmp/` is in `.gitignore` first.
+Save to `<repo-root>/.agents/handoff/<harness>-<chat_uuid>.md`. `<repo-root>` is the main repository root, also from a worktree: `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`. Ensure `.agents/handoff/` is in `.gitignore` first.
 
 - `<harness>`: `cursor`, `claude-code`, or `codex`.
 - `<chat_uuid>`: the current chat ID. If unknown, use the current ISO8601 timestamp.
