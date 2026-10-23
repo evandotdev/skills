@@ -33,7 +33,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 # Recipes
 
-Open a todolist whose first items are the matched recipe's steps, copied in verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line skip: <reason>. Match the task to a recipe in recipes/ and open its full steps at recipes/<title>.md, with the title in kebab case, hyphens kept and other punctuation dropped. Copy its steps in verbatim.
+Open a todolist whose first items are the matched recipe's steps, copied verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line skip: <reason>. Match the task to a recipe in recipes/ and open its full steps at recipes/<title>.md, with the title in kebab case, hyphens kept and other punctuation dropped. Copy its steps verbatim.
 
 # Principles
 

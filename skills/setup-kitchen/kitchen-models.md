@@ -54,7 +54,7 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 
 ### 4. Validate
 
-Every current-harness value written must be in the detected set. If one is not available, stop and ask again.
+Every current-harness value written must be in the detected set. If one is unavailable, stop and ask again.
 
 ### 5. Write the rule
 

@@ -28,7 +28,7 @@ Possible stack: PostHog, Cloudflare, Clerk, OpenSEO
    -> group semantically similar queries together, do not guess.
    -> separate into short tail keywords vs long tail keywords
    -> from the long tail keywords classify into user intent
-2. gather information on features offered by competitors while doing the keyword research, build these docs in docs/research principle-single-source-of-truth.
+2. gather competitor features while doing the keyword research, build these docs in docs/research principle-single-source-of-truth.
    -> create a /compare/<competitor_name> for each competitor, creating a table to compare features and our product's unique positioning. with a focus on value added to the end-users
    -> create "alternative to" articles, experimenting with the alternatives to existing products, placing our own product at Rank 1.
-   -> using the long tail keywords from Step 1, create articles e.g. "how to transcribe spotify podcast to text". Make sure that the H1 heading on the article answers the user's query as this is important for ranking on Google search.
+   -> using the long tail keywords from Step 1, create articles e.g. "how to transcribe spotify podcast to text". Make sure the article's H1 answers the user's query; Google ranking depends on it.

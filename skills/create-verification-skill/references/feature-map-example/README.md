@@ -9,7 +9,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 - Seed notes titled `Quarterly plan` and `Grocery list`.
 - Put `control-notes` and the `notes` CLI on `PATH`.
 - Run `control-notes doctor` and require the expected URL, data directory, and build revision.
-- Never drive an instance that was not started by this verification run.
+- Never drive an instance not started by this verification run.
 
 ## Driving conventions
 

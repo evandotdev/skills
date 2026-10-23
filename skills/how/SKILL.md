@@ -5,11 +5,11 @@ description: Explains how a subsystem, code path, or feature works, at the level
 
 Explore codebase to answer "how does X work?" questions. Produce architectural explanations at the level of a senior engineer onboarding onto a subsystem, enough to build a working mental model, not so much that it reads like annotated source code.
 
-- Call `/ubiquitous-language` skill to ensure that the question only uses existing concepts. If unclear, redirect back to user.
+- Call `/ubiquitous-language` skill to ensure the question uses only existing concepts. If unclear, redirect to user.
 
 # Complexity
 
-Assess complexity based on the following heuristics:
+Assess complexity:
 
 Simple(a single module/class/function, a small script/utility, a narrow question e.g. how does function X work?): Go to Explainer step
 Complex(new feature/perf/bugfix, codebase walkthrough, full architecture): Go to Explorer step
@@ -19,7 +19,7 @@ When in doubt, take the simple path. If the scope is ambiguous, state your inter
 # Explorer (Complex Only)
 
 Use decomposition (split complex question into focused subquestions) and/or expansion (rewording/enriching question with related concepts) where fit, but you must not change semantics.
-For each of the questions, spawn a new built-in Explore subagent (Cursor: `subagent_type: explore`, `readonly: true`; Claude Code: `subagent_type: Explore`).
+For each question, spawn a new built-in Explore subagent (Cursor: `subagent_type: explore`, `readonly: true`; Claude Code: `subagent_type: Explore`).
 Build each prompt from [references/explorer-prompt.md](references/explorer-prompt.md).
 
 - Use 2-4 subquestions. Each covers a distinct slice with no overlap.

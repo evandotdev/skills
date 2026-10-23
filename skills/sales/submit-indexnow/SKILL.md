@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Submit IndexNow
 
-Submit URLs that were added, changed, redirected, or removed. If URLs exist in the repo, but have not been submitted at all, prioritise those entries.
+Submit added, changed, redirected, or removed URLs. Prioritise repo URLs never submitted.
 
 IndexNow submission guide via API [reference.md](reference.md).
 

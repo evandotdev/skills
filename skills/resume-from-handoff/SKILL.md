@@ -14,7 +14,7 @@ disable-model-invocation: true
    - Exactly one unconsumed doc: use it.
    - Otherwise list docs newest first, with path, mtime, first goal line, and consumed marker. Ask the user to pick.
    - None found: tell the user and stop.
-3. Read the doc and every artifact it references. Verify that the stated current state still holds (branch, files, commits). Report any drift.
+3. Read the doc and every artifact it references. Verify the stated current state still holds (branch, files, commits). Report any drift.
 4. Insert this line at the top of the doc, then a blank line. Keep the rest unchanged. Do not move or delete the doc.
 
    `Consumed by <harness> at <DDMMYYYY-HHMMSS>`
