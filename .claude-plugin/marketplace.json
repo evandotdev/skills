@@ -2,12 +2,42 @@
   "name": "skills",
   "plugins": [
     {
-      "name": "wip",
+      "name": "WIP",
       "source": "./",
       "skills": [
+        "./skills/wip/antislop",
         "./skills/wip/ask-chef",
         "./skills/wip/reddit-market-research",
         "./skills/wip/seo-competitive-analysis"
+      ]
+    },
+    {
+      "name": "Core",
+      "source": "./",
+      "skills": [
+        "./skills/answer",
+        "./skills/commit",
+        "./skills/cook",
+        "./skills/create-verification-skill",
+        "./skills/handoff",
+        "./skills/how",
+        "./skills/interview",
+        "./skills/maintain-verification-skill",
+        "./skills/principle-domain-modeling",
+        "./skills/principle-single-source-of-truth",
+        "./skills/principle-write-less-code",
+        "./skills/resolve-merge-conflicts",
+        "./skills/resume-from-handoff",
+        "./skills/setup-claude",
+        "./skills/setup-kitchen",
+        "./skills/ubiquitous-language"
+      ]
+    },
+    {
+      "name": "Sales/SEO/GTM",
+      "source": "./",
+      "skills": [
+        "./skills/sales/submit-indexnow"
       ]
     }
   ]
