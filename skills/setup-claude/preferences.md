@@ -4,7 +4,7 @@ Merge this fragment into `~/.claude/settings.json`. Add new preferences here, no
 
 ## Worktrees
 
-Create and remove worktrees under `<repo>/.worktrees/` with the `wtc` and `wtr` helpers from `~/.dotfiles/zsh/.local/bin/`. Both must be on `PATH`.
+Create and remove worktrees under `<repo>/.worktrees/` with the `wtc` and `wtr` helpers from `~/.dotfiles/zsh/.local/bin/`.
 
 ```json
 {
@@ -42,20 +42,20 @@ Two lines. Write a bash script to `~/.claude/statusline.sh` that renders the for
 Example:
 
 ```
-sonnet-5-5 (low) fast: off | ctx: 9% | 5h: 2% | 7d: 60%
+opus-5-5 (low) fast: off | ctx: 9% | 5h: 2% | 7d: 60%
 ~/personal/skills +2 -0
 ```
 
-- Line 1: model slug (not display name), effort in parens, `fast: on|off`, then context, 5-hour, and 7-day usage percent.
+- Line 1: model slug, effort in parentheses, `fast: on|off`, then context, 5h, and 7d usage percent.
 - Line 2: cwd with `~` for home.
   - Folder: `~/personal/skills`
-  - Git repo: `~/personal/skills +X -Y`, X commits ahead and Y behind upstream. Show `+0 -0` when there is no upstream.
-  - Linked git worktree: `~/personal/skills (branch/worktree name)`
+  - Git repo: `~/personal/skills +X -Y`, X commits ahead and Y behind upstream. Show `+0 -0` instead of hiding it.
+  - Linked git worktree if inside one: `~/personal/skills (branch/worktree name)`
 
 Script rules:
 
-- Read the status JSON from stdin with `jq`. Treat a missing field as empty.
-- Slug: `.model.id` without the `claude-` prefix and any `[...]` suffix (`claude-sonnet-5-5[1m]` → `sonnet-5-5`). Fall back to `.model.display_name`.
+- Read status JSON from stdin with `jq`.
+- Slug: `.model.id`, `claude-opus-5-5[1m]` → `opus-5-5`. Fall back to `.model.display_name`.
 - Effort: `.effort.level`. Fast: `on` when `.fast_mode` is `true`, else `off`.
 - Usage: `.context_window.used_percentage`, `.rate_limits.five_hour.used_percentage`, `.rate_limits.seven_day.used_percentage`, rounded to whole numbers. Skip a segment whose field is missing.
 - Cwd: `.workspace.current_dir`, else `.cwd`. Replace a leading `$HOME` with `~`.
@@ -66,6 +66,49 @@ Script rules:
 - Test the script by piping sample JSON into `bash ~/.claude/statusline.sh` in a folder, a repo, and a worktree.
 
 Verify: show the user the rendered test output and ask them to confirm it matches the example. Then tell them to restart Claude Code so the new status line loads, and to check it once more after the restart.
+
+## Session name
+
+Name each session from its first prompt so the name shows on the prompt bar above the input:
+
+```
+─────── session_name ─
+❯
+──────────────────────
+```
+
+Write a bash script to `~/.claude/session-title.sh` (ask before overwriting a different one), then add the hook:
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/session-title.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Script rules:
+
+- Read hook JSON from stdin with `jq`.
+- Exit with no output when `.session_title` is set. A name from `claude -n`, `/rename`, or an earlier run of this hook wins, so only the first prompt is named.
+- Exit with no output when `.prompt` is empty.
+- Generate the name with Haiku at low effort: `claude -p --model haiku --effort low --no-session-persistence --settings '{"disableAllHooks":true}'`. Disabling hooks stops the inner run from re-running this hook.
+- Ask for 2-5 words in kebab case that name the task, with no other output. Pass the prompt on stdin and cut it to its first 2000 characters.
+- Lowercase the result, replace characters other than `a-z`, `0-9`, and `-` with `-`, collapse repeats, trim leading and trailing `-`, and keep the first 50 characters.
+- Exit with no output when the name is empty or `claude` fails. Never block the prompt.
+- Print `{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","sessionTitle":"<name>"}}`, built with `jq -n --arg`.
+
+Verify: pipe `{"prompt":"create a skill that removes AI slop"}` into the script and check it prints a kebab-case title. Pipe `{"prompt":"x","session_title":"kept"}` and check it prints nothing. Then ask the user to restart Claude Code, send a first message, and confirm the name appears on the prompt bar.
 
 ## Output style, sandbox, permissions
 
