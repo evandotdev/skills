@@ -43,7 +43,7 @@ Example:
 
 ```
 opus-5-5 (low) fast: off | ctx: 9% | 5h: 2% | 7d: 60% | ✔ 9 mcps ⚠ neon, stripe
-~/personal/skills +2 -0
+~/personal/skills +2 -0 | you@example.com
 ```
 
 - Line 1: model slug, effort in parentheses, `fast: on|off`, then context, 5h, and 7d usage percent, then MCP status: `✔ N mcps` for connected servers, then `⚠` and the names of servers with issues, comma-separated. No error messages.
@@ -51,6 +51,7 @@ opus-5-5 (low) fast: off | ctx: 9% | 5h: 2% | 7d: 60% | ✔ 9 mcps ⚠ neon, str
   - Folder: `~/personal/skills`
   - Git repo: `~/personal/skills +X -Y`, X commits ahead and Y behind upstream. Show `+0 -0` instead of hiding it.
   - Linked git worktree if inside one: `~/personal/skills (branch/worktree name)`
+- Line 2 ends with ` | ` and the logged-in account email. Hide the segment when no email is found.
 
 Script rules:
 
@@ -60,6 +61,7 @@ Script rules:
 - Usage: `.context_window.used_percentage`, `.rate_limits.five_hour.used_percentage`, `.rate_limits.seven_day.used_percentage`, rounded to whole numbers. Show all three segments as soon as Claude Code starts. Render a missing or null field as `0%`, e.g. `ctx: 0%` before any context is used.
 - Cwd: `.workspace.current_dir`, else `.cwd`. Replace a leading `$HOME` with `~`.
 - MCP: parse `claude mcp list` output on every render; do not cache it in a file. Each server line is `name: target - <symbol> <status>`. Count `Connected` lines. For the rest, take the name before the first `: `, drop a leading `claude.ai `, and lowercase it. Hide the segment when the command prints no servers.
+- Email: `.oauthAccount.emailAddress` from `${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json`. The status JSON has no email, and this path follows the active account when `CLAUDE_CONFIG_DIR` is set.
 - Pass `--no-optional-locks` to every git call so the status line never takes the index lock.
 - Ahead/behind: `git rev-list --left-right --count '@{u}...HEAD'` prints `behind ahead`.
 - Worktree: linked when `git rev-parse --absolute-git-dir` differs from `git rev-parse --path-format=absolute --git-common-dir`. Show `git branch --show-current`, else the git dir basename.
