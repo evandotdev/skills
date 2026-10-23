@@ -70,49 +70,6 @@ Script rules:
 
 Verify: show the user the rendered test output and ask them to confirm it matches the example. Then tell them to restart Claude Code so the new status line loads, and to check it once more after the restart.
 
-## Session name
-
-Name each session from its first prompt so the name shows on the prompt bar above the input:
-
-```
-─────── session_name ─
-❯
-──────────────────────
-```
-
-Write a bash script to `~/.claude/session-title.sh` (ask before overwriting a different one), then add the hook:
-
-```json
-{
-  "hooks": {
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/session-title.sh",
-            "timeout": 30
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-Script rules:
-
-- Read hook JSON from stdin with `jq`.
-- Exit with no output when `.session_title` is set. A name from `claude -n`, `/rename`, or an earlier run of this hook wins, so only the first prompt is named.
-- Exit with no output when `.prompt` is empty.
-- Generate the name with Haiku at low effort: `claude -p --model haiku --effort low --no-session-persistence --settings '{"disableAllHooks":true}'`. Disabling hooks stops the inner run from re-running this hook.
-- Ask for 2-5 words in kebab case that name the task, with no other output. Pass the prompt on stdin and cut it to its first 2000 characters.
-- Lowercase the result, replace characters other than `a-z`, `0-9`, and `-` with `-`, collapse repeats, trim leading and trailing `-`, and keep the first 50 characters.
-- Exit with no output when the name is empty or `claude` fails. Never block the prompt.
-- Print `{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","sessionTitle":"<name>"}}`, built with `jq -n --arg`.
-
-Verify: pipe `{"prompt":"create a skill that removes AI slop"}` into the script and check it prints a kebab-case title. Pipe `{"prompt":"x","session_title":"kept"}` and check it prints nothing. Then ask the user to restart Claude Code, send a first message, and confirm the name appears on the prompt bar.
-
 ## Output style, sandbox, permissions
 
 Union each permissions array with existing entries; never remove an entry the user added.
