@@ -57,7 +57,7 @@ Script rules:
 - Read status JSON from stdin with `jq`.
 - Slug: `.model.id`, `claude-opus-5-5[1m]` → `opus-5-5`. Fall back to `.model.display_name`.
 - Effort: `.effort.level`. Fast: `on` when `.fast_mode` is `true`, else `off`.
-- Usage: `.context_window.used_percentage`, `.rate_limits.five_hour.used_percentage`, `.rate_limits.seven_day.used_percentage`, rounded to whole numbers. Skip a segment whose field is missing.
+- Usage: `.context_window.used_percentage`, `.rate_limits.five_hour.used_percentage`, `.rate_limits.seven_day.used_percentage`, rounded to whole numbers. Show all three segments as soon as Claude Code starts. Render a missing or null field as `0%`, e.g. `ctx: 0%` before any context is used.
 - Cwd: `.workspace.current_dir`, else `.cwd`. Replace a leading `$HOME` with `~`.
 - Pass `--no-optional-locks` to every git call so the status line never takes the index lock.
 - Ahead/behind: `git rev-list --left-right --count '@{u}...HEAD'` prints `behind ahead`.
