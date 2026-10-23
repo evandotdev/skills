@@ -54,6 +54,7 @@ npx skills add .
 
 | Skill                                                                                            | For                                                                                      |
 | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| [`/antislop`](skills/wip/antislop/SKILL.md)                                                 | Rewrite wordy phrases into shorter forms with the same meaning.                                 |
 | [`/ask-chef`](skills/wip/ask-chef/SKILL.md)                                                 | Answer questions about this library and how to use it, including routing with `/cook`.          |
 | [`/reddit-market-research`](skills/wip/reddit-market-research/SKILL.md)                          | Collect market research from Reddit with parallel subagents per subreddit.               |
 | [`/seo-competitive-analysis`](skills/wip/seo-competitive-analysis/SKILL.md)                      | Audit a product's SEO against ranking competitors and recommend an N-phase plan.         |
