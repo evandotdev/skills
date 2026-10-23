@@ -27,7 +27,7 @@ _Avoid_: trial
 - No implementation details: no endpoints, tables, flags, or library names. Put those in an ADR.
 - Group terms under `##` clusters when clusters exist. A flat list is fine otherwise.
 - Edit a stale definition in place. Do not keep the old one.
-- Add updated_at: ddmmyyyy for each term so that it is possible to identify stale definitions.
+- Add updated_at: ddmmyyyy for each term to flag stale definitions.
 
 ## Multiple contexts
 
