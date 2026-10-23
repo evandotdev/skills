@@ -23,7 +23,7 @@ Use an authenticated browser. Do not use WebFetch, curl, or anonymous HTTP.
 1. Prefer Codex Chrome connected to the user's Chrome profile (logged-in Reddit session).
 2. Else use Claude in Chrome (`mcp__claude-in-chrome__*`), which drives the user's Chrome profile.
 3. Else use Cursor's browser MCP (`cursor-ide-browser`).
-4. If neither is available, stop and tell the user which browser to connect.
+4. If none is available, stop and tell the user which browser to connect.
 
 Open Reddit and confirm the session is logged in. If you see a login wall, CAPTCHA, block page, or empty gated feed, stop and ask the user to log in. Browser steps: [reference.md](reference.md).
 

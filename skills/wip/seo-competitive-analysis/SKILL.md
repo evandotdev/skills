@@ -20,7 +20,7 @@ Read-only. Do not edit code until the user approves a phase.
 2. **Audit the product.** Per page: title, H1, meta description, exact-query match, tool above the fold, CTA, structured data, internal links, and copy that leads with limits or disclaimers.
 3. **Research keywords.** List head, long-tail, format (SRT, TXT), language, use-case, comparison, and developer (API, MCP) queries. Mark each query with the page that should own it, or `no page`.
 4. **Compare.** Fill one table per dimension, product vs each competitor: search intent match, dedicated page vs homepage, pricing and free tier, login friction, features, distribution (extensions, programmatic page networks, parent-brand authority, API/MCP).
-5. **Find gaps.** Name each gap and its cause. Also list strengths the product has but does not market.
+5. **Find gaps.** Name each gap and its cause. Also list unmarketed product strengths.
 6. **Plan N phases.** Each phase: goal, pages or files, concrete changes, keywords owned. Order phases by dependency, e.g. pricing or product changes before the copy that describes them.
 
 ## Rules
