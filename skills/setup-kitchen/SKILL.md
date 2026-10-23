@@ -5,4 +5,4 @@ description: Writes ~/.cursor/rules/kitchen-models.mdc. Use when the user runs /
 
 # Setup Kitchen
 
-Write `~/.cursor/rules/kitchen-models.mdc`. Follow [kitchen-models.md](kitchen-models.md). Do not install skills.
+Write `~/.cursor/rules/kitchen-models.mdc`. Follow [kitchen-models.md](kitchen-models.md). Do not install skills. Remind the user to run `npx skills add .`  (local) or `npx skills add evandotdev/skills`  (remote).
