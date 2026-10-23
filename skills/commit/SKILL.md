@@ -43,7 +43,7 @@ git log --pretty=format:%s \
 | head -n 50
 ```
 
-5. If there are ambiguous extra files, ask the user for clarification before committing.
+5. If extra files are ambiguous, ask the user before committing.
 6. Stage only the intended files (all changes if no files specified).
 7. Run `git commit -m "<subject>"`.
 
