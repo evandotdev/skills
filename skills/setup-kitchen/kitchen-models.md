@@ -27,15 +27,15 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 | bugfix                           | cursor-grok-4.6-high | opus-low      |
 | feature                          | cursor-grok-4.6-high | opus-low      |
 | perf                             | cursor-grok-4.6-high | opus-low      |
-| commit                           | cursor-grok-4.6-high | haiku-low     |
+| commit                           | cursor-grok-4.6-high | sonnet-medium |
 | create-verification-skill        | claude-opus-5-5-low  | opus-low      |
-| handoff                          | cursor-grok-4.6-high | haiku-high    |
+| handoff                          | cursor-grok-4.6-high | sonnet-medium |
 | how explorer                     | cursor-grok-4.6-high | sonnet-medium |
 | how explainer                    | claude-opus-5-5-low  | opus-low      |
 | maintain-verification-skill      | claude-opus-5-5-low  | opus-low      |
 | principle-domain-modeling        | claude-opus-5-5-low  | opus-low      |
-| principle-single-source-of-truth | cursor-grok-4.6-high | opus-low      |
-| principle-write-less-code        | cursor-grok-4.6-high | opus-low      |
+| principle-single-source-of-truth | cursor-grok-4.6-high | sonnet-medium |
+| principle-write-less-code        | cursor-grok-4.6-high | sonnet-medium |
 | ubiquitous-language              | claude-opus-5-5-low  | opus-low      |
 
 ### 3. Budget, map, and confirm
