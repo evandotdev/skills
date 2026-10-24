@@ -22,14 +22,21 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 3. Tell the user which recipe you picked.
 4. Read the picked recipe in full. Open the todo list per Recipes.
-5. Run each step in order:
+5. Plan, hand off, and delegate in this session:
+
+- Run the recipe's steps up to and including its `/make-plan` step. A recipe with no `/make-plan` step: run `/make-plan` first. Its TODOs are the remaining recipe steps applied to this task.
+- `/handoff` with the argument `implement <recipe> recipe`. The doc names the recipe file, the next step, and the approved plan.
+- `/implement` with the handoff doc path. The Cursor agent runs the remaining steps per step 6.
+- Any of these returns a blocker: stop `/cook` and return it to the caller with its recommended next steps.
+
+6. Run each step in order:
 
 - Step names a skill (`/skill-name`): read that skill's `SKILL.md` and follow it. If the skill is not installed, stop and tell the user.
 - Step is a plain instruction: do it.
 - Step fails: stop and report the failure. Do not skip to the next step.
 - Step spawns a subagent: set `model` and `effort` from the `<recipe>` entry in `~/.cursor/rules/kitchen-models.mdc`, as its header says. `<recipe>` is the recipe file stem.
 
-6. Report what each step did. If the recipe ends with a `**Reply:**` line, the report must contain every item it names.
+7. Report what each step did. If the recipe ends with a `**Reply:**` line, the report must contain every item it names.
 
 # Recipes
 
