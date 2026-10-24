@@ -24,18 +24,18 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 | Name                             | Cursor               | Claude        |
 | -------------------------------- | -------------------- | ------------- |
 | authoring-or-modifying-a-skill   | claude-opus-5-5-low  | opus-low      |
-| bugfix                           | cursor-grok-4.6-high | opus-low      |
-| feature                          | cursor-grok-4.6-high | opus-low      |
-| perf                             | cursor-grok-4.6-high | opus-low      |
-| commit                           | cursor-grok-4.6-high | sonnet-medium |
+| bugfix                           | grok-4.7-xhigh-fast  | opus-low      |
+| feature                          | grok-4.7-xhigh-fast  | opus-low      |
+| perf                             | grok-4.7-xhigh-fast  | opus-low      |
+| commit                           | grok-4.7-xhigh-fast  | sonnet-medium |
 | create-verification-skill        | claude-opus-5-5-low  | opus-low      |
-| handoff                          | cursor-grok-4.6-high | sonnet-medium |
-| how explorer                     | cursor-grok-4.6-high | sonnet-medium |
-| implement                        | cursor-grok-4.6-high |               |
+| handoff                          | grok-4.7-xhigh-fast  | sonnet-medium |
+| how explorer                     | composer-2.5-fast    | sonnet-medium |
+| implement                        | grok-4.7-xhigh-fast  |               |
 | maintain-verification-skill      | claude-opus-5-5-low  | opus-low      |
 | principle-domain-modeling        | claude-opus-5-5-low  | opus-low      |
-| principle-single-source-of-truth | cursor-grok-4.6-high | sonnet-medium |
-| principle-write-less-code        | cursor-grok-4.6-high | sonnet-medium |
+| principle-single-source-of-truth | grok-4.7-xhigh-fast  | sonnet-medium |
+| principle-write-less-code        | grok-4.7-xhigh-fast  | sonnet-medium |
 | ubiquitous-language              | claude-opus-5-5-low  | opus-low      |
 
 ### 3. Budget, map, and confirm
@@ -72,10 +72,10 @@ alwaysApply: true
 # budget: medium (high)
 
 commit:
-  cursor: cursor-grok-4.6-high
+  cursor: grok-4.7-xhigh-fast
   claude: haiku-low
 how explorer:
-  cursor: cursor-grok-4.6-high
+  cursor: grok-4.7-xhigh-fast
   claude: haiku-high
 ```
 
