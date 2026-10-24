@@ -31,7 +31,7 @@ Write these sections in order, plus what the type's row requires. Leave out a se
 
 - **Goal:** one sentence: type, what changes, and how to tell it is done. Link the interview result.
 - **Reasoning:** numbered steps from the evidence to the approach. Each step cites a `file_path:line`, a log line, or a tool result.
-- **Key decisions:** only decisions made during investigation. Each has **Decision**, **Why** (1-2 sentences), and **Rejected** (alternatives, and why each lost). Mark decisions that are hard to reverse or affect public APIs, data, security, or billing. The user must confirm these.
+- **Key decisions:** only decisions made during investigation. Each has **Decision**, **Why** (1-2 sentences), and **Rejected** (alternatives, and why each lost). Mark decisions that are hard to reverse or affect public APIs, data, security, or billing. Confirm these with `/interview` before Present.
 - **Data shape:** data that crosses a boundary (API, DB, queue, service call) as a type or JSON example. For a change, show before and after.
 - **TODOs:** an ordered checklist. Each item names where it happens and how to verify it.
 - **Risks:** unknowns, and what would change the plan.
