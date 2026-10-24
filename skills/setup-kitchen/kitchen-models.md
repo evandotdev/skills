@@ -32,6 +32,7 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 | handoff                          | cursor-grok-4.6-high | sonnet-medium |
 | how explorer                     | cursor-grok-4.6-high | sonnet-medium |
 | how explainer                    | claude-opus-5-5-low  | opus-low      |
+| implement                        | cursor-grok-4.6-high |               |
 | maintain-verification-skill      | claude-opus-5-5-low  | opus-low      |
 | principle-domain-modeling        | claude-opus-5-5-low  | opus-low      |
 | principle-single-source-of-truth | cursor-grok-4.6-high | sonnet-medium |

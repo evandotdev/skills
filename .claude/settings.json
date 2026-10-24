@@ -1,5 +1,10 @@
 {
   "worktree": {
     "bgIsolation": "none"
+  },
+  "sandbox": {
+    "network": {
+      "allowedDomains": ["api2.cursor.sh"]
+    }
   }
 }
