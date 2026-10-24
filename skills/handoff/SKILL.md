@@ -1,7 +1,6 @@
 ---
 name: handoff
 description: Compact the current conversation so another agent can continue the work, including harness-local file paths. Use when the user runs /handoff or asks to hand off a session.
-disable-model-invocation: true
 ---
 
 # Handoff

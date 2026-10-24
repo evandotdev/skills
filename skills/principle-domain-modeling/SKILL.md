@@ -1,7 +1,6 @@
 ---
 name: principle-domain-modeling
 description: "Apply before writing logic: choosing core types and data structures for a feature. Model the domain with Domain-Driven Design building blocks so rules live in structure instead of scattered conditionals."
-disable-model-invocation: true
 ---
 
 # Domain Modeling
