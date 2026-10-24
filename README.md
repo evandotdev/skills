@@ -34,7 +34,7 @@ npx skills add .
 | [`/resume-from-handoff`](skills/resume-from-handoff/SKILL.md)                           | Find a handoff document and continue the session from it.                                       |
 | [`/create-verification-skill`](skills/create-verification-skill/SKILL.md)               | Generate a project-local skill that drives the app like a user and captures proof. From pstack. |
 | [`/how`](skills/how/SKILL.md)                                                           | Explain how a subsystem or code path works, with parallel explorers for complex questions.      |
-| [`/implement`](skills/implement/SKILL.md)                                               | Spawn a headless Cursor agent that implements an approved plan from a handoff doc.              |
+| [`/implement`](skills/implement/SKILL.md)                                               | Start a Cursor worker through Orca orchestration to implement an approved plan from a handoff doc. |
 | [`/interview`](skills/interview/SKILL.md)                                               | Scope a feature, bugfix, or perf change and record it as an ADR in `docs/adr/`.                 |
 | [`/make-plan`](skills/make-plan/SKILL.md)                                               | Plan a change with reasoning, key decisions, data shapes, and essential TODOs before coding.    |
 | [`/maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md)           | Audit a verification skill and its feature map against source and live runs. From pstack.       |
