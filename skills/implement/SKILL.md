@@ -7,7 +7,7 @@ description: Coordinates a supervised Cursor worker, via Orca orchestration, to 
 
 You are the Orca coordinator. The plan and its reasoning are yours; the Cursor worker only executes. Do not edit code yourself.
 
-Load `/orchestration` (or `orca skills get orchestration`) and follow its coordinator loop, safety floor, and completion accounting. This skill adds only handoff-specific steps.
+Load `/orchestration` (or `orca skills get orchestration`) and follow its coordinator loop, safety floor, and completion accounting. This skill adds only handoff-specific steps. Fan-out depth 1: only you run `worker-start`.
 
 Blocked before launch (missing doc, CLI or MCP not connected, orchestration off): stop; return the blocker and recommended next steps to the caller.
 
@@ -29,7 +29,7 @@ Blocked before launch (missing doc, CLI or MCP not connected, orchestration off)
    /resume-from-handoff <doc-path>
    Target and change: the plan's TODOs in that doc. Constraints and ownership: the doc's key decisions; edit only files the TODOs name.
    Acceptance: every TODO's Verify passes. Commit per TODO.
-   Use orca `ask` for any question the doc does not settle. Report blockers with --outcome failed.
+   Use orca `ask` for any question the doc does not settle. Report blockers with --outcome failed. Delegate to your harness's subagents, not Orca workers.
    ```
 
 6. Wait with Bash `run_in_background: true`: `orca orchestration check --wait --types worker_done,escalation,question --timeout-ms 900000 --json`. Per delivery:
