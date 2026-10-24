@@ -121,16 +121,16 @@ Union each permissions array with existing entries; never remove an entry the us
       "Bash(cat:*.env:*)",
       "Bash(rm -rf /)",
       "Bash(chmod -R 777:*)",
-      "Bash(gh auth token)",
-      "Bash(gh auth logout)",
+      "Bash(gh auth token:*)",
+      "Bash(gh auth logout:*)",
       "Bash(gh secret:*)",
-      "Bash(gh repo delete)",
-      "Bash(gh api -X DELETE)",
-      "Bash(gh api -X PUT)",
-      "Bash(gh api -X PATCH)",
-      "Bash(gh api --method DELETE)",
-      "Bash(gh api --method PUT)",
-      "Bash(gh api --method PATCH)"
+      "Bash(gh repo delete:*)",
+      "Bash(gh api -X DELETE:*)",
+      "Bash(gh api -X PUT:*)",
+      "Bash(gh api -X PATCH:*)",
+      "Bash(gh api --method DELETE:*)",
+      "Bash(gh api --method PUT:*)",
+      "Bash(gh api --method PATCH:*)"
     ],
     "ask": [
       "Bash(git push:*)",
@@ -138,7 +138,14 @@ Union each permissions array with existing entries; never remove an entry the us
       "Bash(gh config:*)",
       "Bash(git rebase:*)",
       "Bash(git merge:*)",
-      "Bash(git reset:*)"
+      "Bash(git reset:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr close:*)",
+      "Bash(gh release:*)",
+      "Bash(gh workflow run:*)",
+      "Bash(gh repo edit:*)",
+      "Bash(gh api:*)"
     ]
   }
 }
