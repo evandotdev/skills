@@ -1,0 +1,11 @@
+{
+  "sandbox": {
+    "filesystem": {
+      "allowWrite": ["~/.cursor", "~/.config/cursor"]
+    },
+    "network": {
+      "allowedDomains": ["*.cursor.sh"]
+    },
+    "excludedCommands": ["cursor-agent"]
+  }
+}

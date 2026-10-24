@@ -43,7 +43,7 @@ npx skills add .
 | [`/principle-write-less-code`](skills/principle-write-less-code/SKILL.md)               | Make the smallest coherent change that solves the problem.                                      |
 | [`/resolve-merge-conflicts`](skills/resolve-merge-conflicts/SKILL.md)                   | Resolve git merge conflicts by keeping both sides' intent, then verify.                         |
 | [`/setup-claude`](skills/setup-claude/SKILL.md)                                         | Apply preferred Claude Code settings to `~/.claude/settings.json` without touching other keys.  |
-| [`/setup-kitchen`](skills/setup-kitchen/SKILL.md)                                       | Write `~/.cursor/rules/kitchen-models.mdc`.                                                     |
+| [`/setup-kitchen`](skills/setup-kitchen/SKILL.md)                                       | Write `~/.cursor/rules/kitchen-models.mdc`, install sous-chef, configure Claude and Cursor CLI. |
 | [`/ubiquitous-language`](skills/ubiquitous-language/SKILL.md)                           | Keep domain terms consistent by documenting them in `CONTEXT.md`.                               |
 
 ### Sales
