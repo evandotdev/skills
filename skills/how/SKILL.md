@@ -19,7 +19,7 @@ When in doubt, take the simple path. If the scope is ambiguous, state your inter
 # Explorer (Complex Only)
 
 Use decomposition (split complex question into focused subquestions) and/or expansion (rewording/enriching question with related concepts) where fit, but you must not change semantics.
-For each question, spawn one explorer (Cursor: `subagent_type: explore`, `readonly: true`; Claude Code: `subagent_type: sous-chef`, kitchen entry `how explorer`, mode `read-only`).
+For each question, spawn one explorer (Cursor: `subagent_type: explore`, `readonly: true`; Claude Code: `subagent_type: sous-chef`, kitchen entry `how explorer`, mode `read-only`, workspace path).
 Build each prompt from [references/explorer-prompt.md](references/explorer-prompt.md).
 
 - Use 2-4 subquestions. Each covers a distinct slice with no overlap.

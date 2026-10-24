@@ -16,7 +16,7 @@ Blocked at any step (MCP or CLI not connected, missing doc, open decision, faile
    - Continue only when every question is answered.
 3. Check `cursor-agent status` shows a logged-in account. Not logged in: recommend `cursor-agent login`.
 4. Check every MCP server and CLI the plan's TODOs need is connected (`cursor-agent mcp list`).
-5. Spawn `sous-chef` with kitchen entry `implement`, mode `write`, and this task:
+5. Spawn `sous-chef` with kitchen entry `implement`, mode `write`, the workspace path (repo or worktree root the plan targets) plus any extra directories it touches, and this task:
 
    ```text
    /resume-from-handoff <doc-path>
