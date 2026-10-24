@@ -17,7 +17,7 @@ Never write a value you have not confirmed is available. `inherit-parent` is alw
 
 Collect names. Recipes: file stems of `skills/cook/recipes/*.md`, else `.agents/skills/cook/recipes/*.md`, else `~/.agents/skills/cook/recipes/*.md`. Skills: frontmatter `name` of each `skills/<name>/SKILL.md` and `skills/<group>/<name>/SKILL.md` (same fallbacks under `.agents/skills/` and `~/.agents/skills/`). Skip `/cook` and `/setup`. If a recipe and a skill share a name, label the recipe `recipe <name>`.
 
-Collect named roles. Search each skill's `SKILL.md` and its reference files for lines that mention `kitchen-models.mdc`. Each mention of the form ``the `<role>` entry`` names a role, for example `how explorer` and `how explainer` in the `/how` skill. Add each role as a name, in file order. A skill with roles uses its role names instead of its own name.
+Collect named roles. Search each skill's `SKILL.md` and its reference files for lines that mention `kitchen-models.mdc`. Each mention of the form ``the `<role>` entry`` names a role, for example `how explorer` in the `/how` skill. Add each role as a name, in file order. A skill with roles uses its role names instead of its own name.
 
 Set defaults. Each name defaults to its values in the table below. A name not in the table defaults to `inherit-parent` for both harnesses. If `~/.cursor/rules/kitchen-models.mdc` exists, read its `# budget` line and its values as the current choices. An old flat line `<name>: <slug>` is that name's `cursor` value. Drop any entry whose name was not collected.
 
@@ -31,7 +31,6 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 | create-verification-skill        | claude-opus-5-5-low  | opus-low      |
 | handoff                          | cursor-grok-4.6-high | sonnet-medium |
 | how explorer                     | cursor-grok-4.6-high | sonnet-medium |
-| how explainer                    | claude-opus-5-5-low  | opus-low      |
 | implement                        | cursor-grok-4.6-high |               |
 | maintain-verification-skill      | claude-opus-5-5-low  | opus-low      |
 | principle-domain-modeling        | claude-opus-5-5-low  | opus-low      |

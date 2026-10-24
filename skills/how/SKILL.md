@@ -19,7 +19,7 @@ When in doubt, take the simple path. If the scope is ambiguous, state your inter
 # Explorer (Complex Only)
 
 Use decomposition (split complex question into focused subquestions) and/or expansion (rewording/enriching question with related concepts) where fit, but you must not change semantics.
-For each question, spawn a new built-in Explore subagent (Cursor: `subagent_type: explore`, `readonly: true`; Claude Code: `subagent_type: Explore`).
+For each question, spawn one explorer (Cursor: `subagent_type: explore`, `readonly: true`; Claude Code: `subagent_type: sous-chef`, kitchen entry `how explorer`, mode `read-only`).
 Build each prompt from [references/explorer-prompt.md](references/explorer-prompt.md).
 
 - Use 2-4 subquestions. Each covers a distinct slice with no overlap.
@@ -29,13 +29,11 @@ Build each prompt from [references/explorer-prompt.md](references/explorer-promp
 
 # Explainer
 
-Build the prompt from [references/explainer-prompt.md](references/explainer-prompt.md).
+Follow [references/explainer-prompt.md](references/explainer-prompt.md) yourself, in this session. Do not spawn a subagent. Do not edit files.
 
-- Spawn one read-only general-purpose subagent (Cursor: `subagent_type: generalPurpose`, `readonly: true`; Claude Code: `subagent_type: general-purpose`, told not to edit files).
-- Set `model` and `effort` from the `how explainer` entry in `~/.cursor/rules/kitchen-models.mdc`, as its header says.
-- Simple path: delete the Explorer findings section from the prompt.
-- Complex path: paste every explorer's output into `{explorer_findings}` unchanged.
+- Simple path: skip the Explorer findings section.
+- Complex path: use every explorer's output, unchanged, as `{explorer_findings}`.
 
 # Present
 
-Show the explainer's output. Light edits for clarity or conversation context are fine. Do not rewrite it.
+Show the explanation, in the sections the explainer prompt names.

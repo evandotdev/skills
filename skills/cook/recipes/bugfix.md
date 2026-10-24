@@ -2,9 +2,9 @@
 
 1. **Triage.** If production is down, roll back to the last good deploy first, then continue. Ask the user before you roll back.
 2. **Plan.** `/make-plan` with type bugfix. Its investigation must:
-   - Reproduce the failure on demand: a failing request, test, or log line. Record the exact input, expected result, and actual result.
+   - Reproduce the failure on demand: a failing request, test, or log line. Record the exact input, expected result, and actual result. If you cannot reproduce it, read the logs and traces, then call `/interview` for the missing context.
    - Run `/how` over the failing code path, from the entry point to the failure.
-   - State the root cause in one sentence, with evidence from code, logs, or the reproduction. If more than one cause is possible, spawn one `Explore` subagent per hypothesis and keep only the one the evidence supports.
+   - State the root cause in one sentence, with evidence from code, logs, or the reproduction. If more than one cause is possible, spawn one subagent per hypothesis (Claude Code: `sous-chef`, kitchen entry `bugfix`, mode `read-only`; Cursor: `explore`, `readonly: true`) and keep only the one the evidence supports.
    - Do not fix a symptom.
 3. **Write a failing test.** Encode the reproduction as a test that fails for the root cause.
 4. **Fix.** Make the smallest change that fixes the root cause. Follow local patterns. `/principle-write-less-code`, `/principle-single-source-of-truth`
