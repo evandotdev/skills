@@ -1,6 +1,6 @@
 ---
 name: claude-multi-account
-description: Adds `claude-personal` and `claude-work` shell aliases so two Claude Code accounts run side by side on one machine, each with its own login, settings, and history. Use when the user runs /claude-multi-account or asks to use personal and work Claude accounts on one laptop.
+description: Adds a `claude-work` shell alias so a second Claude Code account runs beside the default one on one machine, with its own login, settings, and history. Use when the user runs /claude-multi-account or asks to use personal and work Claude accounts on one laptop.
 ---
 
 # Claude multi-account
@@ -13,19 +13,16 @@ description: Adds `claude-personal` and `claude-work` shell aliases so two Claud
 
 ```sh
 # Claude Code accounts
-alias claude-personal='env -u CLAUDE_CONFIG_DIR claude'
-alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'
+alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work caveman claude'
 ```
-
-- `claude-personal` unsets `CLAUDE_CONFIG_DIR` so it always uses the default `~/.claude`, even when a launcher such as Orca sets the variable.
 
 4. Create `~/.claude-work/` if it is missing.
 5. Share user config: for each item below that exists in `~/.claude`, run `ln -sfn ~/.claude/<item> ~/.claude-work/<item>`. Skip an item that is already the right link. Ask before replacing a real file or folder in `~/.claude-work`.
 
-   `settings.json`, `CLAUDE.md`, `keybindings.json`, `skills`, `agents`, `commands`, `hooks`, `output-styles`, `rules`, `plugins`, and any script `settings.json` runs from `~/.claude/` (for example `statusline.sh`, `session-title.sh`).
+   `settings.json`, `CLAUDE.md`, `keybindings.json`, `skills`, `agents`, `commands`, `hooks`, `output-styles`, `rules`, `plugins`, and any script `settings.json` runs from `~/.claude/` (for example `statusline.sh`).
 
    Never link per-account state: `.claude.json`, `.credentials.json`, `projects`, `history.jsonl`, `sessions`, `todos`, `shell-snapshots`, `file-history`, `statsig`, `logs`. They hold login, history, and caches.
-6. Verify: run `zsh -ic 'alias claude-personal claude-work'` (or `bash -ic 'alias'`) and check both aliases print.
-7. Tell the user to open a new shell, run `claude-work`, and log in once with the work account. Then run `/status` in each alias and check that each shows the right email.
+6. Verify: run `zsh -ic 'alias claude-work'` (or `bash -ic 'alias claude-work'`) and check the alias prints. Extra args pass through: `claude-work --permission-mode auto` runs `CLAUDE_CONFIG_DIR=~/.claude-work caveman claude --permission-mode auto`.
+7. Tell the user to open a new shell, run `claude-work`, and log in once with the work account. Then run `/status` in `claude-work` and in plain `caveman claude`, and check each shows the right email.
 
 **Reply:** rc file edited, aliases added or skipped, shared config links.
