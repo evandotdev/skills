@@ -21,6 +21,6 @@ Answer from the library's files, not from memory. Read-only: do not edit files o
 
 ## How to use the library
 
-Start every request with `/cook <task>`. `/cook` reads the first line of each recipe, picks the one whose title matches the task, tells the user which one, then runs its steps in order. Recipe steps call skills such as `/how` or `/commit`. If zero or several recipes match, `/cook` asks the user.
+Start every request with `/cook <task>`. `/cook` reads the first line of each recipe, picks the one whose title matches the task, tells the user which one, then runs its steps in order. Recipe steps call skills such as `/how` or `/commit-cc`. If zero or several recipes match, `/cook` asks the user.
 
 Call a skill directly (`/<name>`) only when the task is one skill and needs no recipe.

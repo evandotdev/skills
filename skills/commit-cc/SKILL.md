@@ -1,5 +1,5 @@
 ---
-name: commit
+name: commit-cc
 description: Creates a CC style git commit, use when making git commits, writing a commit message, or when the user asks to commit.
 ---
 

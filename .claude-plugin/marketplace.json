@@ -17,7 +17,7 @@
       "source": "./",
       "skills": [
         "./skills/answer",
-        "./skills/commit",
+        "./skills/commit-cc",
         "./skills/cook",
         "./skills/create-verification-skill",
         "./skills/handoff",

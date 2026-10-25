@@ -11,7 +11,7 @@
 5. **Test.** New and existing tests pass.
 6. **Verify against the real thing.** Repeat the reproduction from the plan and read the actual result. If the project has a verification skill, use it. On failure, stop and return to the caller: the root cause is wrong.
 7. **Clean up.** Delete debug output and temporary logging. `/principle-write-less-code`
-8. **Commit.** `/commit`
+8. **Commit.** `/commit-cc`
 9. **Open a PR.** State the symptom, root cause, fix, and how you verified it.
 10. **Review and CI.** Fix review comments and CI failures. Ask the user before merging.
 

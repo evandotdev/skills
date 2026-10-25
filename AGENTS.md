@@ -8,7 +8,7 @@ Add as needed if scope doesn't match below
 - `skill`: skills and recipes in general (`/cook`, recipes, skill authoring).
 - `principle`: `principle-*` skills.
 - `domain`: domain language (`/ubiquitous-language`).
-- `git`: git workflow skills (`/commit`).
+- `git`: git workflow skills (`/commit-cc`).
 - `build`: repo setup and install (`/setup`).
 - `wip`: skills and recipes still in progress.
 
