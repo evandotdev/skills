@@ -1,6 +1,6 @@
 # Write kitchen-models.mdc
 
-Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the subagent model per recipe and per skill. It is the single model config for every harness. Each name is an entry with one value per harness: `cursor` (a Cursor model slug) and `claude` (a Claude Code `<alias>-<effort>`, for example `opus-low`).
+Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the subagent model per recipe and per skill. It is the single model config for every harness. Each name is an entry with one value per harness: `cursor` (a Cursor model slug) and `claude` (a Claude Code `<alias>-<effort>`, for example `opus-medium`).
 
 ## Steps
 
@@ -23,21 +23,21 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 
 | Name                             | Cursor               | Claude        |
 | -------------------------------- | -------------------- | ------------- |
-| authoring-or-modifying-a-skill   | claude-opus-5-5-low  | opus-low      |
+| authoring-or-modifying-a-skill   | claude-opus-5-5-low  | opus-medium      |
 | browser                          | cursor-grok-4.6-high  |               |
-| bugfix                           | grok-4.7-xhigh-fast  | opus-low      |
-| feature                          | grok-4.7-xhigh-fast  | opus-low      |
-| perf                             | grok-4.7-xhigh-fast  | opus-low      |
-| commit                           | grok-4.7-xhigh-fast  | sonnet-medium |
-| create-verification-skill        | claude-opus-5-5-low  | opus-low      |
-| handoff                          | grok-4.7-xhigh-fast  | sonnet-medium |
+| bugfix                           | cursor-grok-4.6-high  | opus-medium      |
+| feature                          | cursor-grok-4.6-high  | opus-medium      |
+| perf                             | cursor-grok-4.6-high  | opus-medium      |
+| commit                           | cursor-grok-4.6-high  | sonnet-medium |
+| create-verification-skill        | claude-opus-5-5-low  | opus-medium      |
+| handoff                          | cursor-grok-4.6-high  | sonnet-medium |
 | how explorer                     | composer-2.5-fast    | sonnet-medium |
-| implement                        | grok-4.7-xhigh-fast  |               |
-| maintain-verification-skill      | claude-opus-5-5-low  | opus-low      |
-| principle-domain-modeling        | claude-opus-5-5-low  | opus-low      |
-| principle-single-source-of-truth | grok-4.7-xhigh-fast  | sonnet-medium |
-| principle-write-less-code        | grok-4.7-xhigh-fast  | sonnet-medium |
-| ubiquitous-language              | claude-opus-5-5-low  | opus-low      |
+| implement                        | cursor-grok-4.6-high  |               |
+| maintain-verification-skill      | claude-opus-5-5-low  | opus-medium      |
+| principle-domain-modeling        | claude-opus-5-5-low  | opus-medium      |
+| principle-single-source-of-truth | cursor-grok-4.6-high  | sonnet-medium |
+| principle-write-less-code        | cursor-grok-4.6-high  | sonnet-medium |
+| ubiquitous-language              | claude-opus-5-5-low  | opus-medium      |
 
 ### 3. Budget, map, and confirm
 
@@ -73,10 +73,10 @@ alwaysApply: true
 # budget: medium (high)
 
 commit:
-  cursor: grok-4.7-xhigh-fast
+  cursor: cursor-grok-4.6-high
   claude: haiku-low
 how explorer:
-  cursor: grok-4.7-xhigh-fast
+  cursor: cursor-grok-4.6-high
   claude: haiku-high
 ```
 
