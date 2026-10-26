@@ -1,26 +1,6 @@
-# Browser and Reddit reference
+# Reddit reference
 
-Read this when choosing tools, building Reddit URLs, or spawning a subagent.
-
-## Browser selection
-
-| Host           | When to use                                                         | How                                                                                                                                                                                        |
-| -------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Codex Chrome   | Chrome extension is connected; user is logged into Reddit in Chrome | Drive the user's Chrome profile. Work across tabs in parallel. Do not take over the user's active tab when a background tab works.                                                         |
-| Claude in Chrome | Claude Code with the Chrome extension connected | Load `mcp__claude-in-chrome__*` tools. `tabs_context_mcp` → `tabs_create_mcp` → `navigate` → `get_page_text`/`read_page`. Close tabs you opened. |
-| Cursor browser | No Chrome-connected browser                                         | Use `cursor-ide-browser`. `browser_tabs` list → `browser_navigate` (omit `position` for background tabs) → `browser_lock` → snapshot/click/scroll → `browser_lock` unlock when fully done. |
-
-Prefer a Chrome-connected browser (Codex Chrome or Claude in Chrome) over Cursor's. Reddit often hides comments or search behind the logged-in session.
-
-Do not use the Codex in-app browser, Claude Code's built-in browser pane, or Computer Use for this skill. Those sessions are not the user's Reddit login.
-
-### Cursor lock order
-
-1. Existing tab: lock first, then interact.
-2. New tab: navigate, then lock, then interact.
-3. Unlock only after all browser work for the turn is done.
-
-If login, passkey, CAPTCHA, or a block page appears, stop and ask the user to take over that browser.
+Read this when building Reddit URLs or spawning a subagent.
 
 ## Reddit URLs
 
