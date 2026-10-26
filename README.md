@@ -28,6 +28,7 @@ npx skills add .
 | Skill                                                                                   | For                                                                                             |
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [`/answer`](skills/answer/SKILL.md)                                                     | Extract the last assistant message's questions and answer them in an interactive Q&A flow.      |
+| [`/browser`](skills/browser/SKILL.md)                                                   | Drive Chrome through Playwright MCP; Claude Code delegates to cursor-agent.       |
 | [`/commit-cc`](skills/commit-cc/SKILL.md)                                               | Create a Conventional Commits-style git commit.                                                 |
 | [`/cook`](skills/cook/SKILL.md)                                                         | Pick a recipe from `skills/cook/recipes/` and run its steps in order.                           |
 | [`/handoff`](skills/handoff/SKILL.md)                                                   | Compact the current conversation so another agent can continue the work.                        |
@@ -43,7 +44,7 @@ npx skills add .
 | [`/principle-write-less-code`](skills/principle-write-less-code/SKILL.md)               | Make the smallest coherent change that solves the problem.                                      |
 | [`/resolve-merge-conflicts`](skills/resolve-merge-conflicts/SKILL.md)                   | Resolve git merge conflicts by keeping both sides' intent, then verify.                         |
 | [`/setup-claude`](skills/setup-claude/SKILL.md)                                         | Apply preferred Claude Code settings to `~/.claude/settings.json` without touching other keys.  |
-| [`/setup-kitchen`](skills/setup-kitchen/SKILL.md)                                       | Write `~/.cursor/rules/kitchen-models.mdc`, configure Claude and Cursor CLI.                     |
+| [`/setup-kitchen`](skills/setup-kitchen/SKILL.md)                                       | Write `~/.cursor/rules/kitchen-models.mdc`, configure Claude and Cursor CLI, add Playwright MCP to Cursor and Codex. |
 | [`/ubiquitous-language`](skills/ubiquitous-language/SKILL.md)                           | Keep domain terms consistent by documenting them in `CONTEXT.md`.                               |
 
 ### Sales
