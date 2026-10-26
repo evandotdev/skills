@@ -24,6 +24,7 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 | Name                             | Cursor               | Claude        |
 | -------------------------------- | -------------------- | ------------- |
 | authoring-or-modifying-a-skill   | claude-opus-5-5-low  | opus-low      |
+| browser                          | cursor-grok-4.6-high  |               |
 | bugfix                           | grok-4.7-xhigh-fast  | opus-low      |
 | feature                          | grok-4.7-xhigh-fast  | opus-low      |
 | perf                             | grok-4.7-xhigh-fast  | opus-low      |
