@@ -63,6 +63,7 @@ npx skills add .
 | [`/quiz-knowledge`](skills/wip/quiz-knowledge/SKILL.md)                                       | Quiz on topics from a knowledge file and grade answers on first principles, depth, and breadth. |
 | [`/reddit-market-research`](skills/wip/reddit-market-research/SKILL.md)                          | Collect market research from Reddit with parallel subagents per subreddit.               |
 | [`/seo-competitive-analysis`](skills/wip/seo-competitive-analysis/SKILL.md)                      | Audit a product's SEO against ranking competitors and recommend an N-phase plan.         |
+| [`/tailor-resume`](skills/wip/tailor-resume/SKILL.md)                                         | Tailor the base LaTeX resume to each target role and compile a PDF per role.             |
 
 ## Credits
 
