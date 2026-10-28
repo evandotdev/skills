@@ -21,7 +21,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 - If no recipe matches, or more than one matches, do not guess. Ask the user.
 
 3. Tell the user which recipe you picked.
-4. Read the picked recipe in full. Open the todo list per Recipes.
+4. Read the picked recipe in full. Open the todolist/tasklist per Recipes.
 5. Plan, hand off, and delegate in this session:
 
 - Run the recipe's steps up to and including its `/make-plan` step. A recipe with no `/make-plan` step: run `/make-plan` first. Its TODOs are the remaining recipe steps applied to this task.
@@ -40,7 +40,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 # Recipes
 
-Open a todolist whose first items are the matched recipe's steps, copied verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line skip: <reason>. Match the task to a recipe in recipes/ and open its full steps at recipes/<title>.md, with the title in kebab case, hyphens kept and other punctuation dropped. Copy its steps verbatim.
+Open a todolist/tasklist whose first items are the matched recipe's steps, copied verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line skip: <reason>. Match the task to a recipe in recipes/ and open its full steps at recipes/<title>.md, with the title in kebab case, hyphens kept and other punctuation dropped. Copy its steps verbatim.
 
 # Principles
 
