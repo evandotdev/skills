@@ -1,5 +1,6 @@
 - Keep all responses brief. No filler words.
 - Do not create worktrees, work directly on the `main` branch.
+- When adding new skills, make sure they go into the "WIP" section on the installer unless explicitly stated otherwise.
 
 # COMMIT SCOPE GUIDELINES
 
