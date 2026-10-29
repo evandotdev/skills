@@ -9,6 +9,8 @@
         "./skills/ask-chef",
         "./skills/claude-multi-account",
         "./skills/cleanup",
+        "./skills/principle-guard-context-window",
+        "./skills/principle-minimize-reader-load",
         "./skills/quiz-knowledge",
         "./skills/reddit-market-research",
         "./skills/seo-competitive-analysis",

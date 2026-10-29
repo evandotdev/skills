@@ -61,6 +61,8 @@ npx skills add .
 | [`/ask-chef`](skills/ask-chef/SKILL.md)                                                 | Answer questions about this library and how to use it, including routing with `/cook`.          |
 | [`/claude-multi-account`](skills/claude-multi-account/SKILL.md)                           | Add a `claude-work` alias to run a second Claude Code account beside the default one.          |
 | [`/cleanup`](skills/cleanup/SKILL.md)                                                   | List disposable files skills leave on disk and delete the ones you approve.                     |
+| [`/principle-guard-context-window`](skills/principle-guard-context-window/SKILL.md) | Route bulk output to subagents; keep summaries, not raw payloads, in the main thread. |
+| [`/principle-minimize-reader-load`](skills/principle-minimize-reader-load/SKILL.md) | Cut layers to trace and state to hold so code is quick to understand. |
 | [`/quiz-knowledge`](skills/quiz-knowledge/SKILL.md)                                       | Quiz on topics from a knowledge file and grade answers on first principles, depth, and breadth. |
 | [`/reddit-market-research`](skills/reddit-market-research/SKILL.md)                          | Collect market research from Reddit with parallel subagents per subreddit.               |
 | [`/seo-competitive-analysis`](skills/seo-competitive-analysis/SKILL.md)                      | Audit a product's SEO against ranking competitors and recommend an N-phase plan.         |
