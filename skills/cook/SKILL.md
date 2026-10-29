@@ -34,7 +34,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 - Step names a skill (`/skill-name`): read that skill's `SKILL.md` and follow it. If the skill is not installed, stop and tell the user.
 - Step is a plain instruction: do it.
 - Step fails: stop and report the failure. Do not skip to the next step.
-- Step spawns a subagent: set `model` and `effort` from the `<recipe>` entry in `~/.cursor/rules/kitchen-models.mdc`, as its header says. `<recipe>` is the recipe file stem.
+- Step spawns a subagent: set `model` and `effort` from the `<recipe>` entry in `~/.cursor/rules/kitchen-models.mdc`, as its header says. `<recipe>` is the recipe file stem. File or entry missing: inherit the parent's model.
 
 7. Report what each step did. If the recipe ends with a `**Reply:**` line, the report must contain every item it names.
 

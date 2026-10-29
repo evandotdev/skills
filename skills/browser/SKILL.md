@@ -11,7 +11,7 @@ It drives the user's real Chrome profile through the Playwright MCP Bridge exten
 
 ## Claude Code
 
-Do not drive the browser from Claude Code. Delegate the whole browser task to `cursor-agent`, using the `cursor` value of the `browser` entry in `~/.cursor/rules/kitchen-models.mdc`:
+Do not drive the browser from Claude Code. Delegate the whole browser task to `cursor-agent`, using the `cursor` value of the `browser` entry in `~/.cursor/rules/kitchen-models.mdc` (missing: omit `--model`):
 
 ```bash
 cursor-agent -p --approve-mcps --model <browser cursor value> "<task>"

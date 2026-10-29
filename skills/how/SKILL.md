@@ -24,7 +24,7 @@ Build each prompt from [references/explorer-prompt.md](references/explorer-promp
 
 - Use 2-4 subquestions. Each covers a distinct slice with no overlap.
 - Spawn every explorer in one message (Orca: start every worker before the first wait) so they run in parallel.
-- Set `model` and `effort` from the `how explorer` entry in `~/.cursor/rules/kitchen-models.mdc`, as its header says. Orca: pass its `cursor` value as `--model`.
+- Set `model` and `effort` from the `how explorer` entry in `~/.cursor/rules/kitchen-models.mdc`, as its header says. Orca: pass its `cursor` value as `--model`. File or entry missing: inherit the parent's model.
 - Wait for every explorer to return before the Explainer step. Orca: an explorer's output is its report file.
 
 # Explainer
