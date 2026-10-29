@@ -22,7 +22,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 3. Tell the user which recipe you picked.
 4. Read the picked recipe in full. Open the todolist/tasklist per Recipes.
-5. Plan, hand off, and delegate in this session:
+5. Feature, perf, or bugfix task only: plan, hand off, and delegate in this session. Other tasks (e.g. authoring a skill): skip to step 6 and run every recipe step in this session.
 
 - Run the recipe's steps up to and including its `/make-plan` step. A recipe with no `/make-plan` step: run `/make-plan` first. Its TODOs are the remaining recipe steps applied to this task.
 - `/handoff` with the argument `implement <recipe> recipe`. The doc names the recipe file, the next step, and the approved plan.
