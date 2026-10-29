@@ -40,6 +40,8 @@ npx skills add .
 | [`/make-plan`](skills/make-plan/SKILL.md)                                               | Plan a change with reasoning, key decisions, data shapes, and essential TODOs before coding.    |
 | [`/maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md)           | Audit a verification skill and its feature map against source and live runs. From pstack.       |
 | [`/principle-domain-modeling`](skills/principle-domain-modeling/SKILL.md)               | Model the domain with Domain-Driven Design building blocks.                                     |
+| [`/principle-guard-context-window`](skills/principle-guard-context-window/SKILL.md) | Route bulk output to subagents; keep summaries, not raw payloads, in the main thread. |
+| [`/principle-minimize-reader-load`](skills/principle-minimize-reader-load/SKILL.md) | Cut layers to trace and state to hold so code is quick to understand. |
 | [`/principle-single-source-of-truth`](skills/principle-single-source-of-truth/SKILL.md) | Keep each choice, value, or rule in one place and derive the rest.                              |
 | [`/principle-write-less-code`](skills/principle-write-less-code/SKILL.md)               | Make the smallest coherent change that solves the problem.                                      |
 | [`/resolve-merge-conflicts`](skills/resolve-merge-conflicts/SKILL.md)                   | Resolve git merge conflicts by keeping both sides' intent, then verify.                         |
@@ -61,8 +63,6 @@ npx skills add .
 | [`/ask-chef`](skills/ask-chef/SKILL.md)                                                 | Answer questions about this library and how to use it, including routing with `/cook`.          |
 | [`/claude-multi-account`](skills/claude-multi-account/SKILL.md)                           | Add a `claude-work` alias to run a second Claude Code account beside the default one.          |
 | [`/cleanup`](skills/cleanup/SKILL.md)                                                   | List disposable files skills leave on disk and delete the ones you approve.                     |
-| [`/principle-guard-context-window`](skills/principle-guard-context-window/SKILL.md) | Route bulk output to subagents; keep summaries, not raw payloads, in the main thread. |
-| [`/principle-minimize-reader-load`](skills/principle-minimize-reader-load/SKILL.md) | Cut layers to trace and state to hold so code is quick to understand. |
 | [`/quiz-knowledge`](skills/quiz-knowledge/SKILL.md)                                       | Quiz on topics from a knowledge file and grade answers on first principles, depth, and breadth. |
 | [`/reddit-market-research`](skills/reddit-market-research/SKILL.md)                          | Collect market research from Reddit with parallel subagents per subreddit.               |
 | [`/seo-competitive-analysis`](skills/seo-competitive-analysis/SKILL.md)                      | Audit a product's SEO against ranking competitors and recommend an N-phase plan.         |
