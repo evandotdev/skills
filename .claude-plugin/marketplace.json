@@ -8,6 +8,7 @@
         "./skills/antislop",
         "./skills/ask-chef",
         "./skills/claude-multi-account",
+        "./skills/cleanup",
         "./skills/quiz-knowledge",
         "./skills/reddit-market-research",
         "./skills/seo-competitive-analysis",
