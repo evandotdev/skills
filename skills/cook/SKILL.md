@@ -31,7 +31,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 6. Run each step in order:
 
-- Step names a skill (`/skill-name`): read that skill's `SKILL.md` and follow it. If the skill is not installed, stop and tell the user.
+- Step names a skill (`/skill-name`): invoke it with the harness's skill tool or slash command (Skill tool in Claude Code), matching namespaced names such as `<plugin>:skill-name`. If no skill tool exists, read the skill's `SKILL.md` and follow it. If the skill is missing, stop and tell the user.
 - Step is a plain instruction: do it.
 - Step fails: stop and report the failure. Do not skip to the next step.
 - Step spawns a subagent: set `model` and `effort` from the `<recipe>` entry in `~/.cursor/rules/kitchen-models.mdc`, as its header says. `<recipe>` is the recipe file stem. File or entry missing: inherit the parent's model.
