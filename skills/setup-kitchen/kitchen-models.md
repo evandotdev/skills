@@ -15,7 +15,7 @@ Never write a value you have not confirmed is available. `inherit-parent` is alw
 
 ### 2. Load current state
 
-Collect names. Recipes: file stems of `skills/cook/recipes/*.md`, else `.agents/skills/cook/recipes/*.md`, else `~/.agents/skills/cook/recipes/*.md`. Skills: frontmatter `name` of each `skills/<name>/SKILL.md` and `skills/<group>/<name>/SKILL.md` (same fallbacks under `.agents/skills/` and `~/.agents/skills/`). Skip `/cook` and `/setup`. If a recipe and a skill share a name, label the recipe `recipe <name>`.
+Collect names. The skills root is the parent of this skill's base directory, else `.agents/skills/` in the project, else `~/.agents/skills/`. Recipes: file stems of `<root>/cook/recipes/*.md`. Skills: frontmatter `name` of each `<root>/<name>/SKILL.md`. Skip `/cook` and `/setup`. If a recipe and a skill share a name, label the recipe `recipe <name>`.
 
 Collect named roles. Search each skill's `SKILL.md` and its reference files for lines that mention `kitchen-models.mdc`. Each mention of the form ``the `<role>` entry`` names a role, for example `how explorer` in the `/how` skill. Add each role as a name, in file order. A skill with roles uses its role names instead of its own name.
 

@@ -18,7 +18,7 @@ This skill is read-only. Do not post, comment, vote, message, subscribe, or chan
 
 ## Browser
 
-Use [/browser](../../browser/SKILL.md). Do not use WebFetch, curl, or anonymous HTTP.
+Use [/browser](../browser/SKILL.md). Do not use WebFetch, curl, or anonymous HTTP.
 
 Open Reddit and confirm the session is logged in. If you see a login wall, CAPTCHA, block page, or empty gated feed, stop and ask the user to log in.
 

@@ -5,11 +5,13 @@
       "name": "WIP",
       "source": "./",
       "skills": [
-        "./skills/wip/antislop",
-        "./skills/wip/ask-chef",
-        "./skills/wip/claude-multi-account",
-        "./skills/wip/reddit-market-research",
-        "./skills/wip/seo-competitive-analysis"
+        "./skills/antislop",
+        "./skills/ask-chef",
+        "./skills/claude-multi-account",
+        "./skills/quiz-knowledge",
+        "./skills/reddit-market-research",
+        "./skills/seo-competitive-analysis",
+        "./skills/tailor-resume"
       ]
     },
     {
@@ -17,6 +19,7 @@
       "source": "./",
       "skills": [
         "./skills/answer",
+        "./skills/browser",
         "./skills/commit-cc",
         "./skills/cook",
         "./skills/create-verification-skill",
@@ -40,7 +43,7 @@
       "name": "Sales/SEO/GTM",
       "source": "./",
       "skills": [
-        "./skills/sales/submit-indexnow"
+        "./skills/submit-indexnow"
       ]
     }
   ]

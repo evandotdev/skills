@@ -16,9 +16,10 @@ Add as needed if scope doesn't match below
 # SKILL GUIDELINES
 
 - Skill must exist only in `skills/`
-- Path is `skills/<name>/SKILL.md` or `skills/<group>/<name>/SKILL.md`. One group level only. Group folders have no `SKILL.md`.
+- Path is `skills/<name>/SKILL.md`. Keep `skills/` flat; groups (WIP, Core, Sales/SEO/GTM) exist only as plugins in `.claude-plugin/marketplace.json`. Add each new skill to one plugin there.
 - Frontmatter `name` matches the leaf directory. Slash command is `/<name>` in Cursor and Claude Code.
-- Skills in `skills/` must be listed in the top level README.md under the `skills` heading, grouped by folder, and must be linked to the SKILL.md
+- If the user specifies a default model during skill create/edit, add the name and model to the defaults table in `skills/setup-kitchen/kitchen-models.md`.
+- Skills in `skills/` must be listed in the top level README.md under the `skills` heading, grouped by marketplace plugin, and must be linked to the SKILL.md
 
 # RECIPE GUIDELINES
 

@@ -5,7 +5,7 @@ description: Routes a task to one of the user's recipes and runs it. Use when th
 
 # Cook
 
-Pick one recipe from this folder (`skills/cook/recipes/` from repository root or `recipes/` in this folder).
+Pick one recipe from `recipes/` in this skill's folder.
 Run it.
 
 ## Non-negotiables

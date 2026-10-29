@@ -9,13 +9,13 @@ Answer from the library's files, not from memory. Read-only: do not edit files o
 
 ## Steps
 
-1. Find the library root: the repository holding `skills/cook/recipes/`. If not in the current directory, read `https://github.com/evandotdev/skills` instead.
+1. Find the skills root: the parent of this skill's base directory, else `.agents/skills/` in the project, else `~/.agents/skills/`. It holds one folder per skill, `<name>/SKILL.md`. If neither holds `cook/recipes/`, read `https://github.com/evandotdev/skills` instead.
 2. Read the sources that match the question:
 
-- Overview or install: `README.md`.
-- A skill: `skills/**/SKILL.md` for that skill, and its linked reference files.
-- Which recipe fits a task: `grep -H -m 1 '' skills/cook/recipes/*.md`, then the matching recipe in full.
-- How `/cook` works: `skills/cook/SKILL.md`.
+- Overview or install: `README.md` at `https://github.com/evandotdev/skills`.
+- A skill: `<root>/<name>/SKILL.md`, and its linked reference files.
+- Which recipe fits a task: `grep -H -m 1 '' <root>/cook/recipes/*.md`, then the matching recipe in full.
+- How `/cook` works: `<root>/cook/SKILL.md`.
 
 3. Answer in plain prose with the exact slash command, e.g. `/how`. Cite file paths. If the files do not answer it, say so. Do not guess.
 
