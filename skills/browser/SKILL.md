@@ -25,6 +25,7 @@ In cursor-agent or Codex, if the `playwright` tools are missing, stop and tell t
 
 ## Rules
 
+- Save every screenshot and snapshot under `~/.agents/tmp/browser-screenshots/`, as an absolute path, create if it doesn't exist.
 - Open a new tab. Do not touch the user's existing tabs unless asked.
 - Browse at human pace: one page at a time, with pauses between them.
 - On a CAPTCHA, login wall, or block page, stop and report it so the user can clear it.
