@@ -10,15 +10,11 @@ description: Find a handoff document written by /handoff and continue the sessio
    - `~/.agents/handoff/`
 2. Pick the doc:
    - If the user passed arguments, match them against file names and goals.
-   - Exactly one unread doc: use it.
-   - Otherwise list docs newest first, with path, mtime, first goal line, and read marker. Ask the user to pick.
+   - Exactly one doc: use it.
+   - Otherwise list docs newest first, with path, mtime, and first goal line. Ask the user to pick.
    - None found: tell the user and stop.
 3. Read the doc and every artifact it references. Verify the stated current state still holds (branch, files, commits). Report any drift.
-4. Insert this line at the top of the doc, then a blank line. Keep the rest unchanged. Never move or delete the doc.
-
-   `Read at <DDMMYYYY-HHMMSS>`
-
-   Use local time.
+4. Delete the doc. A handoff is read once, and its content is now in this session.
 5. Summarize goal, current state, and next step. Continue with the next step unless the doc lists open questions for the user. Ask those first.
 
 **Reply:** handoff path, goal, current state, drift found, next step.
