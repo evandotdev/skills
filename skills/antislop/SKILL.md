@@ -2,6 +2,7 @@
 name: antislop
 description: Rewrites wordy phrases in prose, docs, skills, and instructions into shorter forms with the same meaning. Use when the user runs /antislop, asks to tighten or de-slop text, or reviews writing for wordiness.
 ---
+
 # Antislop
 
 Scan the given text or files. List each wordy phrase with a shorter rewrite. Do not edit files unless the user asks.
@@ -10,9 +11,7 @@ Scan the given text or files. List each wordy phrase with a shorter rewrite. Do 
 
 Apply every pattern in [PATTERNS.md](PATTERNS.md). Name the pattern term in each finding.
 
-
-
-# Word Substiutions:
+## Word Substitutions
 
 - "using" replaces "leveraging"
 
