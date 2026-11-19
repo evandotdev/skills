@@ -1,4 +1,4 @@
-# Patterns
+# Linguistics
 
 ## Umbrella terms
 
