@@ -64,6 +64,8 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 
 ### WIP
 
+TODO: none of these skills have evals yet. Add them with `/create-skill-eval`, then move each skill to a stable plugin.
+
 | Skill                                                                                            | For                                                                                      |
 | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
 | [`/antislop`](skills/antislop/SKILL.md)                                                 | Rewrite wordy phrases into shorter forms with the same meaning.                                 |
