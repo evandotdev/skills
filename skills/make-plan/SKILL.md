@@ -1,23 +1,21 @@
 ---
 name: make-plan
-description: Writes an implementation plan before any code changes, for any change type (feature, bugfix, perf, refactor, migration, infra, docs, research). The plan states reasoning steps, key decisions, data shapes, and essential TODOs such as cross-service refactors, log checks, and MCP connection checks. Use when the user runs /make-plan, a recipe calls it, or the user asks for a plan before building, fixing, or refactoring.
+description: Writes an implementation plan before any code changes, from a scope the caller passes. The plan states reasoning steps, key decisions, data shapes, and essential TODOs such as cross-service refactors, log checks, and MCP connection checks. Use when the user runs /make-plan, a recipe calls it, or the user asks for a plan before building, fixing, or refactoring.
 ---
 
-Scope the change, investigate, then write the plan.
+Take the scope from the caller, investigate, then write the plan.
 
 Blocked at any step (MCP or CLI not connected, logs unreachable, open decision): stop, and return to the caller with the blocker and recommended next steps. Do not plan around it.
 
 # Scope
 
-Call `/interview` skill to scope the change. Ask user for approval to skip only if an ADR exists.
+The caller passes the scope: the interview result (ADR or brief), what to investigate, and what the plan must hold. No scope: return to the caller and ask for one.
 
-- The interview result (ADR, or brief when no ADR was written) is the source of truth for scope and decisions. Per `/principle-single-source-of-truth`, the plan links it and never restates it.
-- Do not ask again what the interview answered unless ambiguous/contradictory/non-obvious statements arise.
-- Pick the plan type per [references/plan-types.md](references/plan-types.md).
+- The scope is the source of truth. Per `/principle-single-source-of-truth`, the plan links it and never restates it.
 
 # Investigate
 
-Read only what the plan needs. Run the type's investigation from the reference, plus:
+Read only what the plan needs. Run the caller's investigation, plus:
 
 - Code: entry points, the services involved, and their callers.
 - Logs: read local/dev/production logs, depending on what is available. Read, never write production logs. Quote the shortest decisive line.
@@ -27,11 +25,11 @@ Stop when every TODO can name a concrete file, service, or command.
 
 # Plan
 
-Write these sections in order, plus what the type's row requires. Leave out a section only if it has no content, and say so in one line.
+Write these sections in order, plus what the caller's scope requires. Leave out a section only if it has no content, and say so in one line.
 
-- **Goal:** one sentence: type, what changes, and how to tell it is done. Link the interview result.
+- **Goal:** one sentence: what changes, and how to tell it is done. Link the scope.
 - **Reasoning:** numbered steps from the evidence to the approach. Each step cites a `file_path:line`, a log line, or a tool result.
-- **Key decisions:** only decisions made during investigation. Each has **Decision**, **Why** (1-2 sentences), and **Rejected** (alternatives, and why each lost). Mark hard-to-reverse decisions, or those affecting public APIs, data, security, or billing. Confirm these with `/interview` before Present.
+- **Key decisions:** only decisions made during investigation. Each has **Decision**, **Why** (1-2 sentences), and **Rejected** (alternatives, and why each lost). Mark hard-to-reverse decisions, or those affecting public APIs, data, security, or billing. Call them out in Present.
 - **Data shape:** data that crosses a boundary (API, DB, queue, service call) as a type or JSON example. For a change, show before and after.
 - **TODOs:** an ordered checklist. Each item names where it happens and how to verify it.
 - **Risks:** unknowns, and what would change the plan.

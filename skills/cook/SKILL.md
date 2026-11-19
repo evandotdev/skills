@@ -15,23 +15,22 @@ The Principles section below grounds every trigger. In your reply, name each pri
 ## Steps
 
 1. Read only the first line of each recipe: `grep -H -m 1 '' recipes/*.md`.
-2. Pick the recipe:
+2. Pick the recipe(s) and report your choice to the user.
 
 - Match the recipe title or user intent.
-- If no recipe or >=2 recipes match, determine an appropriate ordering to apply recipes.
+- If >=2 recipes match, determine an appropriate ordering to apply recipes.
 
-3. Tell the user which recipe(s) you picked.
-4. Read the picked recipe in full. Open the todolist/tasklist per Recipes.
-5. Feature, perf, or bugfix task only: plan, hand off, and delegate in this session. Other tasks (e.g. authoring a skill): skip to step 6 and run every recipe step in this session.
+3. Open the todolist/tasklist per Recipes.
+4. Feature, perf, or bugfix task only: plan, hand off, and delegate in this session. Other tasks (e.g. authoring a skill): skip to step 6 and run every recipe step in this session.
 
-- Run the recipe's steps up to and including its `/make-plan` step. A recipe with no `/make-plan` step: run `/make-plan` first. Its TODOs are the remaining recipe steps applied to this task.
+- Run the recipe's steps up to and including its `/make-plan` step. A recipe with no `/make-plan` step: run `/interview`, then `/make-plan` with the matching row of Plan scopes. Its TODOs are the remaining recipe steps applied to this task.
 - `/handoff` with the argument `implement <recipe> recipe`. The doc names the recipe file, the next step, and the approved plan.
 - `/implement` with the handoff doc path. The Cursor subagent runs the remaining steps per step 6.
 - Any of these returns a blocker: stop `/cook` and return it to the caller with its recommended next steps.
 
 6. Run each step in order:
 
-- Step names a skill (`/skill-name`): invoke it with the harness's skill tool or slash command (Skill tool in Claude Code), matching namespaced names such as `<plugin>:skill-name`. If no skill tool exists, read the skill's `SKILL.md` and follow it. If the skill is missing, stop and tell the user.
+- Step names a skill (`/skill-name`): invoke it with the harness's skill tool or slash command, matching namespaced names such as `<plugin>:skill-name`. Otherwise read the skill's `SKILL.md` and follow it. If the skill is missing, stop and tell the user.
 - Step is a plain instruction: do it.
 - Step fails: stop and report the failure. Do not skip to the next step.
 - Step spawns a subagent: use the `<recipe>` entry (the recipe file stem) of `~/.cursor/rules/kitchen-models.mdc`. In Claude Code the subagent is an Orca Cursor worker per `/orchestration` at fan-out depth 1 (coordinator only): `worker-start --agent cursor --worktree current`. A read-only subagent's `--spec` adds "Read-only: do not edit files."
@@ -41,6 +40,17 @@ The Principles section below grounds every trigger. In your reply, name each pri
 # Recipes
 
 The picked recipe is `recipes/<title>.md`, with the title in kebab case, hyphens kept and other punctuation dropped. Open a todolist/tasklist whose first items are its steps, copied verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line skip: <reason>.
+
+# Plan scopes
+
+For tasks with no recipe of their own. Pass the matching rows to `/make-plan`; a task that spans rows uses each.
+
+| Task            | Investigate                                            | The plan must also hold                                                                                   |
+| --------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| refactor        | Every caller and test of the code that moves.          | Behavior that must not change and the tests that prove it. Order of moves that keeps each commit working. |
+| migration       | The schema, data volume, and every reader and writer.  | Before and after shape, backfill, deploy order, rollback, and the check that proves it worked.            |
+| infra or config | The current config and where each environment gets it. | Per-environment change, secrets touched (names only, never values), rollback.                             |
+| research        | The sources and tools to query.                        | The question, sources, and the shape of the answer. No code TODOs.                                        |
 
 # Principles
 

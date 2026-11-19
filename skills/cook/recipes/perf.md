@@ -1,6 +1,6 @@
 # Perf
 
-1. **Plan.** `/make-plan` with type perf. Do not change code before you have a baseline. Take the largest cause first. `/principle-guard-context-window`, `/principle-write-less-code`, `/principle-minimize-reader-load`
+1. **Plan.** `/interview`, then `/make-plan`. Investigate: measure the baseline on the real workload or its closest copy, `/how` over the hot path, and profile with a profiler, traces, or logs. The plan must also hold the metric (latency p95, CPU time, cost, throughput, bundle size), workload, target, baseline number and method, and causes ranked by share of the metric. Score options on expected gain, diff size, and risk; prefer removing work over adding caches or layers. Do not change code before you have a baseline. Take the largest cause first. `/principle-guard-context-window`, `/principle-write-less-code`, `/principle-minimize-reader-load`
 2. **Implement.** Make one change at a time, so that each gain stays measurable. Behavior must not change. `/principle-write-less-code`, `/principle-single-source-of-truth`
 3. **Test.** Existing tests pass. Add a test if the change touches behavior that tests do not cover.
 4. **Measure again.** Use the plan's baseline method. Keep the change only if the metric improved. Repeat steps 2-4 for the next cause until you reach the target or the gains stop.
