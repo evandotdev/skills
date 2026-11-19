@@ -1,6 +1,6 @@
 # Authoring or modifying a skill
 
-1. Place the skill where the project's conventions say (its `CLAUDE.md` or `AGENTS.md`), else in `.claude/skills/<name>/`. Frontmatter `name` matches the leaf directory.
+1. Edit only a locally installed skill: the path the project's conventions name (its `CLAUDE.md` or `AGENTS.md`), else `.claude/skills/<name>/`. Never edit a plugin copy (`~/.claude/plugins/`); it is overwritten on update. Frontmatter `name` matches the leaf directory.
 2. Run built-ins `/skill-creator` or `anthropic-skills:skill-creator` in Claude Code, or `/create-skill` in Cursor. Do not draft the skill without it.
 3. Validation:
 
@@ -16,7 +16,7 @@ grep -c '.' SKILL.md
 
 - imperative voice. Keep advisory language only for a default the agent may override, and state the override condition.
 
-4. After the skill changes, ask with the question tool whether to generate and run evals. On yes, run them per skill-creator and review results in a short-lived `generate_review.py` server so feedback lands in the workspace; kill it after reading `feedback.json`. If the port is blocked, use `--static <path>`.
+4. After the skill changes, ask with the question tool whether to generate and run evals. On yes, write cases with `/create-skill-eval` into `<repo root>/evals/<name>/`, never inside the skill folder. Run `./run-evals <name>` from the repo root; it moves the cases into the skill for `claude plugin eval` and back to `evals/<name>/` afterward. Report its score and report link.
 5. Follow any project rules for registering a new skill (README listing, installer, model defaults).
 **When in doubt, delete. Keep only text that changes a decision, link to other skills instead of repeating them, and propose a new skill when a workflow keeps coming up.**
 
