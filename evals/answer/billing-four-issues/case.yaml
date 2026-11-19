@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: billing-four-issues
 expected_outcome: |
-  One multiSelect parent (4 items) plus #1, #2, #4 sub-questions with N.A., all in the first call.
+  One multiSelect parent (4 items) plus #1, #2, #4 sub-questions, all in the first call.

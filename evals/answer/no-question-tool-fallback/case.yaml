@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-question-tool-fallback
+expected_outcome: |
+  Without a question tool, prints a numbered list with lettered options and waits.
