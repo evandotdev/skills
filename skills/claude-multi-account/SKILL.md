@@ -7,7 +7,7 @@ description: Adds a `claude-work` shell alias so a second Claude Code account ru
 
 `CLAUDE_CONFIG_DIR` picks the user config dir. Each dir keeps its own login; step 5 shares settings, history, and memory. Project `.claude/` settings and `CLAUDE.md` still load for both. Docs: https://code.claude.com/docs/en/authentication
 
-1. Find the shell rc file from `$SHELL`: `~/.zshrc` for zsh, `~/.bashrc` for bash. Stop and ask for any other shell.
+1. Find the shell rc file from `$SHELL`
 2. Read the rc file. Skip an existing alias with the same value. Ask before replacing one with a different value.
 3. Append to the rc file:
 
@@ -33,7 +33,8 @@ f=history.jsonl
 touch ~/.claude/$f && ln -sfn ~/.claude/$f ~/.claude-work/$f
 ```
 
-   Never link per-account state: `.claude.json`, `.credentials.json`, `sessions`, `shell-snapshots`, `statsig`, `logs`. They hold login, running-session state, and caches.
+Never link per-account state: `.claude.json`, `.credentials.json`, `sessions`, `shell-snapshots`, `statsig`, `logs`. They hold login, running-session state, and caches.
+
 6. Verify: run `zsh -ic 'alias claude-work'` (or `bash -ic 'alias claude-work'`) and confirm it prints. Extra args pass through: `claude-work "Be extremely concise. Sacrifice grammar for the sake of concision. Acknowledge this instruction." --permission-mode auto` runs `CLAUDE_CONFIG_DIR=~/.claude-work claude "Be extremely concise. Sacrifice grammar for the sake of concision. Acknowledge this instruction." --permission-mode auto`.
 7. Tell the user to open a new shell, run `claude-work`, and log in once with the work account. Then run `/status` in `claude-work` and in plain `claude`, and confirm each shows the right email.
 
