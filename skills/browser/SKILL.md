@@ -11,7 +11,7 @@ It drives the user's real Chrome profile through the Playwright MCP Bridge exten
 
 ## Claude Code
 
-Do not drive the browser from Claude Code. Delegate the whole browser task to `cursor-agent`, using the `cursor` value of the `browser` entry in `~/.cursor/rules/kitchen-models.mdc` (missing: omit `--model`):
+Do not drive the browser from Claude Code. Delegate the whole browser task to `cursor-agent`, using the `browser` entry of `~/.cursor/rules/kitchen-models.mdc`:
 
 ```bash
 cursor-agent -p --approve-mcps --model <browser cursor value> "<task>"
@@ -27,7 +27,7 @@ In cursor-agent or Codex, if the `playwright` tools are missing, stop and tell t
 
 - Save every screenshot and snapshot under `~/.agents/tmp/browser-screenshots/`, as an absolute path, create if it doesn't exist.
 - Open a new tab. Do not touch the user's existing tabs unless asked.
-- Browse at human pace: one page at a time, with pauses between them.
-- On a CAPTCHA, login wall, or block page, stop and report it so the user can clear it.
+- Browse at poweruser human pace: one page at a time, with short pauses between them.
+- On a CAPTCHA, login wall, or block page defer back to the user.
 - Before you submit a form, post, send, or buy, get the user's approval. Headless: stop and report what you would submit.
-- If three actions fail in a row, stop and report the blocker.
+- If 10 actions fail in a row, stop and report the blocker to the user.
