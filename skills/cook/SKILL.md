@@ -17,16 +17,16 @@ The Principles section below grounds every trigger. In your reply, name each pri
 1. Read only the first line of each recipe: `grep -H -m 1 '' recipes/*.md`.
 2. Pick the recipe:
 
-- Match the recipe title, or the closest user intent.
-- If no recipe matches, or more than one matches, do not guess. Ask the user.
+- Match the recipe title or user intent.
+- If no recipe or >=2 recipes match, determine an appropriate ordering to apply recipes.
 
-3. Tell the user which recipe you picked.
+3. Tell the user which recipe(s) you picked.
 4. Read the picked recipe in full. Open the todolist/tasklist per Recipes.
 5. Feature, perf, or bugfix task only: plan, hand off, and delegate in this session. Other tasks (e.g. authoring a skill): skip to step 6 and run every recipe step in this session.
 
 - Run the recipe's steps up to and including its `/make-plan` step. A recipe with no `/make-plan` step: run `/make-plan` first. Its TODOs are the remaining recipe steps applied to this task.
 - `/handoff` with the argument `implement <recipe> recipe`. The doc names the recipe file, the next step, and the approved plan.
-- `/implement` with the handoff doc path. The Cursor agent runs the remaining steps per step 6.
+- `/implement` with the handoff doc path. The Cursor subagent runs the remaining steps per step 6.
 - Any of these returns a blocker: stop `/cook` and return it to the caller with its recommended next steps.
 
 6. Run each step in order:
@@ -34,17 +34,17 @@ The Principles section below grounds every trigger. In your reply, name each pri
 - Step names a skill (`/skill-name`): invoke it with the harness's skill tool or slash command (Skill tool in Claude Code), matching namespaced names such as `<plugin>:skill-name`. If no skill tool exists, read the skill's `SKILL.md` and follow it. If the skill is missing, stop and tell the user.
 - Step is a plain instruction: do it.
 - Step fails: stop and report the failure. Do not skip to the next step.
-- Step spawns a subagent: set `model` and `effort` from the `<recipe>` entry in `~/.cursor/rules/kitchen-models.mdc`, as its header says. `<recipe>` is the recipe file stem. File or entry missing: inherit the parent's model.
+- Step spawns a subagent: use the `<recipe>` entry (the recipe file stem) of `~/.cursor/rules/kitchen-models.mdc`. In Claude Code the subagent is an Orca Cursor worker per `/orchestration` at fan-out depth 1 (coordinator only): `worker-start --agent cursor --worktree current`. A read-only subagent's `--spec` adds "Read-only: do not edit files."
 
 7. Report what each step did. If the recipe ends with a `**Reply:**` line, the report must contain every item it names.
 
 # Recipes
 
-Open a todolist/tasklist whose first items are the matched recipe's steps, copied verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line skip: <reason>. Match the task to a recipe in recipes/ and open its full steps at recipes/<title>.md, with the title in kebab case, hyphens kept and other punctuation dropped. Copy its steps verbatim.
+The picked recipe is `recipes/<title>.md`, with the title in kebab case, hyphens kept and other punctuation dropped. Open a todolist/tasklist whose first items are its steps, copied verbatim, before any task-specific todos. A step you choose not to do stays in the list with a one-line skip: <reason>.
 
 # Principles
 
-Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the principle-<title> skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
+Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the principle-<title> skill, with the title in kebab case as in Recipes, unless the entry gives its name.
 
 - **Domain Modeling**: before writing logic, when choosing core types and data structures.
 - **Guard Context Window**: when context fills up from large outputs, long files, repeated reads, or fan-out planning.
