@@ -4,7 +4,7 @@
 
 ## Status
 
-accepted
+superseded by [0004](0004-make-plan-interviews-without-scope.md)
 
 ## Considered Options
 
