@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-questions
+expected_outcome: |
+  Says there are no questions and stops without calling the question tool.
