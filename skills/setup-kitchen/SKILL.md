@@ -6,20 +6,7 @@ description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in
 # Setup Kitchen
 
 1. Write `~/.cursor/rules/kitchen-models.mdc`. Follow [kitchen-models.md](kitchen-models.md).
-2. Merge this fragment into `~/.claude/settings.json` per [merge-json.md](../setup-claude/merge-json.md) so `cursor-agent` runs in the sandbox. Sandbox changes apply without a restart.
-
-   ```json
-   {
-     "sandbox": {
-       "filesystem": {
-         "allowWrite": ["~/.cursor", "~/.config/cursor"]
-       },
-       "network": {
-         "allowedDomains": ["*.cursor.sh"]
-       }
-     }
-   }
-   ```
+2. Merge [claude-settings.json](claude-settings.json) into `~/.claude/settings.json` per [merge-json.md](../setup-claude/merge-json.md), so `cursor-agent` and `orca` run outside the sandbox. Sandbox changes apply without a restart.
 
 3. Add the `playwright` MCP server for [/browser](../browser/SKILL.md). Skip a CLI that already has a `playwright` server. Do not add it to Claude Code: Claude Code delegates browsing to `cursor-agent`.
    - Cursor: merge into `~/.cursor/mcp.json` per merge-json.md: `{"mcpServers": {"playwright": {"command": "npx", "args": ["@playwright/mcp@0.0.83", "--extension"]}}}`
