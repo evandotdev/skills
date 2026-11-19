@@ -15,7 +15,7 @@ Blocked before launch (missing doc, CLI or MCP not connected, orchestration off)
 2. Resolve the doc's open questions with `/interview` before launch. Write the answers into the doc, marked resolved.
 3. Check `cursor-agent status` shows a logged-in account (else recommend `cursor-agent login`), and `cursor-agent mcp list` shows every MCP server the plan's TODOs need.
 4. Check `orca status --json` shows the runtime up. Orchestration off: recommend enabling it in Orca Settings → Experimental.
-5. From the project root, create one Run and start one worker. Take `<model>` from the `cursor` value of the `implement` entry in `~/.cursor/rules/kitchen-models.mdc`; no value: omit `--model`.
+5. From the project root, create one Run and start one worker. `<model>`: the `implement` entry of `~/.cursor/rules/kitchen-models.mdc`.
 
    ```sh
    orca orchestration run-create --objective "Implement <doc-path>" --json

@@ -67,9 +67,9 @@ description: kitchen per-recipe and per-skill model configuration
 alwaysApply: true
 ---
 # kitchen model configuration. One entry per recipe or skill that delegates. Delete a value to inherit the parent's model.
-# Cursor: pass the `cursor` value as `model`.
+# Cursor: pass the `cursor` value as `model`. Orca or cursor-agent: pass it as `--model`.
 # Claude Code: split the `claude` value `<alias>-<effort>` and pass `model: <alias>`, `effort: <effort>`.
-# No value for your harness: omit `model` and `effort`.
+# File, entry, or value missing for your harness: omit `model` and `effort` (inherits the parent's model).
 # budget: medium (high)
 
 commit:
