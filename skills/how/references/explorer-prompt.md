@@ -1,6 +1,6 @@
 # Explorer prompt
 
-Fill in `{question}`, `{subquestion}`, and `{repo_path}`. Send the result as the Task prompt.
+Fill in `{question}`, `{subquestion}`, and `{repo_path}`. Send the result as the subagent prompt.
 
 ---
 

@@ -6,7 +6,7 @@ description: "Apply before writing logic: choosing core types and data structure
 # Domain Modeling
 
 - **Speak ubiquitous language.** Name types, fields, and functions with the domain's terms. Use `/ubiquitous-language` to record new or changed terms.
-- **Name data shape first.** Choose core types before you write any code.
+- **Name data shape first.** Choose core types and entities before you write any code.
 - **Draw bounded context.** A term has one meaning inside one context. If a word means different things in two places, model two types and translate at the edge e.g. Customer in a Sales Context VS Support Context
 - **Entity or value object.** Use an entity when identity persists through change (`Order`). Use an immutable value object when only its attributes matter (`Money`, `Address`). Prefer value objects.
 - **Guard invariants in aggregates.** Group objects that must stay consistent under one aggregate root. Change them only through the root, which enforces the rules. Reference other aggregates by ID.
