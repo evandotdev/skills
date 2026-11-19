@@ -21,6 +21,7 @@ Add as needed if scope doesn't match below
 - If the user specifies a default model during skill create/edit, add the name and model to the defaults table in `skills/setup-kitchen/kitchen-models.md`.
 - Write "ask with the question tool", never per-harness tool names; only `/answer` names them ([ADR 0001](docs/adr/0001-generic-question-tool-wording.md)).
 - Skills in `skills/` must be listed in the top level README.md under the `skills` heading, grouped by marketplace plugin, and must be linked to the SKILL.md
+- Eval cases live in `evals/<name>/` at the repo root, never inside `skills/`, so `npx skills add` does not install them ([ADR 0002](docs/adr/0002-runtime-only-skill-folders.md)). Format and run command: [EVAL-FORMAT.md](skills/create-skill-eval/EVAL-FORMAT.md).
 
 # RECIPE GUIDELINES
 

@@ -1,13 +1,19 @@
 # Eval case format
 
-Layout, matching `skills/answer/evals/`:
+Cases live at the repo root, outside `skills/`, so `npx skills add` never installs them. Layout, matching `evals/answer/`:
 
 ```
-skills/<name>/evals/<case>/
+evals/<name>/<case>/
 ├── prompt.md
 ├── case.yaml
 ├── graders/NN-<first-words>.md
 └── files/            # only if the case needs inputs
+```
+
+Run from the repo root; the CLI rejects `--eval-dir` paths with `..`, so the root is the plugin target. Reports land in `evals/<name>/results/` (git-ignored):
+
+```bash
+claude plugin eval . --eval-dir evals/<name> --allow-tools <tools>
 ```
 
 ## prompt.md

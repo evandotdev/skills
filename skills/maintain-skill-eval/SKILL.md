@@ -1,11 +1,11 @@
 ---
 name: maintain-skill-eval
-description: Audits a skill's evals/ against its current SKILL.md and references, flagging drifted, irrelevant, and contradicting cases and graders, then fixes the approved ones. Use when the user runs /maintain-skill-eval, after a skill's instructions change, or asks whether a skill's evals are stale, still valid, or out of date.
+description: Audits a skill's eval cases in evals/<name>/ against its current SKILL.md and references, flagging drifted, irrelevant, and contradicting cases and graders, then fixes the approved ones. Use when the user runs /maintain-skill-eval, after a skill's instructions change, or asks whether a skill's evals are stale, still valid, or out of date.
 ---
 
 # Maintain Skill Eval
 
-1. Read the target skill's `SKILL.md`, its linked references, and every case in `evals/`. Run `git log -p -- skills/<name>/SKILL.md` to see which rules changed since each case was last touched.
+1. Read the target skill's `SKILL.md`, its linked references, and every case in `evals/<name>/`. Run `git log -p -- skills/<name>/SKILL.md` to see which rules changed since each case was last touched.
 2. Classify each case and grader:
    - **Contradicts**: a grader or `expected_outcome` demands behavior the current instructions forbid or replace.
    - **Drifted**: still valid in intent, but names old terms, limits, steps, tools, or file paths.
