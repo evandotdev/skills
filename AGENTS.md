@@ -16,6 +16,7 @@ Add as needed if scope doesn't match below
 # SKILL GUIDELINES
 
 - Skill must exist only in `skills/`
+- Write home paths as `~`, never the expanded `$HOME` (e.g. `/Users/<name>`).
 - Path is `skills/<name>/SKILL.md`. Keep `skills/` flat; groups (WIP, Core, Sales/SEO/GTM) exist only as plugins in `.claude-plugin/marketplace.json`. Add each new skill to one plugin there.
 - Frontmatter `name` matches the leaf directory. Slash command is `/<name>` in Cursor and Claude Code.
 - If the user specifies a default model during skill create/edit, add the name and model to the defaults table in `skills/setup-kitchen/kitchen-models.md`.

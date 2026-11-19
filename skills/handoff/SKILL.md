@@ -26,14 +26,14 @@ List this workspace's harness-local files under output artifacts. Encode the cur
 | cursor      | Drop leading `/`. Replace `/` and `.` with `-`. Collapse `--`.    | `~/.cursor` |
 | claude-code | Keep leading `/` as `-`. Replace `/` and `.` with `-`. Keep `--`. | `~/.claude` |
 
-Example cwd `/Users/jarvis/personal/project`:
+Example cwd `~/personal/project`, with `~` = `/Users/me`:
 
-- `~/.cursor/projects/Users-jarvis-personal-project/`
-- `~/.claude/projects/-Users-jarvis-personal-project/`
+- `~/.cursor/projects/Users-me-personal-project/`
+- `~/.claude/projects/-Users-me-personal-project/`
 
 Worktree cwd `.../project/.worktrees/feat-starter-weekly-pricing`:
 
-- `~/.cursor/projects/Users-jarvis-personal-project-worktrees-feat-starter-weekly-pricing/`
-- `~/.claude/projects/-Users-jarvis-personal-project--worktrees-feat-starter-weekly-pricing/`
+- `~/.cursor/projects/Users-me-personal-project-worktrees-feat-starter-weekly-pricing/`
+- `~/.claude/projects/-Users-me-personal-project--worktrees-feat-starter-weekly-pricing/`
 
 **Reply:** handoff location, key decisions, user goal(s), commits made if any, open decisions.
