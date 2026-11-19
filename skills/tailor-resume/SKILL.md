@@ -7,13 +7,13 @@ description: Tailors the Base Resume ~/personal/cv-private/evan-tan-resume-sg.te
 
 Input: one or more target roles (company + role), each with an optional job description.
 
-`CV` is `~/personal/cv-private/`, unless the user names another folder. The Base Resume is `CV/evan-tan-resume-sg.tex`. It builds the SG phone by default and the AU phone when compiled with `-usepretex='\def\AU{}'` (the AU flag; see `CV/docs/adr/0001`). If it is missing, stop and ask for the path.
+`CV` is `~/personal/cv-private/`, unless the user names another folder. The Base Resume is `CV/evan-tan-resume-sg.tex`. It builds the SG phone by default and the AU phone when compiled with `-usepretex='\def\AU{}'` (the AU flag; see `CV/docs/adr/0001`). If missing, stop and ask for the path.
 
 1. **Base.** Per target role, pick the country by the role's location: Singapore → SG, Australia → AU. Remote or unclear: ask. Read the Base Resume. Never edit it.
 2. **Sync the website.** Compile the Base Resume per country used: SG `latexmk -xelatex -interaction=nonstopmode -outdir=CV CV/evan-tan-resume-sg.tex`; AU adds the AU flag and `-jobname=evan-tan-resume-au`. Note its page count with `pdfinfo`. Only the SG base syncs: compare `CV/evan-tan-resume-sg.pdf` with `~/personal/website/public/evan-tan-resume.pdf` (`cmp`). If they differ, copy the base PDF over the website copy. Do not commit in the website repo.
 3. **Per target role:**
    - **Job description.** Use the one the user gave. Otherwise fetch it:
-     - Ashby boards (`jobs.ashbyhq.com/<board>`): `GET https://api.ashbyhq.com/posting-api/job-board/<board>?includeCompensation=true`. It is public and needs no auth. It returns every job on the board, so filter by job id or title. Use `descriptionPlain`.
+     - Ashby boards (`jobs.ashbyhq.com/<board>`): `GET https://api.ashbyhq.com/posting-api/job-board/<board>?includeCompensation=true`. Public, no auth. It returns every job on the board, so filter by job id or title. Use `descriptionPlain`.
      - Other boards: open the company's careers page with `/browser`.
      - Not found: ask the user.
    - **Copy.** Copy the Base Resume to `CV/tailored/evan-tan-resume-<company>-<target-position>.tex`, kebab case (e.g. `evan-tan-resume-exa-backend.tex`). If that file exists, ask whether to overwrite it or keep both.

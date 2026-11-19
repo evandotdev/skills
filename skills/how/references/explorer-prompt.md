@@ -15,7 +15,7 @@ Do not explain or summarize the system as another agent writes the explanation.
 
 - Start from entry points (routes, handlers, exports, CLI commands, config) and trace the flow through call sites.
 - Use the terms in `CONTEXT.md` if it exists.
-- Read the running code; it is the source of truth. Do not trust names, comments, or docs alone.
+- Read the running code, the source of truth. Do not trust names, comments, or docs alone.
 - Stop when your slice is covered. Do not explore other slices.
 
 Return only this, in this order:

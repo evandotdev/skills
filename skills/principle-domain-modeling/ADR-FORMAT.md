@@ -15,7 +15,7 @@ accepted
 
 ## Considered Options
 
-- {Option} — rejected; {reason}.
+- {Option} - rejected; {reason}.
 
 ## Consequences
 

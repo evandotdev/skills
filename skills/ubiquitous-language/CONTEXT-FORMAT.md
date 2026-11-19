@@ -38,6 +38,6 @@ A root `CONTEXT-MAP.md` lists each context, its `CONTEXT.md` path, and how the c
 ```md
 # Context Map
 
-- [Billing](./src/billing/CONTEXT.md) — Plans, Usage, and Paid-plan Trials
-- [Library](./src/library/CONTEXT.md) — Transcripts, Shared Work, and Private Work
+- [Billing](./src/billing/CONTEXT.md) - Plans, Usage, and Paid-plan Trials
+- [Library](./src/library/CONTEXT.md) - Transcripts, Shared Work, and Private Work
 ```

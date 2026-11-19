@@ -9,7 +9,7 @@ List skills. Read-only: do not install, edit, or run any skill.
 
 ## Steps
 
-1. List skills from the harness's available-skills listing. It is the source of truth for what can run. Given a query, keep only skills whose name or description matches it. Do not guess.
+1. List skills from the harness's available-skills listing, the source of truth for what can run. Given a query, keep only skills whose name or description matches it. Do not guess.
 2. Resolve each source, first match wins:
 - **Plugin:** the name has a `<plugin>:` prefix, or its folder is under `~/.claude/plugins/`. Source is `plugin <plugin>`.
 - **Lock file:** an entry in `~/.agents/.skill-lock.json`. Source `~/personal/skills` (`sourceType: local`) is `local (~/personal/skills)`. A `github` entry is its `source` repo, e.g. `github every-app/open-seo`.
