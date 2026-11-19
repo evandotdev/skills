@@ -11,6 +11,7 @@
         "./skills/cleanup",
         "./skills/create-skill-eval",
         "./skills/find-skill",
+        "./skills/maintain-skill-eval",
         "./skills/quiz-knowledge",
         "./skills/reddit-market-research",
         "./skills/seo-competitive-analysis",
