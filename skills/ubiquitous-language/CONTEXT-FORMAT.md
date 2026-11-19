@@ -10,10 +10,12 @@
 **AppUser**:
 The person the product is designed for.
 _Avoid_: account, client, customer
+updated_at: 19112026
 
 **Free Plan**:
 The product's free tier
 _Avoid_: trial
+updated_at: 19112026
 ```
 
 ## Rules
