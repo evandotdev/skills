@@ -9,10 +9,10 @@ Blocked at any step (MCP or CLI not connected, logs unreachable, open decision):
 
 # Scope
 
-Call `/interview` skill to scope the change. Skip it only if an ADR or brief for this change already exists in this conversation or in `docs/adr/`.
+Call `/interview` skill to scope the change. Ask user for approval to skip only if an ADR exists.
 
 - The interview result (ADR, or brief when no ADR was written) is the source of truth for scope and decisions. Per `/principle-single-source-of-truth`, the plan links it and never restates it.
-- Do not ask again what the interview answered unless ambiguous/contradictory statements arise.
+- Do not ask again what the interview answered unless ambiguous/contradictory/non-obvious statements arise.
 - Pick the plan type per [references/plan-types.md](references/plan-types.md).
 
 # Investigate
