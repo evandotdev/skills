@@ -14,7 +14,7 @@ description: Audits a skill's eval cases in evals/<name>/ against its current SK
    - **OK**: everything else.
 3. List current rules no case covers.
 4. Report a table: case, grader file, class, the conflicting instruction quoted, proposed fix (edit, delete, or rewrite). Ask with the question tool which fixes to apply.
-5. Apply approved fixes per EVAL-FORMAT.md. Renumber graders after deletes so numbering stays contiguous. Leave non-`llm` graders and `evals.json` untouched unless the user names them.
-6. Offer `/create-skill-eval` for the uncovered rules.
+5. Run `/skill-creator` or `anthropic-skills:skill-creator` and apply approved fixes with its Test Cases templates, plus the house rules in EVAL-FORMAT.md. Renumber graders after deletes so numbering stays contiguous. Leave non-`llm` graders and `evals.json` untouched unless the user names them.
+6. Offer `/create-skill-eval` for the uncovered rules; it writes them through skill-creator.
 
 **Reply:** findings table, fixes applied, uncovered rules.
