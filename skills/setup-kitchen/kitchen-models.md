@@ -15,7 +15,7 @@ Never write a value you have not confirmed is available. `inherit-parent` is alw
 
 ### 2. Load current state
 
-Collect names. The skills root is the parent of this skill's base directory, else `.agents/skills/` in the project, else `~/.agents/skills/`. Recipes: file stems of `<root>/cook/recipes/*.md`. Skills: frontmatter `name` of each `<root>/<name>/SKILL.md`. Skip `/cook` and `/setup`. If a recipe and a skill share a name, label the recipe `recipe <name>`.
+Collect names. The skills root is the parent of this skill's base directory, else `.agents/skills/` in the project, else `~/.agents/skills/`. Recipes: file stems of `<root>/cook/recipes/*.md`. Skills: frontmatter `name` of each `<root>/<name>/SKILL.md`. Skip `/cook`, `/setup-kitchen`, and `/setup-claude`. If a recipe and a skill share a name, label the recipe `recipe <name>`.
 
 Collect named roles. Search each skill's `SKILL.md` and its reference files for lines that mention `kitchen-models.mdc`. Each mention of the form ``the `<role>` entry`` names a role, for example `how explorer` in the `/how` skill. Add each role as a name, in file order. A skill with roles uses its role names instead of its own name.
 
@@ -45,7 +45,7 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 
 **(b) Apply it to the current harness's values only.** `defaults` changes no value. `unlimited`, `large`, `medium`, and `small` set the reasoning token of every real value to `max`, `xhigh`, `high`, or `medium`. The reasoning token is the last token, or the one before a trailing `fast`, on the ladder `max` > `xhigh` > `high` > `medium` > `low`. For Cursor, if the result is not a detected slug, use the same family's detected slug with the highest reasoning at or below the target, else mark the name as needing a choice. `inherit-parent` does not change.
 
-**(c) Show the names and confirm.** Show a table of every name with its `cursor` and `claude` values. Mark any current-harness value that was not detected as needing a choice, and list each entry that step 2 dropped. Ask with AskQuestion (Cursor) or AskUserQuestion (Claude Code) whether to accept as-is or change specific names. Offer the detected values plus `inherit-parent`.
+**(c) Show the names and confirm.** Show a table of every name with its `cursor` and `claude` values. Mark any current-harness value that was not detected as needing a choice, and list each entry that step 2 dropped. Ask with the question tool whether to accept as-is or change specific names. Offer the detected values plus `inherit-parent`.
 
 ### 4. Validate
 
