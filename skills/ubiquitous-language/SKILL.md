@@ -1,6 +1,6 @@
 ---
 name: ubiquitous-language
-description: Keeps domain terms and concepts consistent by documenting them in CONTEXT.md. Use when naming domain concepts, writing code, docs, ADRs, or tickets that use project terms, when a term is vague or overloaded, or when the user asks to update CONTEXT.md.
+description: Keeps domain terms and concepts consistent by documenting them in CONTEXT.md. Use when naming a new domain concept, when a term is vague, overloaded, or missing from CONTEXT.md, or when the user asks to update CONTEXT.md.
 ---
 
 # Ubiquitous Language
