@@ -62,6 +62,7 @@ npx skills add .
 | [`/antislop`](skills/antislop/SKILL.md)                                                 | Rewrite wordy phrases into shorter forms with the same meaning.                                 |
 | [`/ask-chef`](skills/ask-chef/SKILL.md)                                                 | Answer questions about this library and how to use it, including routing with `/cook`.          |
 | [`/claude-multi-account`](skills/claude-multi-account/SKILL.md)                           | Add a `claude-work` alias to run a second Claude Code account beside the default one.          |
+| [`/create-skill-eval`](skills/create-skill-eval/SKILL.md) | Write `claude plugin eval` cases (prompt, case.yaml, graders) for a skill.                      |
 | [`/cleanup`](skills/cleanup/SKILL.md)                                                   | List disposable files skills leave on disk and delete the ones you approve.                     |
 | [`/find-skill`](skills/find-skill/SKILL.md)                                             | List available skills with a one-liner and source, grouped by category.                         |
 | [`/quiz-knowledge`](skills/quiz-knowledge/SKILL.md)                                       | Quiz on topics from a knowledge file and grade answers on first principles, depth, and breadth. |
