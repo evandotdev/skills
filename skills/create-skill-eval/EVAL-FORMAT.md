@@ -10,7 +10,7 @@ evals/<name>/<case>/
 └── files/            # only if the case needs inputs
 ```
 
-Run with `./run-evals <name> [claude plugin eval options]` from the repo root. It moves the cases into `skills/<name>/evals/` so only that skill is under test, runs `claude plugin eval`, moves cases and report back (reports in `evals/<name>/results/`, git-ignored), and logs the run as a comment on the `evals: <name>` GitHub issue with the model and report link. The pre-commit hook in `.githooks/` rejects any `skills/*/evals/`.
+Run with `./run-evals <name> [claude plugin eval options]` from the repo root. It moves the cases into `skills/<name>/evals/` so only that skill is under test, runs `claude plugin eval`, moves cases and report back (reports in `evals/<name>/results/`, git-ignored), and logs the run as a comment on the `evals: <name>` GitHub issue with the model and report link. The lefthook pre-commit check rejects any `skills/*/evals/`.
 
 ## prompt.md
 

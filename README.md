@@ -21,6 +21,7 @@ npx skills add evandotdev/skills
 # or during development: install this checkout globally
 cd evandotdev/skills
 npx skills add -g .
+lefthook install   # pre-commit checks from lefthook.yml
 ```
 
 Installs are copies, so rerun `npx skills add -g .` after edits. Eval cases live in `evals/`, outside `skills/`, so they are not installed.

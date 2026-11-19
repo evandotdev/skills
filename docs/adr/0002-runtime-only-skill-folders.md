@@ -26,6 +26,6 @@ accepted
 
 - `/create-skill-eval` and `/maintain-skill-eval` read and write `evals/<name>/`; [EVAL-FORMAT.md](../../skills/create-skill-eval/EVAL-FORMAT.md) holds the layout and run command.
 - Migration: `skills/answer/evals/` moved to `evals/answer/`. Reinstall with `npx skills add -g .` to drop the stale copy in `~/.agents/skills/answer/evals/`.
-- `.githooks/pre-commit` fails while any `skills/*/evals/` exists, including mid-run; needs `git config core.hooksPath .githooks` once per clone.
+- The lefthook pre-commit check (`scripts/check-eval-location.sh`) fails while any `skills/*/evals/` exists, including mid-run; run `lefthook install` once per clone.
 - Globally installed copies in `~/.claude/skills/` may reach the baseline arm. Gate: confirm with one `--keep-temp` run which skills each arm loaded before trusting deltas.
 - Rollback: move `evals/<name>/` back under `skills/<name>/` and restore the per-skill run command; nothing else depends on the location.
