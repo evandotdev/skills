@@ -19,6 +19,7 @@ Add as needed if scope doesn't match below
 - Path is `skills/<name>/SKILL.md`. Keep `skills/` flat; groups (WIP, Core, Sales/SEO/GTM) exist only as plugins in `.claude-plugin/marketplace.json`. Add each new skill to one plugin there.
 - Frontmatter `name` matches the leaf directory. Slash command is `/<name>` in Cursor and Claude Code.
 - If the user specifies a default model during skill create/edit, add the name and model to the defaults table in `skills/setup-kitchen/kitchen-models.md`.
+- Write "ask with the question tool", never per-harness tool names; only `/answer` names them ([ADR 0001](docs/adr/0001-generic-question-tool-wording.md)).
 - Skills in `skills/` must be listed in the top level README.md under the `skills` heading, grouped by marketplace plugin, and must be linked to the SKILL.md
 
 # RECIPE GUIDELINES
