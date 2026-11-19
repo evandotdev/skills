@@ -6,7 +6,7 @@ description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in
 # Setup Kitchen
 
 1. Write `~/.cursor/rules/kitchen-models.mdc`. Follow [kitchen-models.md](kitchen-models.md).
-2. Merge this fragment into `~/.claude/settings.json` so `cursor-agent` runs in the sandbox. Union each array with existing entries; never remove an entry. Copy the file to `settings.json.bak` first, merge with `jq`, validate with `jq empty`, restore from the backup on failure, then delete the backup. Sandbox changes apply without a restart.
+2. Merge this fragment into `~/.claude/settings.json` per [merge-json.md](../setup-claude/merge-json.md) so `cursor-agent` runs in the sandbox. Sandbox changes apply without a restart.
 
    ```json
    {
@@ -22,7 +22,7 @@ description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in
    ```
 
 3. Add the `playwright` MCP server for [/browser](../browser/SKILL.md). Skip a CLI that already has a `playwright` server. Do not add it to Claude Code: Claude Code delegates browsing to `cursor-agent`.
-   - Cursor: merge into `~/.cursor/mcp.json` with the same backup, `jq` merge, and validate steps as step 2: `{"mcpServers": {"playwright": {"command": "npx", "args": ["@playwright/mcp@0.0.83", "--extension"]}}}`
+   - Cursor: merge into `~/.cursor/mcp.json` per merge-json.md: `{"mcpServers": {"playwright": {"command": "npx", "args": ["@playwright/mcp@0.0.83", "--extension"]}}}`
    - Codex: append to `~/.codex/config.toml`:
      ```toml
      [mcp_servers.playwright]
