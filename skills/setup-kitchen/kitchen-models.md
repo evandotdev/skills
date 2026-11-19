@@ -41,7 +41,7 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 
 ### 3. Budget, map, and confirm
 
-**(a) Ask for a budget.** Ask with AskQuestion (Cursor) or AskUserQuestion (Claude Code). Offer these five options with these exact labels, and name the current budget when the rule records one. With no rule, say that `defaults` is the default.
+**(a) Ask for a budget.** Ask with the question tool. Offer these five options with these exact labels, and name the current budget when the rule records one. With no rule, say that `defaults` is the default.
 
 - `defaults — keep suggested reasoning`
 - `unlimited — max reasoning`

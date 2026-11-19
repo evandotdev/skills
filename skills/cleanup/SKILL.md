@@ -20,7 +20,7 @@ Manual only. Never delete without the user's approval in this run.
    `<repo-root>` is resolved as in [handoff](../handoff/SKILL.md). Use `du -sh` for sizes and `find` for the patterns.
 
 2. **Report.** One line per location: path, file count, size. Then the total.
-3. **Ask.** Ask which locations to delete, with the interactive question tool (`AskUserQuestion` in Claude Code, `AskQuestion` in Cursor), multi-select. Nothing found: say so and stop.
+3. **Ask.** Ask which locations to delete, with the question tool, multi-select. Nothing found: say so and stop.
 4. **Delete.** Delete only the approved files. Delete the matching files, not their parent folders, except under `~/.agents/tmp/`, where subfolders go too.
 
 **Reply:** per location, what was deleted and the space freed; the total freed.

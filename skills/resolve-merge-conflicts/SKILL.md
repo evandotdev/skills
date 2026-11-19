@@ -17,7 +17,7 @@ disable-model-invocation: true
 3. Classify each hunk:
 
 - **Mechanical**: both sides can coexist (imports, formatting, adjacent edits, renames on one side and edits on the other). Resolve it yourself.
-- **Semantic**: both sides change the same behavior, or one side deletes what the other changes. Stop and ask with `AskQuestion`: quote both sides, state each intent, and offer the combined resolution you recommend.
+- **Semantic**: both sides change the same behavior, or one side deletes what the other changes. Stop and ask with the question tool: quote both sides, state each intent, and offer the combined resolution you recommend.
 
 4. Resolve:
 

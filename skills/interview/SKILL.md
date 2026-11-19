@@ -14,7 +14,7 @@ Interview the user to scope one change. Do not change code.
 
 # Ask
 
-Use AskUserQuestion. One topic per call. Put the recommended option first and mark it "(Recommended)", grounded in code or ADRs.
+Ask with the question tool. One topic per call. Put the recommended option first and mark it "(Recommended)", grounded in code or ADRs.
 
 Run every pass in order:
 

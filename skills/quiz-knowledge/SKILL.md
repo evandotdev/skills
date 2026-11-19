@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 1. **Source.** Default to `~/personal/career-ops/foundational-knowledge.md`, or use a file the user names. If neither exists, stop and ask the user for a file path.
 2. **Extract topics.** Read the file. List its topics and concepts from its headings and key terms. Do not add topics the file does not contain.
-3. **Pick topics.** Ask which topics to quiz on, with the interactive question tool (`AskUserQuestion` in Claude Code, `AskQuestion` in Cursor), multi-select.
+3. **Pick topics.** Ask which topics to quiz on, with the question tool, multi-select.
 4. **Plan.** Write one question per chosen topic. Open a todolist/tasklist with one item per question.
 5. **Quiz loop.** For each question:
    1. Ask it and wait for the answer. Give no hints. If the user asks for clarification, restate the question without adding content.
