@@ -1,6 +1,6 @@
 # ADR Format
 
-ADRs live in `docs/adr/` at the main repo root (first entry of `git worktree list`): `0001-slug.md`, `0002-slug.md`. Create `docs/adr/` only when the first ADR is needed. Number = highest existing + 1.
+ADRs live in `docs/adr/` at the main repo root (`dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`): `0001-slug.md`, `0002-slug.md`. Create `docs/adr/` only when the first ADR is needed. Number = highest existing + 1.
 
 ## Template
 

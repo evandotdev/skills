@@ -6,7 +6,7 @@ description: Find a handoff document written by /handoff and continue the sessio
 # Resume from handoff
 
 1. Find handoff docs (`*.md`) in both directories:
-   - `<repo-root>/.agents/handoff/`, where `<repo-root>` is resolved as in [handoff](../handoff/SKILL.md).
+   - `<repo-root>/.agents/handoff/`, where `<repo-root>` is `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`.
    - `~/.agents/handoff/`
 2. Pick the doc:
    - If the user passed arguments, match them against file names and goals.

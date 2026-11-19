@@ -17,7 +17,7 @@ Manual only. Never delete without the user's approval in this run.
    | `~/personal/cv-private/` (recursive) | LaTeX build files: `*.aux`, `*.fls`, `*.fdb_latexmk`, `*.log`, `*.out`, `*.xdv`, `*.synctex.gz` |
    | `~/.cursor/mcp.json.bak`, `~/.claude/settings.json.bak` | Leftover backups from `/setup-kitchen` and `/setup-claude` |
 
-   `<repo-root>` is resolved as in [handoff](../handoff/SKILL.md). Use `du -sh` for sizes and `find` for the patterns.
+   `<repo-root>` is `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`. Use `du -sh` for sizes and `find` for the patterns.
 
 2. **Report.** One line per location: path, file count, size. Then the total.
 3. **Ask.** Ask which locations to delete, with the question tool, multi-select. Nothing found: say so and stop.

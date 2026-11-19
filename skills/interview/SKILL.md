@@ -7,7 +7,7 @@ Interview the user to scope one change. Do not change code.
 
 # Ground
 
-- Find the main repo root: the first entry of `git worktree list`.
+- Find the main repo root: `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`.
 - If present, read `CONTEXT-MAP.md`, the relevant `CONTEXT.md`, and every ADR in `docs/adr/`. Skip superseded ADRs.
 - Use only glossary terms in questions. If the query uses a vague or undefined term, call `/ubiquitous-language`.
 - Skip any question the code, CONTEXT, or ADRs already answer. State the answer instead.
@@ -40,7 +40,5 @@ Test the result against "When to write one" in [ADR-FORMAT.md](../principle-doma
 
 - **Passes:** write one ADR per that format. The state × action matrix and edge shapes go in the body. Constraints, migration, deploy order, rollback, and gates go in Consequences. Rejected options go in Considered Options. The ADR is the only record of the interview.
 - **Fails:** write no file. Reply with the brief in chat: Change, Who (and who not), Out-of-box behavior, Non-goals.
-
-Ask every open question before recording.
 
 **Reply:** ADR path and any ADRs marked superseded, or the brief when no ADR is needed.
