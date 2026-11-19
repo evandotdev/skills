@@ -10,11 +10,7 @@ evals/<name>/<case>/
 └── files/            # only if the case needs inputs
 ```
 
-Run from the repo root; the CLI rejects `--eval-dir` paths with `..`, so the root is the plugin target. Reports land in `evals/<name>/results/` (git-ignored):
-
-```bash
-claude plugin eval . --eval-dir evals/<name> --allow-tools <tools>
-```
+Run with `./run-evals <name> [claude plugin eval options]` from the repo root. It moves the cases into `skills/<name>/evals/` so only that skill is under test, runs `claude plugin eval`, moves cases and report back (reports in `evals/<name>/results/`, git-ignored), and logs the run as a comment on the `evals: <name>` GitHub issue with the model and report link. The pre-commit hook in `.githooks/` rejects any `skills/*/evals/`.
 
 ## prompt.md
 

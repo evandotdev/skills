@@ -10,7 +10,7 @@ accepted
 
 - Evals inside the skill folder plus an install ignore file — rejected; no verified ignore support in `npx skills`, and any copy-based install still ships them.
 - Separate evals repo — rejected; cases drift from the skill commit they test.
-- Run `claude plugin eval` from the skill folder — rejected; the CLI rejects `--eval-dir` paths with `..`, so cases must sit below the target. The repo root is the target: `claude plugin eval . --eval-dir evals/<name>`.
+- Run `claude plugin eval . --eval-dir evals/<name>` from the repo root — rejected; the root as plugin target may load every repo skill into the with-skill arm. The CLI rejects `--eval-dir` paths with `..`, so `./run-evals` moves cases into the skill folder for the run and back after.
 
 ## Consequences
 
@@ -26,5 +26,6 @@ accepted
 
 - `/create-skill-eval` and `/maintain-skill-eval` read and write `evals/<name>/`; [EVAL-FORMAT.md](../../skills/create-skill-eval/EVAL-FORMAT.md) holds the layout and run command.
 - Migration: `skills/answer/evals/` moved to `evals/answer/`. Reinstall with `npx skills add -g .` to drop the stale copy in `~/.agents/skills/answer/evals/`.
-- With the repo root as eval target, the with-skill arm may load every repo skill, and globally installed copies in `~/.claude/skills/` may reach the baseline arm. Gate: confirm with one `--keep-temp` run which skills each arm loaded before trusting deltas.
+- `.githooks/pre-commit` fails while any `skills/*/evals/` exists, including mid-run; needs `git config core.hooksPath .githooks` once per clone.
+- Globally installed copies in `~/.claude/skills/` may reach the baseline arm. Gate: confirm with one `--keep-temp` run which skills each arm loaded before trusting deltas.
 - Rollback: move `evals/<name>/` back under `skills/<name>/` and restore the per-skill run command; nothing else depends on the location.

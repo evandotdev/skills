@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Usage: ./run-evals <skill> [claude plugin eval options...]
+# Moves evals/<skill>/ into skills/<skill>/evals/ so the skill folder is the only plugin under test,
+# runs `claude plugin eval`, moves the cases and report back, then logs the run to a GitHub issue.
+set -euo pipefail
+skill=${1:?usage: ./run-evals <skill> [claude plugin eval options...]}; shift
+root=$(git rev-parse --show-toplevel)
+src="$root/evals/$skill"; dst="$root/skills/$skill/evals"
+[ -d "$root/skills/$skill" ] || { echo "no skill: skills/$skill" >&2; exit 1; }
+[ -d "$src" ] || { echo "no eval cases: evals/$skill" >&2; exit 1; }
+[ ! -e "$dst" ] || { echo "skills/$skill/evals already exists; move it to evals/$skill first" >&2; exit 1; }
+
+restore() { [ -d "$dst" ] && mv "$dst" "$src"; }
+mv "$src" "$dst"; trap restore EXIT
+
+model=default
+args=("$@"); for i in "${!args[@]}"; do [ "${args[$i]}" = --model ] && model=${args[$((i+1))]:-default}; done
+[ "$model" = default ] && model=$(python3 -c 'import json,os;print(json.load(open(os.path.expanduser("~/.claude/settings.json"))).get("model","default"))' 2>/dev/null || echo default)
+
+tools=$(sed -n 's/^allowed_tools: *\[\(.*\)\]/\1/p' "$dst"/*/prompt.md | tr ',' '\n' | tr -d ' ' | sort -u | paste -sd, -)
+log=$(mktemp)
+(cd "$root/skills/$skill" && claude plugin eval . --allow-tools "$tools" "$@") 2>&1 | tee "$log" || true
+
+restore; trap - EXIT
+url=$(grep -o 'https://claude.ai/code/artifact/[^ ]*' "$log" | tail -1 || true)
+result=$(ls -t "$src"/results/*/aggregate-result.json 2>/dev/null | head -1 || true)
+[ -n "$result" ] || { echo "no aggregate-result.json; skipping issue log" >&2; exit 1; }
+
+body=$(python3 - "$result" "$model" "${url:-not published}" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1])); a=d["aggregates"]
+mean=lambda xs: sum(x["score"] for x in xs)/len(xs) if xs else 0
+rows="\n".join(f"| {c['name']} | {mean(c['arms'].get('with',[])):.2f} | {mean(c['arms'].get('without',[])):.2f} |" for c in d["cases"])
+print(f"""**Run** {d['startedAt']} · model `{sys.argv[2]}` · claude {d['claudeVersion']} · ${d['costUsd']:.2f}
+**Score** {a['overallScore']:.2f} · pass rate {a['overallPassRate']:.2f} · mean Δ {a.get('meanDelta',0):+.2f}
+**Report** {sys.argv[3]}
+
+| Case | With | Without |
+| --- | --- | --- |
+{rows}""")
+PY
+)
+title="evals: $skill"
+num=$(gh issue list --label evals --state all --search "in:title \"$title\"" --json number,title -q ".[] | select(.title==\"$title\") | .number" | head -1)
+if [ -z "$num" ]; then
+  gh label create evals --description "Eval run log per skill" 2>/dev/null || true
+  gh issue create --title "$title" --label evals --body "Eval run log for \`/$skill\`. Each comment is one \`./run-evals $skill\` run."$'\n\n'"$body"
+else
+  gh issue comment "$num" --body "$body"
+fi
