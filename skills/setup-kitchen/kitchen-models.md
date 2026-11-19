@@ -82,4 +82,4 @@ how explorer:
 
 ### 6. Confirm
 
-Tell the user the rule was written and that it applies to new sessions. Re-running `/setup` updates it.
+Tell the user the rule was written and that it applies to new sessions. Re-running `/setup-kitchen` updates it.
