@@ -18,10 +18,12 @@
 
 ```bash
 npx skills add evandotdev/skills
-# or during development
+# or during development: install this checkout globally
 cd evandotdev/skills
-npx skills add .
+npx skills add -g .
 ```
+
+Installs are copies, so rerun `npx skills add -g .` after edits. Eval cases live in `evals/`, outside `skills/`, so they are not installed.
 
 ## Skills
 
@@ -60,7 +62,7 @@ npx skills add .
 | Skill                                                                                            | For                                                                                      |
 | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
 | [`/antislop`](skills/antislop/SKILL.md)                                                 | Rewrite wordy phrases into shorter forms with the same meaning.                                 |
-| [`/ask-chef`](skills/ask-chef/SKILL.md)                                                 | Answer questions about this library and how to use it, including routing with `/cook`.          |
+| [`/ask-chef`](skills/ask-chef/SKILL.md)                                                 | Answer how this library's skills and recipes work, including routing with `/cook`.           |
 | [`/claude-multi-account`](skills/claude-multi-account/SKILL.md)                           | Add a `claude-work` alias to run a second Claude Code account beside the default one.          |
 | [`/create-skill-eval`](skills/create-skill-eval/SKILL.md) | Write `claude plugin eval` cases (prompt, case.yaml, graders) for a skill.                      |
 | [`/maintain-skill-eval`](skills/maintain-skill-eval/SKILL.md) | Flag drifted, irrelevant, and contradicting eval cases against a skill's current instructions. |
