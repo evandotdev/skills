@@ -16,7 +16,8 @@ grep -c '.' SKILL.md
 
 - imperative voice. Keep advisory language only for a default the agent may override, and state the override condition.
 
-4. Follow any project rules for registering a new skill (README listing, installer, model defaults).
+4. After the skill changes, ask with the question tool whether to generate and run evals. On yes, run them per skill-creator and review results in a short-lived `generate_review.py` server so feedback lands in the workspace; kill it after reading `feedback.json`. If the port is blocked, use `--static <path>`.
+5. Follow any project rules for registering a new skill (README listing, installer, model defaults).
 **When in doubt, delete. Keep only text that changes a decision, link to other skills instead of repeating them, and propose a new skill when a workflow keeps coming up.**
 
-**Reply:** skill summary, key design decision, validation notes.
+**Reply:** skill summary, key design decision, validation notes, eval results or why skipped.
