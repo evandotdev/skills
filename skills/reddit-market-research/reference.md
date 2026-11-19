@@ -38,7 +38,7 @@ Related communities: subreddit sidebar, "Also visit", wiki, and comments that na
 
 ## Subagent prompt
 
-Fill in `{topic}` and `{subreddit}`. Send the result as the Task prompt.
+Fill in `{topic}` and `{subreddit}`. Send the result as the subagent prompt.
 
 ```text
 Topic: {topic}
@@ -48,7 +48,7 @@ Read-only. Do not post, vote, comment, or message.
 Use the authenticated browser already chosen by the parent. Confirm Reddit is logged in.
 
 1. Search inside r/{subreddit} for the topic and adjacent jobs-to-be-done.
-2. Open 8-15 high-signal threads (pain, alternatives, pricing, "what do you use").
+2. Open 4-8 high-signal threads (pain, alternatives, pricing, "what do you use").
 3. Extract evidence from posts and comments only.
 
 Return markdown tables using this exact header:
