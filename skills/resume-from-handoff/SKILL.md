@@ -14,7 +14,7 @@ description: Find a handoff document written by /handoff and continue the sessio
    - Otherwise list docs newest first, with path, mtime, and first goal line. Ask the user to pick.
    - None found: tell the user and stop.
 3. Read the doc and every artifact it references. Verify the stated current state still holds (branch, files, commits). Report any drift.
-4. Delete the doc. A handoff is read once, and its content is now in this session.
+4. Delete the doc, unless you are a dispatched Orca worker (the coordinator deletes it). A handoff is read once, and its content is now in this session.
 5. Summarize goal, current state, and next step. Continue with the next step unless the doc lists open questions for the user. Ask those first.
 
 **Reply:** handoff path, goal, current state, drift found, next step.

@@ -15,28 +15,27 @@ The Principles section below grounds every trigger. In your reply, name each pri
 ## Steps
 
 1. Read only the first line of each recipe: `grep -H -m 1 '' recipes/*.md`.
-2. Pick the recipe(s) and report your choice to the user.
+2. Pick one recipe and report it to the user.
 
 - Match the recipe title or user intent.
-- If >=2 recipes match, determine an appropriate ordering to apply recipes.
 - If none match, use `figure-it-out`.
 
 3. Open the todolist/tasklist per Recipes.
-4. Feature, perf, or bugfix task only: plan, hand off, and delegate in this session. Other tasks (e.g. authoring a skill): skip to step 6 and run every recipe step in this session.
+4. Feature, perf, or bugfix task only: plan, hand off, and delegate in this session. Other tasks (e.g. authoring a skill): skip to step 5 and run every recipe step in this session.
 
 - Run the recipe's steps up to and including its `/make-plan` step. A recipe with no `/make-plan` step: run `/interview`, then `/make-plan` with the matching row of Plan scopes. Its TODOs are the remaining recipe steps applied to this task.
 - `/handoff` with the argument `implement <recipe> recipe`. The doc names the recipe file, the next step, and the approved plan.
-- `/implement` with the handoff doc path. The Cursor subagent runs the remaining steps per step 6.
+- `/implement` with the handoff doc path. The Cursor subagent runs the remaining steps per step 5.
 - Any of these returns a blocker: stop `/cook` and return it to the caller with its recommended next steps.
 
-6. Run each step in order:
+5. Run each step in order:
 
 - Step names a skill (`/skill-name`): invoke it with the harness's skill tool or slash command, matching namespaced names such as `<plugin>:skill-name`. Otherwise read the skill's `SKILL.md` and follow it. If the skill is missing, stop and tell the user.
 - Step is a plain instruction: do it.
 - Step fails: stop and report the failure. Do not skip to the next step.
-- Step spawns a subagent: use the `<recipe>` entry (the recipe file stem) of `~/.cursor/rules/kitchen-models.mdc`. In Claude Code the subagent is an Orca Cursor worker per `/orchestration` at fan-out depth 1 (coordinator only): `worker-start --agent cursor --worktree current`. A read-only subagent's `--spec` adds "Read-only: do not edit files."
+- Step spawns a subagent: follow [delegate.md](delegate.md).
 
-7. Report what each step did. If the recipe ends with a `**Reply:**` line, the report must contain every item it names.
+6. Report what each step did. If the recipe ends with a `**Reply:**` line, the report must contain every item it names.
 
 # Recipes
 
