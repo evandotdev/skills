@@ -1,6 +1,6 @@
 ---
 name: cleanup
-description: Lists disposable files that skills leave on the local disk, with sizes, and deletes the ones the user approves. Use when the user runs /cleanup or asks to free disk space taken by agent leftovers.
+description: Lists disposable files that skills leave on the local disk, with sizes, and deletes the ones the user approves. Run with /cleanup.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: quiz-knowledge
-description: Quizzes the user on topics from a knowledge file and grades each answer as a strict senior AI engineering interviewer. Use when the user runs /quiz-knowledge or asks to be quizzed on their foundational knowledge.
+description: Quizzes the user on topics from a knowledge file and grades each answer as a strict senior AI engineering interviewer. Run with /quiz-knowledge.
 disable-model-invocation: true
 ---
 # Quiz Knowledge
