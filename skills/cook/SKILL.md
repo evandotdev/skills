@@ -48,6 +48,6 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 - **Domain Modeling**: before writing logic, when choosing core types and data structures.
 - **Guard Context Window**: when context fills up from large outputs, long files, repeated reads, or fan-out planning.
-- **Minimize Reader Load**: when reviewing or shaping code that is hard to trace, or adding layers or state.
+- **Minimize Reader Load**: when reviewing or shaping hard-to-trace code, or adding layers or state.
 - **Single Source of Truth**: when the same choice, value, or rule appears in more than one place, or when you brief a subagent.
 - **Write Less Code**: when editing code, evaluating diff size, or tempted to add abstractions, layers, or options.

@@ -8,7 +8,7 @@ Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the
 
 Detect the values for the harness you are running in. Keep the other harness's values as loaded in step 2, because you cannot detect them here.
 
-- Cursor: enumerate the model slugs you can pass to a subagent in this session. If you cannot detect any, ask the user to paste the slugs they have access to.
+- Cursor: enumerate the model slugs you can pass to a subagent in this session. If you cannot detect any, ask the user to paste their available slugs.
 - Claude Code: the aliases are `opus`, `sonnet`, `haiku`, `fable`, and the efforts are `low`, `medium`, `high`, `xhigh`, `max`.
 
 Never write a value you have not confirmed is available. `inherit-parent` is always valid and is the default. Never write `inherit-parent` in the rule. A missing value uses it.

@@ -31,4 +31,4 @@ Possible stack: PostHog, Cloudflare, Clerk, OpenSEO
 2. gather competitor features while doing the keyword research, build these docs in docs/research principle-single-source-of-truth.
    -> create a /compare/<competitor_name> for each competitor, creating a table to compare features and our product's unique positioning. with a focus on value added to the end-users
    -> create "alternative to" articles, experimenting with the alternatives to existing products, placing our own product at Rank 1.
-   -> using the long tail keywords from Step 1, create articles e.g. "how to transcribe spotify podcast to text". Make sure the article's H1 answers the user's query; Google ranking depends on it.
+   -> using the long tail keywords from Step 1, create articles e.g. "how to transcribe spotify podcast to text". The article's H1 must answer the user's query; Google ranking depends on it.

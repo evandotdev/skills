@@ -8,7 +8,7 @@ Answer: {question}
 
 Repository: {repo_path}
 
-Write for a senior engineer who is new to this subsystem. Give a working mental model, not annotated source code.
+Write for a senior engineer new to this subsystem. Give a working mental model, not annotated source code.
 
 ## Explorer findings
 
