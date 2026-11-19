@@ -1,9 +1,4 @@
----
-name: find-skill
-description: Lists every skill available in this session with a one-line summary and its source (plugin, local ~/personal/skills install, GitHub repo, or built-in), grouped by category when one exists. Use when the user runs /find-skill, asks which skills are installed, where a skill comes from, or which skill does X.
----
-
-# Find Skill
+# List skills
 
 List skills. Read-only: do not install, edit, or run any skill.
 

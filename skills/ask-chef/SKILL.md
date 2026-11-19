@@ -1,13 +1,13 @@
 ---
 name: ask-chef
-description: Answers questions about the evandotdev/skills library, its skills and recipes, and how to use them, including how /cook routes a request. Use when the user runs /ask-chef or asks how a skill or recipe works, which recipe fits a task, or how to use this library.
+description: Answers questions about the evandotdev/skills library, its skills and recipes, and how to use them, including how /cook routes a request, and lists every skill available in this session with its source. Use when the user runs /ask-chef, asks how a skill or recipe works, which recipe fits a task, which skills are installed, where a skill comes from, or which skill does X.
 ---
 
 # Ask Chef
 
 Answer from the library's files, not from memory. Read-only: do not edit files or run a recipe.
 
-Listing skills or finding which skill does X: run `/find-skill`.
+Listing skills, their sources, or which skill does X: follow [LIST-SKILLS.md](LIST-SKILLS.md) instead of the steps below.
 
 ## Steps
 
