@@ -13,7 +13,7 @@ description: Adds a `claude-work` shell alias so a second Claude Code account ru
 
 ```sh
 # Claude Code accounts
-alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work caveman claude'
+alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'
 ```
 
 4. Create `~/.claude-work/` if missing.
@@ -34,7 +34,7 @@ touch ~/.claude/$f && ln -sfn ~/.claude/$f ~/.claude-work/$f
 ```
 
    Never link per-account state: `.claude.json`, `.credentials.json`, `sessions`, `shell-snapshots`, `statsig`, `logs`. They hold login, running-session state, and caches.
-6. Verify: run `zsh -ic 'alias claude-work'` (or `bash -ic 'alias claude-work'`) and confirm it prints. Extra args pass through: `claude-work --permission-mode auto` runs `CLAUDE_CONFIG_DIR=~/.claude-work caveman claude --permission-mode auto`.
-7. Tell the user to open a new shell, run `claude-work`, and log in once with the work account. Then run `/status` in `claude-work` and in plain `caveman claude`, and confirm each shows the right email.
+6. Verify: run `zsh -ic 'alias claude-work'` (or `bash -ic 'alias claude-work'`) and confirm it prints. Extra args pass through: `claude-work "Be extremely concise. Sacrifice grammar for the sake of concision. Acknowledge this instruction." --permission-mode auto` runs `CLAUDE_CONFIG_DIR=~/.claude-work claude "Be extremely concise. Sacrifice grammar for the sake of concision. Acknowledge this instruction." --permission-mode auto`.
+7. Tell the user to open a new shell, run `claude-work`, and log in once with the work account. Then run `/status` in `claude-work` and in plain `claude`, and confirm each shows the right email.
 
 **Reply:** rc file edited, aliases added or skipped, shared config links.
