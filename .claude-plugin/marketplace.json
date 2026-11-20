@@ -12,6 +12,7 @@
         "./skills/create-skill-eval",
         "./skills/learn-session",
         "./skills/maintain-skill-eval",
+        "./skills/manage-sessions",
         "./skills/quiz-knowledge",
         "./skills/reddit-market-research",
         "./skills/seo-competitive-analysis",
