@@ -35,23 +35,28 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | Skill                                                                                   | For                                                                                             |
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [`/answer`](skills/answer/SKILL.md)                                                     | Extract the last assistant message's questions and answer them in an interactive Q&A flow.      |
+| [`/antislop`](skills/antislop/SKILL.md)                                                 | Rewrite wordy phrases into shorter forms with the same meaning.                                 |
+| [`/ask-chef`](skills/ask-chef/SKILL.md)                                                 | Answer how this library's skills and recipes work, and list available skills with their sources.           |
 | [`/browser`](skills/browser/SKILL.md)                                                   | Drive Chrome through Playwright MCP; Claude Code delegates to cursor-agent.       |
 | [`/commit-cc`](skills/commit-cc/SKILL.md)                                               | Create a Conventional Commits-style git commit.                                                 |
 | [`/cook`](skills/cook/SKILL.md)                                                         | Pick a recipe from `skills/cook/recipes/` and run its steps in order.                           |
-| [`/handoff`](skills/handoff/SKILL.md)                                                   | Compact the current conversation so another agent can continue the work.                        |
-| [`/resume-from-handoff`](skills/resume-from-handoff/SKILL.md)                           | Find a handoff document and continue the session from it.                                       |
+| [`/create-skill-eval`](skills/create-skill-eval/SKILL.md) | Write `claude plugin eval` cases (prompt, case.yaml, graders) for a skill.                      |
 | [`/create-verification-skill`](skills/create-verification-skill/SKILL.md)               | Generate a project-local skill that drives the app like a user and captures proof. From pstack. |
+| [`/handoff`](skills/handoff/SKILL.md)                                                   | Compact the current conversation so another agent can continue the work.                        |
 | [`/how`](skills/how/SKILL.md)                                                           | Explain how a subsystem or code path works, with parallel explorers for complex questions.      |
 | [`/implement`](skills/implement/SKILL.md)                                               | Coordinate a Cursor worker through Orca orchestration to implement an approved plan from a handoff doc. |
 | [`/interview`](skills/interview/SKILL.md)                                               | Scope a feature, bugfix, or perf change and record it as an ADR in `docs/adr/`.                 |
-| [`/make-plan`](skills/make-plan/SKILL.md)                                               | Plan a change with reasoning, key decisions, data shapes, and essential TODOs before coding.    |
+| [`/learn-session`](skills/learn-session/SKILL.md) | Review a hard session and propose environment fixes (checks, pointers, reviewer standards). |
+| [`/maintain-skill-eval`](skills/maintain-skill-eval/SKILL.md) | Flag drifted, irrelevant, and contradicting eval cases against a skill's current instructions. |
 | [`/maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md)           | Audit a verification skill and its feature map against source and live runs. From pstack.       |
+| [`/make-plan`](skills/make-plan/SKILL.md)                                               | Plan a change with reasoning, key decisions, data shapes, and essential TODOs before coding.    |
 | [`/principle-domain-modeling`](skills/principle-domain-modeling/SKILL.md)               | Model the domain with Domain-Driven Design building blocks.                                     |
 | [`/principle-guard-context-window`](skills/principle-guard-context-window/SKILL.md) | Route bulk output to subagents; keep summaries, not raw payloads, in the main thread. |
 | [`/principle-minimize-reader-load`](skills/principle-minimize-reader-load/SKILL.md) | Cut layers to trace and state to hold so code is quick to understand. |
 | [`/principle-single-source-of-truth`](skills/principle-single-source-of-truth/SKILL.md) | Keep each choice, value, or rule in one place and derive the rest.                              |
 | [`/principle-write-less-code`](skills/principle-write-less-code/SKILL.md)               | Make the smallest coherent change that solves the problem.                                      |
 | [`/resolve-merge-conflicts`](skills/resolve-merge-conflicts/SKILL.md)                   | Resolve git merge conflicts by keeping both sides' intent, then verify.                         |
+| [`/resume-from-handoff`](skills/resume-from-handoff/SKILL.md)                           | Find a handoff document and continue the session from it.                                       |
 | [`/setup-claude`](skills/setup-claude/SKILL.md)                                         | Apply preferred Claude Code settings to `~/.claude/settings.json` without touching other keys.  |
 | [`/setup-kitchen`](skills/setup-kitchen/SKILL.md)                                       | Write `~/.cursor/rules/kitchen-models.mdc`, configure Claude and Cursor CLI, add Playwright MCP to Cursor and Codex. |
 | [`/ubiquitous-language`](skills/ubiquitous-language/SKILL.md)                           | Keep domain terms consistent by documenting them in `CONTEXT.md`.                               |
@@ -68,12 +73,7 @@ TODO: none of these skills have evals yet. Add them with `/create-skill-eval`, t
 
 | Skill                                                                                            | For                                                                                      |
 | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| [`/antislop`](skills/antislop/SKILL.md)                                                 | Rewrite wordy phrases into shorter forms with the same meaning.                                 |
-| [`/ask-chef`](skills/ask-chef/SKILL.md)                                                 | Answer how this library's skills and recipes work, and list available skills with their sources.           |
 | [`/claude-multi-account`](skills/claude-multi-account/SKILL.md)                           | Add a `claude-work` alias to run a second Claude Code account beside the default one.          |
-| [`/create-skill-eval`](skills/create-skill-eval/SKILL.md) | Write `claude plugin eval` cases (prompt, case.yaml, graders) for a skill.                      |
-| [`/learn-session`](skills/learn-session/SKILL.md) | Review a hard session and propose environment fixes (checks, pointers, reviewer standards). |
-| [`/maintain-skill-eval`](skills/maintain-skill-eval/SKILL.md) | Flag drifted, irrelevant, and contradicting eval cases against a skill's current instructions. |
 | [`/manage-sessions`](skills/manage-sessions/SKILL.md) | List completed agent sessions in this workspace by handoff, task, commit, and idle signals. |
 | [`/cleanup`](skills/cleanup/SKILL.md)                                                   | List disposable files skills leave on disk and delete the ones you approve.                     |
 | [`/quiz-knowledge`](skills/quiz-knowledge/SKILL.md)                                       | Quiz on topics from a knowledge file and grade answers on first principles, depth, and breadth. |
