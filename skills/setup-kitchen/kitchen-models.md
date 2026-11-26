@@ -2,6 +2,8 @@
 
 Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the subagent model per recipe and per skill. It is the single model config for every harness. Each name is an entry with one value per harness: `cursor` (a Cursor model slug) and `claude` (a Claude Code `<alias>-<effort>`, for example `opus-medium`).
 
+An entry sets the model of the subagents its recipe or skill spawns, never the model the skill itself runs on; the skill runs on the session model. A skill or step that spawns no subagent needs no entry.
+
 ## Steps
 
 ### 1. Detect available models
@@ -21,17 +23,17 @@ Collect named roles. Search each skill's `SKILL.md` and its reference files for 
 
 Set defaults. Each name defaults to its values in the table below. A name not in the table defaults to `inherit-parent` for both harnesses. If `~/.cursor/rules/kitchen-models.mdc` exists, read its `# budget` line and its values as the current choices. An old flat line `<name>: <slug>` is that name's `cursor` value. Drop any entry whose name was not collected.
 
-| Name                             | Cursor               | Claude        |
-| -------------------------------- | -------------------- | ------------- |
-| authoring-or-modifying-a-skill   | claude-opus-5-5-low  | opus-medium      |
-| browser                          | cursor-grok-4.6-high  |               |
-| bugfix                           | cursor-grok-4.6-high  | opus-medium      |
-| feature                          | cursor-grok-4.6-high  | opus-medium      |
-| perf                             | cursor-grok-4.6-high  | opus-medium      |
-| create-verification-skill        | claude-opus-5-5-low  | opus-medium      |
-| how explorer                     | composer-2.5-fast    | sonnet-medium |
-| implement                        | cursor-grok-4.6-high  |               |
-| maintain-verification-skill      | claude-opus-5-5-low  | opus-medium      |
+| Name                             | Cursor                 | Claude        |
+| -------------------------------- | ---------------------- | ------------- |
+| authoring-or-modifying-a-skill   | claude-opus-5-5-medium | opus-medium   |
+| browser                          | grok-4.7-high          |               |
+| bugfix                           | grok-4.7-high          |               |
+| feature                          | grok-4.7-high          |               |
+| perf                             | grok-4.7-high          |               |
+| how explorer                     | composer-2.5-fast      |               |
+| implement                        | grok-4.7-high          | sonnet-medium |
+| maintain-verification-skill      | claude-opus-5-5-low    | sonnet-medium |
+| reviewer                         |                        | opus-medium   |
 
 ### 3. Budget, map, and confirm
 
@@ -60,17 +62,17 @@ Overwrite the whole file so re-runs stay idempotent. Write an entry only for a n
 description: kitchen per-recipe and per-skill model configuration
 alwaysApply: true
 ---
-# kitchen model configuration. One entry per recipe or skill that delegates. Delete a value to inherit the parent's model.
+# kitchen model configuration. Each entry sets the model of the subagents its recipe or skill spawns, not the skill's own model. Delete a value to inherit the parent's model.
 # Cursor: pass the `cursor` value as `model`. Orca or cursor-agent: pass it as `--model`.
-# Claude Code: split the `claude` value `<alias>-<effort>` and pass `model: <alias>`, `effort: <effort>`, for its own subagents only. Orca workers use the `cursor` value.
+# Claude Code: split the `claude` value `<alias>-<effort>` and pass `model: <alias>`, `effort: <effort>`, for its own subagents only. Orca workers: per `cook/delegate.md` (the `cursor` value, else the `claude` value).
 # File, entry, or value missing for your harness: omit `model` and `effort` (inherits the parent's model).
 # budget: medium (high)
 
 commit:
-  cursor: cursor-grok-4.6-high
+  cursor: grok-4.7-high
   claude: haiku-low
 how explorer:
-  cursor: cursor-grok-4.6-high
+  cursor: grok-4.7-high
   claude: haiku-high
 ```
 
