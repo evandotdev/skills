@@ -34,7 +34,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 - Step names a skill (`/skill-name`): invoke it with the harness's skill tool or slash command, matching namespaced names such as `<plugin>:skill-name`. Otherwise read the skill's `SKILL.md` and follow it. If the skill is missing, stop and tell the user.
 - Step is a plain instruction: do it.
 - Step fails: stop and report the failure. Do not skip to the next step.
-- Step spawns a subagent: follow [delegate.md](delegate.md).
+- Step spawns a subagent: follow [/delegate](../delegate/SKILL.md).
 
 6. Report what each step did. If the recipe ends with a `**Reply:**` line, the report must contain every item it names.
 

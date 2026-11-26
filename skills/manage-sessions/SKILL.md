@@ -29,7 +29,7 @@ A session is **completed** when any signal holds and no disqualifier does. See [
 # Judge
 
 1. Pre-filter in the parent with shell and `jq`: handoff paths, task states, commits, idle days, edited files vs `git status --porcelain`. Decide every session the script settles.
-2. Ambiguous sessions only (open-question check, mixed signals): fan out per [delegate.md](../cook/delegate.md), ~10 sessions per read-only worker. Each worker returns one line per session: `id | completed yes/no | reason`.
+2. Ambiguous sessions only (open-question check, mixed signals): fan out per [/delegate](../delegate/SKILL.md), ~10 sessions per read-only worker. Each worker returns one line per session: `id | completed yes/no | reason`.
 3. Never read full transcripts in the parent; read only worker reports.
 
 **Reply:** table of completed sessions: harness, session id, first user prompt (≤60 chars), last active date, matching signal. Then a count of sessions skipped as not completed, grouped by disqualifier.

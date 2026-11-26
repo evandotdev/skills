@@ -64,7 +64,7 @@ alwaysApply: true
 ---
 # kitchen model configuration. Each entry sets the model of the subagents its recipe or skill spawns, not the skill's own model. Delete a value to inherit the parent's model.
 # Cursor: pass the `cursor` value as `model`. Orca or cursor-agent: pass it as `--model`.
-# Claude Code: split the `claude` value `<alias>-<effort>` and pass `model: <alias>`, `effort: <effort>`, for its own subagents only. Orca workers: per `cook/delegate.md` (the `cursor` value, else the `claude` value).
+# Claude Code: split the `claude` value `<alias>-<effort>` and pass `model: <alias>`, `effort: <effort>`, for its own subagents only. Orca workers: per `/delegate` (the `cursor` value, else the `claude` value).
 # File, entry, or value missing for your harness: omit `model` and `effort` (inherits the parent's model).
 # budget: medium (high)
 

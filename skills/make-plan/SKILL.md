@@ -17,7 +17,7 @@ The caller passes the scope: the interview result (ADR or brief), what to invest
 
 Read only what the plan needs. Run the caller's investigation, plus:
 
-- Delegate bulk reads of code and logs to `/how` or read-only subagents per [delegate.md](../cook/delegate.md). Read files yourself only to close a gap a report names.
+- Delegate bulk reads of code and logs to `/how` or read-only subagents per [/delegate](../delegate/SKILL.md). Read files yourself only to close a gap a report names.
 - Code: entry points, the services involved, and their callers.
 - Logs: read local/dev/production logs, depending on what is available. Read, never write production logs. Quote the shortest decisive line.
 - Tools: list the MCP servers and CLIs the work needs. Check that each one is connected.
