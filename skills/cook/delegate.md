@@ -2,9 +2,9 @@
 
 The parent owns the reasoning. Subagents do bulk reads (many files, logs, traces); the parent reads their reports, plus only the files a report leaves open.
 
-- **Model:** the caller's entry in `~/.cursor/rules/kitchen-models.mdc`. A recipe's entry is its file stem. No caller entry, or a spawn outside a skill: implementation uses the `implement` entry, web browsing and Reddit the `browser` entry, code review the `reviewer` entry.
+- **Model:** the caller's entry in `~/.cursor/rules/kitchen-models.mdc`. A recipe's entry is its file stem. No caller entry, or outside a skill: implementation uses the `implement` entry, web browsing and Reddit the `browser` entry, code review the `reviewer` entry.
 - **Cursor:** the subagent type the caller names.
-- **Claude Code:** an Orca worker per `/orchestration`. A worker may start its own workers per this file, up to the fan-out depth set in Orca. Orca carries every message between coordinator and worker.
+- **Claude Code:** an Orca worker per `/orchestration`. Workers may start workers per this file, up to Orca's fan-out depth. Orca carries every message between coordinator and worker.
 
 1. Check `orca status --json`. Orca unavailable: report the blocker and continue reading in the parent.
    Cursor workers must run with `--yolo`; `worker-start` has no flag for it. Once per session, the top-level coordinator asks with the question tool whether Orca **Settings → Agents → Agent permissions** is **Full access**. Not yet: have the user set it before starting workers, else every non-allowlisted command waits for approval.

@@ -2,7 +2,7 @@
 
 Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the subagent model per recipe and per skill. It is the single model config for every harness. Each name is an entry with one value per harness: `cursor` (a Cursor model slug) and `claude` (a Claude Code `<alias>-<effort>`, for example `opus-medium`).
 
-An entry sets the model of the subagents its recipe or skill spawns, never the model the skill itself runs on; the skill runs on the session model. A skill or step that spawns no subagent needs no entry.
+An entry sets the model of subagents its recipe or skill spawns; the skill runs on the session model. Skills that spawn no subagents need no entry.
 
 ## Steps
 

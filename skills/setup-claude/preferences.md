@@ -56,7 +56,7 @@ y***u@example.com | fast: off
   - Folder: `~/personal/skills`
   - Git repo: `~/personal/skills +X -Y`, X commits ahead and Y behind upstream. Show `+0 -0` instead of hiding it.
   - Linked git worktree if inside one: `branch/worktree name | ~/personal/skills +X -Y`. Cut each folder before `/.worktrees/` to its first 3 letters, keeping a leading dot. Show `.worktrees` and the folders after it in full: `feat/x | ~/per/ver/.worktrees/verbafy-mono/feat-x +0 -0`.
-- Line 3: the logged-in account email, masked to the first and last character before `@` (`y***u@example.com`), then `| fast: on|off`. With no email found, show only `fast: on|off`.
+- Line 3: the logged-in account email, masked to the first and last character before `@` (`y***u@example.com`), then `| fast: on|off`. No email: show only `fast: on|off`.
 - Line 4: running subagents grouped by type, model, and effort: `Type·model/effort ×N`, groups separated by two spaces. Hide the line when none run.
 - Colors (bold ANSI): model with effort and the worktree name in white (`\e[1;97m`). 5h usage green (`\e[1;32m`) under 40%, orange (`\e[1;38;5;208m`) from 40%, red (`\e[1;31m`) from 80%.
 
@@ -67,7 +67,7 @@ Script rules:
 - Effort: `.effort.level`. Fast: `on` when `.fast_mode` is `true`, else `off`.
 - Usage: `.context_window.used_percentage`, `.rate_limits.five_hour.used_percentage`, `.rate_limits.seven_day.used_percentage`, rounded to whole numbers. Show all three segments as soon as Claude Code starts. Render a missing or null field as `0%`, e.g. `ctx: 0%` before any context is used.
 - Cwd: `.workspace.current_dir`, else `.cwd`. Replace a leading `$HOME` with `~`.
-- MCP: parse `claude mcp list` output, cached for 60 seconds in `${TMPDIR:-/tmp}/statusline-mcp`, since `refreshInterval` reruns the script every 2 seconds. Each server line is `name: target - <symbol> <status>`. Count `Connected` lines. For the rest, take the name before the first `: `, drop a leading `claude.ai `, and lowercase it. Hide the segment when the command prints no servers.
+- MCP: parse `claude mcp list` output, cached 60 seconds in `${TMPDIR:-/tmp}/statusline-mcp`, because `refreshInterval` reruns the script every 2 seconds. Each server line is `name: target - <symbol> <status>`. Count `Connected` lines. For the rest, take the name before the first `: `, drop a leading `claude.ai `, and lowercase it. Hide the segment when the command prints no servers.
 - Email: `.oauthAccount.emailAddress` from `${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json`. The status JSON has no email, and this path follows the active account when `CLAUDE_CONFIG_DIR` is set.
 - Pass `--no-optional-locks` to every git call so the status line never takes the index lock.
 - Ahead/behind: `git rev-list --left-right --count '@{u}...HEAD'` prints `behind ahead`.
