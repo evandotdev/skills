@@ -18,6 +18,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 2. Pick one recipe and report it to the user.
 
 - Match the recipe title or user intent.
+- Diagnosis or question only, no change asked: use `figure-it-out`.
 - If none match, use `figure-it-out`.
 
 3. Open the todolist/tasklist per Recipes.
