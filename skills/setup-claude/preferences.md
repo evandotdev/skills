@@ -28,31 +28,37 @@ Create and remove worktrees under `<repo>/.worktrees/` with the `wtc` and `wtr` 
 
 ## Status line
 
-Three lines. Write a bash script to `~/.claude/statusline.sh` that renders the format below (ask before overwriting a different one), then set `statusLine`:
+Three lines, plus a fourth while subagents run. Write a bash script to `~/.claude/statusline.sh` that renders the format below (ask before overwriting a different one), then set `statusLine`:
 
 ```json
 {
   "statusLine": {
     "type": "command",
-    "command": "bash ~/.claude/statusline.sh"
+    "command": "bash ~/.claude/statusline.sh",
+    "refreshInterval": 2
   }
 }
 ```
 
+`refreshInterval` keeps the subagent line current while the main session waits on background agents.
+
 Example:
 
 ```
-opus-5-5 (low) fast: off | ctx: 9% | 5h: 2% | 7d: 60% | ✔ 9 mcps ⚠ neon, stripe
-~/personal/skills +2 -0
-you@example.com
+opus-5-5 (low) | ctx: 9% | 5h: 2% | 7d: 60% | ✔ 9 mcps ⚠ neon, stripe
+feat/x | ~/per/ver/.worktrees/verbafy-mono/feat-x +2 -0
+y***u@example.com | fast: off
+⎇ Explore·sonnet/medium ×3
 ```
 
-- Line 1: model slug, effort in parentheses, `fast: on|off`, then context, 5h, and 7d usage percent, then MCP status: `✔ N mcps` for connected servers, then `⚠` and the names of servers with issues, comma-separated. No error messages.
+- Line 1: model slug, effort in parentheses, then context, 5h, and 7d usage percent, then MCP status: `✔ N mcps` for connected servers, then `⚠` and the names of servers with issues, comma-separated. No error messages.
 - Line 2: cwd with `~` for home.
   - Folder: `~/personal/skills`
   - Git repo: `~/personal/skills +X -Y`, X commits ahead and Y behind upstream. Show `+0 -0` instead of hiding it.
-  - Linked git worktree if inside one: `~/personal/skills (branch/worktree name)`. Cut each folder before `/.worktrees/` to its first 3 letters, keeping a leading dot. Show `.worktrees` and the folders after it in full: `~/per/ver/.worktrees/verbafy-mono/feat-x +0 -0 (feat/x)`.
-- Line 3: the logged-in account email. Hide the line when no email is found.
+  - Linked git worktree if inside one: `branch/worktree name | ~/personal/skills +X -Y`. Cut each folder before `/.worktrees/` to its first 3 letters, keeping a leading dot. Show `.worktrees` and the folders after it in full: `feat/x | ~/per/ver/.worktrees/verbafy-mono/feat-x +0 -0`.
+- Line 3: the logged-in account email, masked to the first and last character before `@` (`y***u@example.com`), then `| fast: on|off`. With no email found, show only `fast: on|off`.
+- Line 4: running subagents grouped by type, model, and effort: `Type·model/effort ×N`, groups separated by two spaces. Hide the line when none run.
+- Colors (bold ANSI): model with effort and the worktree name in white (`\e[1;97m`). 5h usage green (`\e[1;32m`) under 40%, orange (`\e[1;38;5;208m`) from 40%, red (`\e[1;31m`) from 80%.
 
 Script rules:
 
@@ -61,11 +67,12 @@ Script rules:
 - Effort: `.effort.level`. Fast: `on` when `.fast_mode` is `true`, else `off`.
 - Usage: `.context_window.used_percentage`, `.rate_limits.five_hour.used_percentage`, `.rate_limits.seven_day.used_percentage`, rounded to whole numbers. Show all three segments as soon as Claude Code starts. Render a missing or null field as `0%`, e.g. `ctx: 0%` before any context is used.
 - Cwd: `.workspace.current_dir`, else `.cwd`. Replace a leading `$HOME` with `~`.
-- MCP: parse `claude mcp list` output on every render; do not cache it in a file. Each server line is `name: target - <symbol> <status>`. Count `Connected` lines. For the rest, take the name before the first `: `, drop a leading `claude.ai `, and lowercase it. Hide the segment when the command prints no servers.
+- MCP: parse `claude mcp list` output, cached for 60 seconds in `${TMPDIR:-/tmp}/statusline-mcp`, since `refreshInterval` reruns the script every 2 seconds. Each server line is `name: target - <symbol> <status>`. Count `Connected` lines. For the rest, take the name before the first `: `, drop a leading `claude.ai `, and lowercase it. Hide the segment when the command prints no servers.
 - Email: `.oauthAccount.emailAddress` from `${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json`. The status JSON has no email, and this path follows the active account when `CLAUDE_CONFIG_DIR` is set.
 - Pass `--no-optional-locks` to every git call so the status line never takes the index lock.
 - Ahead/behind: `git rev-list --left-right --count '@{u}...HEAD'` prints `behind ahead`.
 - Worktree: linked when `git rev-parse --absolute-git-dir` differs from `git rev-parse --path-format=absolute --git-common-dir`. Show `git branch --show-current`, else the git dir basename.
+- Subagents: read `${transcript_path%.jsonl}/subagents/agent-*.meta.json` (fields `agentType`, `model`, `effort`, `finished`). Keep entries without `finished` whose `agent-*.jsonl` changed in the last minute; killed agents never set `finished`. Show a missing model as `inherit` and a missing effort as `-`.
 - Print the lines with no trailing newline.
 - Test the script by piping sample JSON into `bash ~/.claude/statusline.sh` in a folder, a repo, and a worktree. Run tests outside the sandbox so `claude mcp list` can reach remote servers.
 
