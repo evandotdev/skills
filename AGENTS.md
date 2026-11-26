@@ -20,6 +20,7 @@ Add as needed if scope doesn't match below
 - Path is `skills/<name>/SKILL.md`. Keep `skills/` flat; groups (WIP, Core, Sales/SEO/GTM) exist only as plugins in `.claude-plugin/marketplace.json`. Add each new skill to one plugin there.
 - Frontmatter `name` matches the leaf directory. Slash command is `/<name>` in Cursor and Claude Code.
 - Subagent model changes (recipe, skill, or role entries) go in the defaults table in `skills/setup-kitchen/kitchen-models.md`, the source of `~/.cursor/rules/kitchen-models.mdc`.
+- After changing a skill, run `npx skills add -g .`. `~/.claude/CLAUDE.md` points agents at the installed copies in `~/.agents/skills`.
 - Write "ask with the question tool", never per-harness tool names; only `/answer` names them ([ADR 0001](docs/adr/0001-generic-question-tool-wording.md)).
 - Skills in `skills/` must be listed in the top level README.md under the `skills` heading, grouped by marketplace plugin, and must be linked to the SKILL.md
 - Eval cases live in `evals/<name>/` at the repo root, never inside `skills/`, so `npx skills add` does not install them ([ADR 0002](docs/adr/0002-runtime-only-skill-folders.md)). Format and run command: [EVAL-FORMAT.md](skills/create-skill-eval/EVAL-FORMAT.md).

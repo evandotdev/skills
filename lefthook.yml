@@ -2,3 +2,5 @@ pre-commit:
   commands:
     eval-location:
       run: ./scripts/check-eval-location.sh
+    no-nbsp:
+      run: ./scripts/check-nbsp.sh

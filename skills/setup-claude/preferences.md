@@ -54,7 +54,7 @@ y***u@example.com | fast: off
 - Line 1: model slug, effort in parentheses, then context, 5h, and 7d usage percent, then MCP status: `✔ N mcps` for connected servers, then `⚠` and the names of servers with issues, comma-separated. No error messages.
 - Line 2: cwd with `~` for home.
   - Folder: `~/personal/skills`
-  - Git repo: `~/personal/skills +X -Y`, X commits ahead and Y behind upstream. Show `+0 -0` instead of hiding it.
+  - Git repo: `~/personal/skills +X -Y`, X commits ahead and Y behind upstream. Show `+0 -0` instead of hiding it.
   - Linked git worktree if inside one: `branch/worktree name | ~/personal/skills +X -Y`. Cut each folder before `/.worktrees/` to its first 3 letters, keeping a leading dot. Show `.worktrees` and the folders after it in full: `feat/x | ~/per/ver/.worktrees/verbafy-mono/feat-x +0 -0`.
 - Line 3: the logged-in account email, masked to the first and last character before `@` (`y***u@example.com`), then `| fast: on|off`. No email: show only `fast: on|off`.
 - Line 4: running subagents grouped by type, model, and effort: `Type·model/effort ×N`, groups separated by two spaces. Hide the line when none run.
