@@ -26,6 +26,26 @@ Create and remove worktrees under `<repo>/.worktrees/` with the `wtc` and `wtr` 
 - `wtc <name>` checks out the branch if it exists, else creates it, and prints only the worktree path on stdout.
 - `wtr <name|path>` removes the worktree at that path, or at `.worktrees/<name with / as _>`.
 
+## Orca question hook
+
+When Claude's last message ends a line with `?`, mark its Orca pane as waiting so it shows under "Needs You". Copy [orca-question-wait.sh](orca-question-wait.sh) to `~/.claude/hooks/orca-question-wait.sh` (ask before overwriting a different one), `chmod +x` it, then merge:
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "~/.claude/hooks/orca-question-wait.sh" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Needs `jq` and Orca's `~/.orca/agent-hooks/claude-hook.sh`; without them the hook exits silently.
+
 ## Status line
 
 Three lines, plus a fourth while subagents run. Write a bash script to `~/.claude/statusline.sh` that renders the format below (ask before overwriting a different one), then set `statusLine`:
