@@ -3,7 +3,7 @@ CLAUDE.md is a symlink to this file; edit AGENTS.md.
 - Keep all responses brief. No filler words.
 - Do not create worktrees, work directly on the `main` branch.
 - When adding new skills, put them in the "WIP" section on the installer unless told otherwise.
-- When running `/antislop`, apply em dash rewrites without asking. Keep em dashes inside code spans and blocks.
+- When running `/antislop`, apply every rewrite without asking. Leave code spans and blocks unchanged.
 
 # COMMIT SCOPE GUIDELINES
 
