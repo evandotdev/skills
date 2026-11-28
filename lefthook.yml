@@ -2,3 +2,5 @@ pre-commit:
   commands:
     eval-location:
       run: ./scripts/check-eval-location.sh
+    skills:
+      run: ./scripts/check-skills.sh
