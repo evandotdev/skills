@@ -2,29 +2,12 @@
   "name": "skills",
   "plugins": [
     {
-      "name": "WIP",
-      "source": "./",
-      "skills": [
-        "./skills/claude-multi-account",
-        "./skills/cleanup",
-        "./skills/delegate",
-        "./skills/designer",
-        "./skills/learn-copywriting",
-        "./skills/manage-sessions",
-        "./skills/quiz-knowledge",
-        "./skills/reddit-market-research",
-        "./skills/seo-competitive-analysis",
-        "./skills/tailor-resume"
-      ]
-    },
-    {
-      "name": "Core",
+      "name": "Engineering",
       "source": "./",
       "skills": [
         "./skills/answer",
         "./skills/antislop",
         "./skills/ask-chef",
-        "./skills/browser",
         "./skills/commit-cc",
         "./skills/cook",
         "./skills/create-skill-eval",
@@ -44,16 +27,45 @@
         "./skills/principle-write-less-code",
         "./skills/resolve-merge-conflicts",
         "./skills/resume-from-handoff",
-        "./skills/setup-claude",
-        "./skills/setup-kitchen",
-        "./skills/ubiquitous-language"
+        "./skills/ubiquitous-language",
+        "./skills/designer",
+        "./skills/learn-copy"
       ]
     },
     {
-      "name": "Sales/SEO/GTM",
+      "name": "Ops",
       "source": "./",
       "skills": [
-        "./skills/submit-indexnow"
+        "./skills/browser",
+        "./skills/setup-claude",
+        "./skills/setup-kitchen",
+        "./skills/delegate",
+        "./skills/manage-sessions",
+        "./skills/cleanup"
+      ]
+    },
+    {
+      "name": "Marketing/SEO",
+      "source": "./",
+      "skills": [
+        "./skills/submit-indexnow",
+        "./skills/seo-competitive-analysis"
+      ]
+    },
+    {
+      "name": "GTM",
+      "source": "./",
+      "skills": [
+        "./skills/reddit-market-research"
+      ]
+    },
+    {
+      "name": "WIP",
+      "source": "./",
+      "skills": [
+        "./skills/quiz-knowledge",
+        "./skills/tailor-resume",
+        "./skills/retro"
       ]
     }
   ]

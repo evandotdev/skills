@@ -24,20 +24,21 @@ npx skills add -g .
 lefthook install   # pre-commit checks from lefthook.yml
 ```
 
+Run `/setup-kitchen` on each machine to install the third-party skills this repo uses.
+
 Installs are copies, so rerun `npx skills add -g .` after edits. Eval cases live in `evals/`, outside `skills/`, so they are not installed.
 
 ## Skills
 
 Grouped by plugin in `.claude-plugin/marketplace.json`.
 
-### Core
+### Engineering
 
 | Skill                                                                                   | For                                                                                             |
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [`/answer`](skills/answer/SKILL.md)                                                     | Extract the last assistant message's questions and answer them in an interactive Q&A flow.      |
 | [`/antislop`](skills/antislop/SKILL.md)                                                 | Rewrite wordy phrases into shorter forms with the same meaning.                                 |
 | [`/ask-chef`](skills/ask-chef/SKILL.md)                                                 | Answer how this library's skills and recipes work, and list available skills with their sources.           |
-| [`/browser`](skills/browser/SKILL.md)                                                   | Drive Chrome through Playwright MCP; Claude Code delegates to cursor-agent.       |
 | [`/commit-cc`](skills/commit-cc/SKILL.md)                                               | Create a Conventional Commits-style git commit.                                                 |
 | [`/cook`](skills/cook/SKILL.md)                                                         | Pick a recipe from `skills/cook/recipes/` and run its steps in order.                           |
 | [`/create-skill-eval`](skills/create-skill-eval/SKILL.md) | Write `claude plugin eval` cases (prompt, case.yaml, graders) for a skill.                      |
@@ -57,32 +58,43 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | [`/principle-write-less-code`](skills/principle-write-less-code/SKILL.md)               | Make the smallest coherent change that solves the problem.                                      |
 | [`/resolve-merge-conflicts`](skills/resolve-merge-conflicts/SKILL.md)                   | Resolve git merge conflicts by keeping both sides' intent, then verify.                         |
 | [`/resume-from-handoff`](skills/resume-from-handoff/SKILL.md)                           | Find a handoff document and continue the session from it.                                       |
+| [`/ubiquitous-language`](skills/ubiquitous-language/SKILL.md)                           | Keep domain terms consistent by documenting them in `CONTEXT.md`.                               |
+| [`/designer`](skills/designer/SKILL.md) | Build UI in a loop toward a reference, with `/ask-emil` picking each step and UI checks after. |
+| [`/learn-copy`](skills/learn-copy/SKILL.md) | Retro a session that wrote user-facing text; propose voice guide, brief, and banned-phrase fixes, and record decisions and terms in ADRs and CONTEXT.md. |
+
+### Ops
+
+| Skill                                                                                   | For                                                                                             |
+| --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [`/browser`](skills/browser/SKILL.md)                                                   | Drive Chrome through Playwright MCP; Claude Code delegates to cursor-agent.       |
 | [`/setup-claude`](skills/setup-claude/SKILL.md)                                         | Apply preferred Claude Code settings to `~/.claude/settings.json` without touching other keys.  |
 | [`/setup-kitchen`](skills/setup-kitchen/SKILL.md)                                       | Write `~/.cursor/rules/kitchen-models.mdc`, configure Claude and Cursor CLI, add Playwright MCP to Cursor and Codex. |
-| [`/ubiquitous-language`](skills/ubiquitous-language/SKILL.md)                           | Keep domain terms consistent by documenting them in `CONTEXT.md`.                               |
+| [`/delegate`](skills/delegate/SKILL.md)                                                 | Start subagents and Orca workers with the agent and model from kitchen-models.            |
+| [`/manage-sessions`](skills/manage-sessions/SKILL.md) | List completed agent sessions in this workspace by handoff, task, commit, and idle signals. |
+| [`/cleanup`](skills/cleanup/SKILL.md)                                                   | List disposable files skills leave on disk and delete the ones you approve.                     |
 
-### Sales/SEO/GTM
+### Marketing/SEO
 
-| Skill                                                                                            | For                                                                                      |
-| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| Skill                                                                                   | For                                                                                             |
+| --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [`/submit-indexnow`](skills/submit-indexnow/SKILL.md)                                      | Submit changed URLs to IndexNow and check receipt in Bing Webmaster Tools.               |
+| [`/seo-competitive-analysis`](skills/seo-competitive-analysis/SKILL.md)                      | Audit a product's SEO against ranking competitors and recommend an N-phase plan.         |
+
+### GTM
+
+| Skill | For |
+| --- | --- |
+| [`/reddit-market-research`](skills/reddit-market-research/SKILL.md)                          | Collect market research from Reddit with parallel subagents per subreddit.               |
 
 ### WIP
 
 TODO: none of these skills have evals yet. Add them with `/create-skill-eval`, then move each skill to a stable plugin.
 
-| Skill                                                                                            | For                                                                                      |
-| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| [`/claude-multi-account`](skills/claude-multi-account/SKILL.md)                           | Add a `claude-work` alias to run a second Claude Code account beside the default one.          |
-| [`/learn-copywriting`](skills/learn-copywriting/SKILL.md) | Retro a copywriting session; propose voice guide, brief, and banned-phrase fixes, and record decisions and terms in ADRs and CONTEXT.md. |
-| [`/manage-sessions`](skills/manage-sessions/SKILL.md) | List completed agent sessions in this workspace by handoff, task, commit, and idle signals. |
-| [`/cleanup`](skills/cleanup/SKILL.md)                                                   | List disposable files skills leave on disk and delete the ones you approve.                     |
-| [`/designer`](skills/designer/SKILL.md) | Build UI in a loop toward a reference, with `/ask-emil` picking each step and UI checks after. |
-| [`/delegate`](skills/delegate/SKILL.md)                                                 | Start subagents and Orca workers with the agent and model from kitchen-models.            |
+| Skill                                                                                   | For                                                                                             |
+| --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [`/quiz-knowledge`](skills/quiz-knowledge/SKILL.md)                                       | Quiz on topics from a knowledge file and grade answers on first principles, depth, and breadth. |
-| [`/reddit-market-research`](skills/reddit-market-research/SKILL.md)                          | Collect market research from Reddit with parallel subagents per subreddit.               |
-| [`/seo-competitive-analysis`](skills/seo-competitive-analysis/SKILL.md)                      | Audit a product's SEO against ranking competitors and recommend an N-phase plan.         |
 | [`/tailor-resume`](skills/tailor-resume/SKILL.md)                                         | Tailor the base LaTeX resume to each target role and compile a PDF per role.             |
+| [`/retro`](skills/retro/SKILL.md) | Retro a session with `/learn-harness`, `/learn-copy`, and `/learn-taste`; pick fixes from one merged list. |
 
 ## Credits
 
