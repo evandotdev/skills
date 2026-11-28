@@ -20,3 +20,5 @@ Listing skills, their sources, or which skill does X: follow [LIST-SKILLS.md](LI
 - How `/cook` routes: `<root>/cook/SKILL.md`.
 
 3. Answer in plain prose with the exact slash command, e.g. `/how`. Cite file paths. If the files do not answer it, say so. Do not guess.
+
+**Reply:** the answer with exact slash commands and cited file paths, or that the files do not answer it.

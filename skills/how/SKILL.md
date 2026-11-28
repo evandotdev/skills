@@ -31,6 +31,4 @@ Follow [references/explainer-prompt.md](references/explainer-prompt.md) yourself
 - Simple path: skip the Explorer findings section.
 - Complex path: use every explorer's output, unchanged, as `{explorer_findings}`.
 
-# Present
-
-Show the explanation, in the sections the explainer prompt names.
+**Reply:** the explanation, in the sections the explainer prompt names.

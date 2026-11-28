@@ -49,3 +49,5 @@ git log --pretty=format:%s \
 - chore: update gitignore
 - fix(api): serialize json
 - feat(frontend): add more posts section to blog posts
+
+**Reply:** commits made (hash and subject), and files left uncommitted.

@@ -34,4 +34,6 @@ List each moment that cost the most: long searches, mistakes a tool could catch,
 
 # Report
 
-Numbered candidates for improvement, include the session moment, category, the exact fix (file and text or check), and why it prevents a repeat.
+List numbered candidates, most severe first: the session moment, category, the exact fix (file and text or check), and why it prevents a repeat. Ask with the question tool which to apply. Apply only those; try any new check against the repo before it blocks merges.
+
+**Reply:** candidates, which were applied, and each new check's result against the repo.

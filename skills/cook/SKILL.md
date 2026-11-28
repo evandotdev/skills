@@ -36,7 +36,6 @@ The Principles section below grounds every trigger. In your reply, name each pri
 - Step fails: stop and report the failure. Do not skip to the next step.
 - Step spawns a subagent: follow [delegate.md](delegate.md).
 
-6. Report what each step did. If the recipe ends with a `**Reply:**` line, the report must contain every item it names.
 
 # Recipes
 
@@ -62,3 +61,5 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Minimize Reader Load**: when reviewing or shaping hard-to-trace code, or adding layers or state.
 - **Single Source of Truth**: when the same choice, value, or rule appears in more than one place, or when you brief a subagent.
 - **Write Less Code**: when editing code, evaluating diff size, or tempted to add abstractions, layers, or options.
+
+**Reply:** recipe picked, what each step did, and every item the recipe's `**Reply:**` line names.

@@ -17,3 +17,4 @@ Follow [/learn-harness](../learn-harness/SKILL.md) in full. Replace only its rou
 | Many drafts before one landed | Approved examples folder the agent reads first |
 | Reviewer approved copy the user later rejected | Judgement rule in the copy reviewer's checklist |
 
+**Reply:** as in /learn-harness.

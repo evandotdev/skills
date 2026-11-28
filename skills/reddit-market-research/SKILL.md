@@ -30,3 +30,5 @@ Open Reddit and confirm the session is logged in. If you see a login wall, CAPTC
 4. **Merge.** One markdown table per subreddit with this header: Pain point | product used | pros | cons | pricing model | link to comment. Then a short synthesis: recurring pain points, product clusters, pricing patterns, and gaps.
 
 Do not invent products, prices, or quotes.
+
+**Reply:** subreddits in scope and why, one table per subreddit, the synthesis.

@@ -31,3 +31,5 @@ In cursor-agent or Codex, if the `playwright` tools are missing, stop and tell t
 - On a CAPTCHA, login wall, or block page defer back to the user.
 - Before you submit a form, post, send, or buy, get the user's approval. Headless: stop and report what you would submit.
 - If 10 actions fail in a row, stop and report the blocker to the user.
+
+**Reply:** the output the task asked for, and any blocker or submission held for approval.

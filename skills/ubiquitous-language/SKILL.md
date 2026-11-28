@@ -32,4 +32,4 @@ description: Keeps domain terms and concepts consistent by documenting them in C
 - A name an ADR rejects goes under that term's `_Avoid_` line.
 - The reason for a decision goes in the ADR, not in `CONTEXT.md`.
 
-6. Report the terms you added or changed, and every replaced word or open conflict.
+**Reply:** terms added or changed, every replaced word, and open conflicts.

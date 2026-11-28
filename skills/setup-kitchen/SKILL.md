@@ -21,3 +21,5 @@ description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in
 4. List broken skill symlinks with `find <dir> -maxdepth 1 -type l ! -exec test -e {} \; -print` for `~/.claude/skills` and `~/.agents/skills`. Report each one; do not delete.
 
 Do not install skills. Remind the user to run `npx skills add .` (local) or `npx skills add evandotdev/skills` (remote).
+
+**Reply:** files written or merged, MCP servers added or skipped per CLI, broken skill symlinks found.
