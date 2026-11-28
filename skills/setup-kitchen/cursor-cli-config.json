@@ -4,7 +4,8 @@
     "allow": [
       "Shell(ls)", "Shell(git)", "Shell(gh)", "Shell(pnpm)", "Shell(npx)", "Shell(node)",
       "Shell(cat)", "Shell(grep)", "Shell(rg)", "Shell(sed)", "Shell(find)",
-      "Shell(head)", "Shell(tail)", "Shell(wc)", "Shell(mkdir)", "Shell(jq)"
+      "Shell(head)", "Shell(tail)", "Shell(wc)", "Shell(mkdir)", "Shell(jq)",
+      "Shell(orca)", "Mcp(playwright:*)"
     ]
   }
 }

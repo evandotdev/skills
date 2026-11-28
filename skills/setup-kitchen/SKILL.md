@@ -1,12 +1,12 @@
 ---
 name: setup-kitchen
-description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in the Claude Code sandbox, installs the Orca question hook, and adds the Playwright MCP server to Cursor and Codex. Use when the user runs /setup-kitchen or asks to set up the kitchen models.
+description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in the Claude Code sandbox, installs the Orca question hook, adds the Playwright MCP server to Cursor and Codex, and installs third-party skills (open-seo, Emil Kowalski's, find-skills). Use when the user runs /setup-kitchen or asks to set up the kitchen models.
 ---
 
 # Setup Kitchen
 
 1. Write `~/.cursor/rules/kitchen-models.mdc`. Follow [kitchen-models.md](kitchen-models.md). `kitchen-models.mdc` is generated only at `~/.cursor/rules/`; its source is `kitchen-models.md`.
-2. Merge [claude-settings.json](claude-settings.json) into `~/.claude/settings.json` per [merge-json.md](../setup-claude/merge-json.md), so `cursor-agent` and `orca` run outside the sandbox. Sandbox changes apply without a restart.
+2. Merge [claude-settings.json](claude-settings.json) into `~/.claude/settings.json` per [merge-json.md](../setup-claude/merge-json.md), so `cursor-agent` and `orca` run outside the sandbox and Claude Code launches [/browser](../browser/SKILL.md) runs without a prompt. Sandbox changes apply without a restart.
    - Install the Orca question hook per its section in [preferences.md](../setup-claude/preferences.md#orca-question-hook).
 
 3. Add the `playwright` MCP server for [/browser](../browser/SKILL.md). Skip a CLI that already has a `playwright` server. Do not add it to Claude Code: Claude Code delegates browsing to `cursor-agent`.
@@ -17,10 +17,17 @@ description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in
      command = "npx"
      args = ["@playwright/mcp@0.0.83", "--extension"]
      ```
+   - Cursor CLI: merge [cursor-cli-config.json](cursor-cli-config.json) into `~/.cursor/cli-config.json` per merge-json.md, so headless `cursor-agent -p` may call Playwright tools and run `orca` without `--force`.
    - Tell the user to install the Playwright MCP Bridge Chrome extension and restart Cursor and Codex.
    - To bump the version, pick the newest non-prerelease published at least 14 days ago.
 4. List broken skill symlinks with `find <dir> -maxdepth 1 -type l ! -exec test -e {} \; -print` for `~/.claude/skills` and `~/.agents/skills`. Report each one; do not delete.
+   - Find stale skills: run `npx skills list -g` and read its "Missing (in the lock file, not on disk)" section. Ask with the question tool which to remove, then run `npx skills remove -g -y <skill name>` for each one picked.
 
-Do not install skills. Remind the user to run `npx skills add .` (local) or `npx skills add evandotdev/skills` (remote).
+5. Install third-party skills globally, so every machine has the same set. Skip a source whose skills are already in `~/.agents/.skill-lock.json` under that `source`.
+   - `npx skills add -g every-app/open-seo`
+   - `npx skills add -g emilkowalski/skills`
+   - `npx skills add -g vercel-labs/skills@find-skills`
 
-**Reply:** files written or merged, MCP servers added or skipped per CLI, broken skill symlinks found.
+Do not install this repo's skills. Remind the user to run `npx skills add -g .` (local) or `npx skills add -g evandotdev/skills` (remote).
+
+**Reply:** files written or merged, MCP servers added or skipped per CLI, broken skill symlinks found, stale skills removed or kept, third-party skill sources installed or skipped.
