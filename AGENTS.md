@@ -27,6 +27,7 @@ Add as needed if scope doesn't match below
 - After changing a skill, run `npx skills add -g .`. `~/.claude/CLAUDE.md` points agents at the installed copies in `~/.agents/skills`.
 - Write "ask with the question tool", never per-harness tool names; only `/answer` names them ([ADR 0001](docs/adr/0001-generic-question-tool-wording.md)).
 - In README.md, group skills under the `skills` heading by marketplace plugin.
+- Credit other authors only in the README.md Credits section, never in skill or recipe text. Per-skill `LICENSE` files stay when a whole skill is copied.
 - Eval format and run command: [EVAL-FORMAT.md](skills/create-skill-eval/EVAL-FORMAT.md).
 
 # RECIPE GUIDELINES
