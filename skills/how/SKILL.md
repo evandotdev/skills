@@ -9,12 +9,9 @@ Explore codebase to answer "how does X work?" questions. Produce architectural e
 
 # Complexity
 
-Assess complexity:
-
-Simple(a single module/class/function, a small script/utility, a narrow question e.g. how does function X work?): Go to Explainer step
-Complex(new feature/perf/bugfix, codebase walkthrough, full architecture): Go to Explorer step
-
-When in doubt, take the simple path. If the scope is ambiguous, state your interpretation and continue.
+- Simple (one module or function, a small script, a narrow question): Explainer step.
+- Complex (feature, perf, bugfix, codebase walkthrough, architecture): Explorer step.
+- Unsure: Simple. If the scope is ambiguous, state your interpretation and continue.
 
 # Explorer (Complex Only)
 

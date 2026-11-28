@@ -11,7 +11,7 @@ Listing skills, their sources, or which skill does X: follow [LIST-SKILLS.md](LI
 
 ## Steps
 
-1. Find the skills root, may be `.agents/skills/` (project) or `~/.agents/skills/` (system/user), uses one folder per skill. Recipes are in `cook/recipes/`, if not found read `https://github.com/evandotdev/skills` instead.
+1. Skills root: `.agents/skills/` (project) or `~/.agents/skills/` (user), one folder per skill. Recipes: `cook/recipes/`. Not found: read `https://github.com/evandotdev/skills`.
 2. Read sources that match the question:
 
 - Overview or install: `README.md`
