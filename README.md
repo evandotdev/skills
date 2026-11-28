@@ -46,7 +46,7 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | [`/how`](skills/how/SKILL.md)                                                           | Explain how a subsystem or code path works, with parallel explorers for complex questions.      |
 | [`/implement`](skills/implement/SKILL.md)                                               | Coordinate a Cursor worker through Orca orchestration to implement an approved plan from a handoff doc. |
 | [`/interview`](skills/interview/SKILL.md)                                               | Scope a feature, bugfix, or perf change and record it as an ADR in `docs/adr/`.                 |
-| [`/learn-session`](skills/learn-session/SKILL.md) | Review a hard session and propose environment fixes (checks, pointers, reviewer standards). |
+| [`/learn-harness`](skills/learn-harness/SKILL.md) | Review a hard session and propose environment fixes (checks, pointers, reviewer standards). |
 | [`/maintain-skill-eval`](skills/maintain-skill-eval/SKILL.md) | Flag drifted, irrelevant, and contradicting eval cases against a skill's current instructions. |
 | [`/maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md)           | Audit a verification skill and its feature map against source and live runs. From pstack.       |
 | [`/make-plan`](skills/make-plan/SKILL.md)                                               | Plan a change with reasoning, key decisions, data shapes, and essential TODOs before coding.    |
