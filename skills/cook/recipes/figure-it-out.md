@@ -1,6 +1,6 @@
 # Figure it out
 
-Catch-all for tasks no other recipe's title matches, coding or not: research, setup, career work, audits, one-off ops. Adapted from [pstack figure-it-out](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md) (MIT).
+Catch-all for tasks no other recipe's title matches, coding or not: research, setup, career work, audits, one-off ops.
 
 1. **Frame.** State, before any change:
    - Done as a check someone else could run: a command, a file, a page, a list with sources.

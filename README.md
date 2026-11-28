@@ -86,3 +86,5 @@ TODO: none of these skills have evals yet. Add them with `/create-skill-eval`, t
 ## Credits
 
 `/create-verification-skill` and `/maintain-verification-skill` are copied from [pstack](https://github.com/cursor/plugins/tree/main/pstack), MIT License, Copyright (c) 2026 Lauren Tan. See the `LICENSE` file in each skill folder.
+
+The `/cook` recipe `figure-it-out` is adapted from [pstack figure-it-out](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md), and the rules in `/antislop` `GUIDELINES.md` are copied from [pstack unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md). Both are MIT License, Copyright (c) 2026 Lauren Tan.
