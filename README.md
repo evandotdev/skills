@@ -74,7 +74,7 @@ TODO: none of these skills have evals yet. Add them with `/create-skill-eval`, t
 | Skill                                                                                            | For                                                                                      |
 | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
 | [`/claude-multi-account`](skills/claude-multi-account/SKILL.md)                           | Add a `claude-work` alias to run a second Claude Code account beside the default one.          |
-| [`/learn-copywriting`](skills/learn-copywriting/SKILL.md) | Retro a copywriting session and propose voice guide, brief, and banned-phrase fixes. |
+| [`/learn-copywriting`](skills/learn-copywriting/SKILL.md) | Retro a copywriting session; propose voice guide, brief, and banned-phrase fixes, and record decisions and terms in ADRs and CONTEXT.md. |
 | [`/manage-sessions`](skills/manage-sessions/SKILL.md) | List completed agent sessions in this workspace by handoff, task, commit, and idle signals. |
 | [`/cleanup`](skills/cleanup/SKILL.md)                                                   | List disposable files skills leave on disk and delete the ones you approve.                     |
 | [`/delegate`](skills/delegate/SKILL.md)                                                 | Start subagents and Orca workers with the agent and model from kitchen-models.            |
