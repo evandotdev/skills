@@ -19,10 +19,12 @@ for dir in skills/*/; do
   grep -qF "(skills/$name/SKILL.md)" README.md || fail "skills/$name: not linked in README.md as skills/$name/SKILL.md"
   fm=$(sed -n '2,/^---$/{s/^name:[[:space:]]*//p;}' "$dir/SKILL.md" 2>/dev/null | head -n 1)
   [ "$fm" = "$name" ] || fail "skills/$name/SKILL.md: frontmatter name '$fm' does not match directory"
+  case $name in principle-*|answer) ;; *) grep -q '^\*\*Reply:\*\*' "$dir/SKILL.md" || fail "skills/$name/SKILL.md: missing a final **Reply:** line" ;; esac
 done
 
 for r in skills/cook/recipes/*.md; do
   head -n 1 "$r" | grep -q '^# ' || fail "$r: line 1 must be a '# <title>' heading"
+  grep -q '^\*\*Reply:\*\*' "$r" || fail "$r: missing a final **Reply:** line"
 done
 
 tracked_mdc=$(git ls-files '*.mdc')

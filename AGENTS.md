@@ -34,4 +34,4 @@ Add as needed if scope doesn't match below
 - Recipes must only exist as <recipe_name>.md files, with no nested folders.
 - The line 1 `# <title>` names the task; `/cook` routes on this title only.
 - Recipes have no frontmatter. Skills keep their frontmatter.
-- A recipe may end with a `**Reply:**` line naming what the final report must contain. List only content specific to that recipe.
+- Every skill (except `principle-*` and `/answer`) and recipe ends with a `**Reply:**` line naming what the final report must contain. List only content specific to that recipe.
