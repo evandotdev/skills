@@ -2,6 +2,8 @@
 
 Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the subagent model per recipe and per skill. It is the single model config for every harness. Each name is an entry with one value per harness: `cursor` (a Cursor model slug) and `claude` (a Claude Code `<alias>-<effort>`, for example `opus-medium`).
 
+Skills that generate or author keep a reasoning model. Only handed-off work goes to cheaper models.
+
 ## Steps
 
 ### 1. Detect available models

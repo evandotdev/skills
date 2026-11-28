@@ -43,4 +43,4 @@ Write these sections in order, plus what the caller's scope requires. Leave out 
 
 # Present
 
-Show the plan and ask the user to approve it or change it. Do not start the TODOs until they approve. Approval leaves no open questions.
+Show the plan and ask the user to approve it or change it. Do not start the TODOs until they approve. Approval leaves no open questions. Define any term you coin before using it in a question.

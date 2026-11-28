@@ -24,12 +24,12 @@ accepted
 
 ## Rules
 
-- Status is only `accepted` or `superseded by [NNNN](NNNN-slug.md)`. When a new ADR replaces one, update the old ADR's status.
+- Status is only `accepted` or `superseded by [NNNN](NNNN-slug.md)`. Never `proposed`. When a new ADR replaces one, update the old ADR's status.
 - Drop Considered Options or Consequences when they add nothing.
 
 ## When to write one
 
-All three must hold:
+Small changes get no ADR. All three must hold:
 
 1. **Hard to reverse.** Changing your mind later costs real effort.
 2. **Surprising without context.** A future reader would wonder why.
