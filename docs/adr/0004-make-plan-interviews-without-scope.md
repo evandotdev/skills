@@ -4,7 +4,7 @@ Keeps [0003](0003-callers-own-scope.md): the caller (recipe or `/cook`) owns the
 
 ## Status
 
-accepted
+accepted; supersedes [0003](0003-callers-own-scope.md)
 
 ## Considered Options
 

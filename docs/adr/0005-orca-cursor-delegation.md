@@ -4,7 +4,7 @@ To guard the parent's context window, the parent session keeps the reasoning and
 
 ## Status
 
-accepted
+superseded by [0006](0006-delegate-skill-replaces-cursor-delegation.md)
 
 ## Considered Options
 
