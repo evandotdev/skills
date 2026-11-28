@@ -15,6 +15,7 @@ grep -c '.' SKILL.md
 ```
 
 - imperative voice. Keep advisory language only for a default the agent may override, and state the override condition.
+- run `/antislop` on the new or changed text and apply its rewrites.
 
 4. After the skill changes, ask with the question tool whether to generate and run evals. On yes, write cases with `/create-skill-eval` into `<repo root>/evals/<name>/`, never inside the skill folder. Run `./run-evals <name>` from the repo root; it moves the cases into the skill for `claude plugin eval` and back to `evals/<name>/` afterward. Report its score and report link.
 5. Follow any project rules for registering a new skill (README listing, installer, model defaults). New skills go in the WIP plugin; default paths come from `~/.claude/CLAUDE.md` Sources.
