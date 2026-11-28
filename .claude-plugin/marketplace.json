@@ -8,6 +8,7 @@
         "./skills/claude-multi-account",
         "./skills/cleanup",
         "./skills/delegate",
+        "./skills/designer",
         "./skills/learn-copywriting",
         "./skills/manage-sessions",
         "./skills/quiz-knowledge",

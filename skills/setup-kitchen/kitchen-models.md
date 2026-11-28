@@ -29,13 +29,14 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 | -------------------------------- | ---------------------- | ------------- |
 | authoring-or-modifying-a-skill   | claude-opus-5-5-medium | opus-medium   |
 | browser                          | grok-4.7-high          |               |
+| designer                         |                        | sonnet-medium |
 | bugfix                           | grok-4.7-high          |               |
 | feature                          | grok-4.7-high          |               |
 | perf                             | grok-4.7-high          |               |
 | how explorer                     | composer-2.5-fast      |               |
 | implement                        | grok-4.7-high          | sonnet-medium |
 | maintain-verification-skill      | claude-opus-5-5-low    | sonnet-medium |
-| reviewer                         |                        | opus-medium   |
+| reviewer                         | claude-opus-5-5-medium | opus-medium   |
 
 ### 3. Budget, map, and confirm
 
