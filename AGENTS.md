@@ -1,6 +1,7 @@
 - Keep all responses brief. No filler words.
 - Do not create worktrees, work directly on the `main` branch.
-- When adding new skills, make sure they go into the "WIP" section on the installer unless explicitly stated otherwise.
+- When adding new skills, put them in the "WIP" section on the installer unless told otherwise.
+- When running `/antislop`, apply em dash rewrites without asking. Keep em dashes inside code spans and blocks.
 
 # COMMIT SCOPE GUIDELINES
 
