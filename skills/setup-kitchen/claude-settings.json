@@ -6,6 +6,6 @@
     "network": {
       "allowedDomains": ["*.cursor.sh"]
     },
-    "excludedCommands": ["cursor-agent", "orca"]
+    "excludedCommands": ["gh*", "cursor-agent*", "orca*"]
   }
 }
