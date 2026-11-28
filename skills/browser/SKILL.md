@@ -27,7 +27,7 @@ In cursor-agent or Codex, if the `playwright` tools are missing, stop and tell t
 
 - Save every screenshot and snapshot under `~/.agents/tmp/browser-screenshots/`, as an absolute path, create if it doesn't exist.
 - Open a new tab. Do not touch the user's existing tabs unless asked.
-- Browse at poweruser human pace: one page at a time, with short pauses between them.
+- Browse at power-user human pace: one page at a time, with short pauses between them.
 - On a CAPTCHA, login wall, or block page defer back to the user.
 - Before you submit a form, post, send, or buy, get the user's approval. Headless: stop and report what you would submit.
 - If 10 actions fail in a row, stop and report the blocker to the user.

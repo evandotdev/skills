@@ -14,7 +14,7 @@ description: >-
 
 Collect primary user evidence from Reddit for the topic in the user message. Stop and ask if the topic is missing.
 
-This skill is read-only. Do not post, comment, vote, message, subscribe, or change Reddit account state.
+Read-only. Do not post, comment, vote, message, subscribe, or change Reddit account state.
 
 ## Browser
 

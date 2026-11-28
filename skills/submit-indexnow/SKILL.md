@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Submit added, changed, redirected, or removed URLs. Prioritise repo URLs never submitted.
 
-IndexNow submission guide via API [reference.md](reference.md).
+API reference: [reference.md](reference.md).
 
 ## Steps
 
