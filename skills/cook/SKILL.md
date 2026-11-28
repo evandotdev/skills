@@ -18,7 +18,8 @@ The Principles section below grounds every trigger. In your reply, name each pri
 2. Pick one recipe and report it to the user.
 
 - Match the recipe title or user intent.
-- If none match, use `figure-it-out`.
+- If none match, check installed skills (e.g. `/commit-cc`); run a matching skill instead of a recipe.
+- If no skill matches either, use `figure-it-out`.
 
 3. Open the todolist/tasklist per Recipes.
 4. Feature, perf, or bugfix task only: plan, hand off, and delegate in this session. Other tasks (e.g. authoring a skill): skip to step 5 and run every recipe step in this session.
