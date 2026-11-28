@@ -1,6 +1,6 @@
 ---
 name: learn-harness
-description: Reviews a finished agent session for moments the agent struggled and proposes fixes to its environment (checks, navigation pointers, reviewer standards, tool access), most severe first. Proposes only; edits nothing until the user picks. Use when the user runs /learn-harness, asks for a retro or post-mortem of a session, or asks why a session was hard and how to make the next one go better.
+description: Reviews a finished agent session for moments the agent struggled and proposes fixes to its environment (checks, navigation pointers, reviewer standards, tool access), most severe first. Proposes only; edits nothing until the user picks. Use when the user runs /learn-harness, or asks why a session was hard and how to make the next one go better.
 ---
 Find where the agent struggled in one session and propose environment fixes so the next run goes better. Fix the environment, not the code. Never edit files until the user picks a candidate.
 
