@@ -17,7 +17,8 @@ grep -c '.' SKILL.md
 - imperative voice. Keep advisory language only for a default the agent may override, and state the override condition.
 
 4. After the skill changes, ask with the question tool whether to generate and run evals. On yes, write cases with `/create-skill-eval` into `<repo root>/evals/<name>/`, never inside the skill folder. Run `./run-evals <name>` from the repo root; it moves the cases into the skill for `claude plugin eval` and back to `evals/<name>/` afterward. Report its score and report link.
-5. Follow any project rules for registering a new skill (README listing, installer, model defaults).
+5. Follow any project rules for registering a new skill (README listing, installer, model defaults). New skills go in the WIP plugin; default paths come from `~/.claude/CLAUDE.md` Sources.
+Link reference tables; never copy them into another skill.
 **When in doubt, delete. Keep only text that changes a decision, link to other skills instead of repeating them, and propose a new skill when a workflow keeps coming up.**
 
 **Reply:** skill summary, key design decision, validation notes, eval results or why skipped.

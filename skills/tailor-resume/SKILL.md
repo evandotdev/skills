@@ -13,7 +13,7 @@ Input: one or more target roles (company + role), each with an optional job desc
 2. **Sync the website.** Compile the Base Resume per country used: SG `latexmk -xelatex -interaction=nonstopmode -outdir=CV CV/evan-tan-resume-sg.tex`; AU adds the AU flag and `-jobname=evan-tan-resume-au`. Note its page count with `pdfinfo`. Only the SG base syncs: compare `CV/evan-tan-resume-sg.pdf` with `~/personal/website/public/evan-tan-resume.pdf` (`cmp`). If they differ, copy the base PDF over the website copy. Do not commit in the website repo.
 3. **Per target role:**
    - **Job description.** Use the one the user gave. Otherwise fetch it:
-     - Ashby boards (`jobs.ashbyhq.com/<board>`): `GET https://api.ashbyhq.com/posting-api/job-board/<board>?includeCompensation=true`. Public, no auth. It returns every job on the board, so filter by job id or title. Use `descriptionPlain`.
+     - Ashby boards (`jobs.ashbyhq.com/<board>`): `GET https://api.ashbyhq.com/posting-api/job-board/<board>?includeCompensation=true`. Public, no auth. Pass `allowed_domains` `[api.ashbyhq.com, boards-api.greenhouse.io, api.lever.co]`. On empty output, read the sandbox violations block before parsing. It returns every job on the board, so filter by job id or title. Use `descriptionPlain`.
      - Other boards: open the company's careers page with `/browser`.
      - Not found: ask the user.
    - **Copy.** Copy the Base Resume to `CV/tailored/evan-tan-resume-<company>-<target-position>.tex`, kebab case (e.g. `evan-tan-resume-exa-backend.tex`). If that file exists, ask whether to overwrite it or keep both.

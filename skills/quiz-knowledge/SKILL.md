@@ -13,7 +13,6 @@ disable-model-invocation: true
    1. Ask it and wait for the answer. Give no hints. If the user asks for clarification, restate the question without adding content.
    2. Grade the answer per Grading.
    3. Ask whether to answer the follow-up or move to the next question. A follow-up answer is graded the same way.
-6. **Summary.** After the last question, show each topic's total and the weakest axis across the quiz.
 
 ## Grading
 
@@ -37,3 +36,5 @@ Follow-up: one harder question that probes the weakest axis
 ```
 
 Show the model answer (5-8 compressed bullets) only after the user answers or skips the follow-up, so it does not give the follow-up away.
+
+**Reply:** per topic, its total, and the weakest axis across the quiz.

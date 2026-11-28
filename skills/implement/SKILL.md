@@ -13,7 +13,7 @@ Blocked before launch (missing doc, CLI or MCP not connected, orchestration off)
 
 1. Use the handoff doc path passed in. Do not pick a doc yourself. No path, or missing file: recommend `/implement <handoff-doc-path>`.
 2. Resolve the doc's open questions with `/interview` before launch. Write the answers into the doc, marked resolved.
-3. Check `cursor-agent status` shows a logged-in account (else recommend `cursor-agent login`), and `cursor-agent mcp list` shows every MCP server the plan's TODOs need, plus `playwright` when a TODO verifies UI.
+3. Check `cursor-agent status` shows a logged-in account (else recommend `cursor-agent login`), and `cursor-agent mcp list` shows every MCP server the plan's TODOs need, plus `playwright` when a TODO verifies UI. These calls reach the network: if one fails with a network or sandbox error, stop and give the user the exact command to run outside the sandbox.
 4. Start one worker per [/delegate](../delegate/SKILL.md): objective `Implement <doc-path>`, title `Implement <intent>`, `<model>` from the `implement` entry. Orca unavailable here is a blocker: do not implement in the parent.
 
    `<spec>` meets the Task-spec contract by pointing at the doc, not restating it:

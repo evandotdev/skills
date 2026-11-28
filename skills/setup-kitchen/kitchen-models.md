@@ -4,6 +4,8 @@ Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the
 
 An entry sets the model of subagents its recipe or skill spawns; the skill runs on the session model. Skills that spawn no subagents need no entry.
 
+Skills that generate or author keep a reasoning model. Only handed-off work goes to cheaper models.
+
 ## Steps
 
 ### 1. Detect available models

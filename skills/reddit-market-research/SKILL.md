@@ -14,7 +14,7 @@ description: >-
 
 Collect primary user evidence from Reddit for the topic in the user message. Stop and ask if the topic is missing.
 
-This skill is read-only. Do not post, comment, vote, message, subscribe, or change Reddit account state.
+Read-only. Do not post, comment, vote, message, subscribe, or change Reddit account state.
 
 ## Browser
 
@@ -30,3 +30,5 @@ Open Reddit and confirm the session is logged in. If you see a login wall, CAPTC
 4. **Merge.** One markdown table per subreddit with this header: Pain point | product used | pros | cons | pricing model | link to comment. Then a short synthesis: recurring pain points, product clusters, pricing patterns, and gaps.
 
 Do not invent products, prices, or quotes.
+
+**Reply:** subreddits in scope and why, one table per subreddit, the synthesis.

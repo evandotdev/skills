@@ -7,7 +7,7 @@ description: Compact the current conversation so another agent can continue the 
 
 Write a handoff document of the current conversation so an agent can continue the work. Only include goal(s), key decisions, output artifacts, current state, next steps, and open questions.
 
-Save to `<repo-root>/.agents/handoff/<harness>-<intent>-<DDMMYYYY-HHMMSS>.md`. `<repo-root>` is the main repository root, also from a worktree: `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`. Ensure `.agents/handoff/` is in `.gitignore` first.
+Save to `<repo-root>/.agents/handoff/<harness>-<intent>-<DDMMYYYY-HHMMSS>.md`. `<repo-root>` is the main repository root, also from a worktree: `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`. Ensure `.agents/handoff/` is in `.gitignore` first. If writing there is denied, save to `~/.agents/handoff/` instead.
 
 - `<harness>`: `cursor`, `claude-code`, or `codex`.
 - `<intent>`: the user's goal for the next session, in kebab case, 2-6 words.

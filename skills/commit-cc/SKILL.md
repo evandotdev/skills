@@ -10,7 +10,7 @@ description: Creates a CC style git commit, use when making git commits, writing
 ```
 
 - `type` (required): fix, feat, build, chore, ci, docs, style, refactor, perf, test
-- `scope` (optional): use an existing scope from step 4 if one fits
+- `scope` (optional): use an existing scope from step 3 if one fits
 - `description` (required): imperative present tense, <= 72 chars, no trailing period
 
 ## Notes
@@ -19,14 +19,12 @@ description: Creates a CC style git commit, use when making git commits, writing
 - Split changes into small, narrow-scope commits.
 - No breaking-change markers, footers, or `Signed-off-by`.
 - Commit only; no push.
-- Unsure if file belongs? Ask user.
 
 ## Steps
 
 1. Get file paths/globs and extra instructions from prompt, if any.
-2. Run git hooks if present.
-3. Review `git status` and `git diff`
-4. Get common scopes:
+2. Review `git status` and `git diff`. If `git status --porcelain` is empty, stop: nothing to commit.
+3. Get common scopes:
 
 ```bash
 git log --pretty=format:%s \
@@ -42,12 +40,14 @@ git log --pretty=format:%s \
 | head -n 50
 ```
 
-5. If extra files are ambiguous, ask the user before committing.
-6. Stage only the intended files (all changes if no files specified).
-7. Run `git commit -m "<subject>"`.
+4. If extra files are ambiguous, ask the user before committing.
+5. Stage only the intended files (all changes if no files specified). To stage part of a file, temporarily edit it to the wanted state, stage it, then restore it (or `git update-index` from a rewritten blob). Never hand-write patches.
+6. Run `git commit -m "<subject>"`.
 
 ## Examples
 
 - chore: update gitignore
 - fix(api): serialize json
 - feat(frontend): add more posts section to blog posts
+
+**Reply:** commits made (hash and subject), and files left uncommitted.
