@@ -9,7 +9,7 @@ for d in skills/*/evals; do
   [ -d "$d" ] && fail "$d: eval cases belong in evals/<skill>/ at the repo root"
 done
 
-expanded_home=$(grep -rlE '/Users/[A-Za-z0-9._-]+/' skills evals README.md 2>/dev/null)
+expanded_home=$(grep -rlF '/Users/' skills evals README.md 2>/dev/null)
 [ -z "$expanded_home" ] || fail "write home paths as ~, not /Users/<name>, in: $expanded_home"
 
 for dir in skills/*/; do
