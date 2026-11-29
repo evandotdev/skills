@@ -33,7 +33,7 @@ Installs are copies, so rerun `npx skills add -g .` after edits. Eval cases live
 | Request | Run |
 | --- | --- |
 | Build a feature, fix a bug, speed something up | `/cook` (Feature, Bugfix, Perf recipes) |
-| Critique a screen and settle its look | `/cook` judge-design |
+| Critique a screen and settle its look | `/judge-design` |
 | Build or polish UI toward a reference | `/designer` |
 | Add or fix animations across a site | `/cook` refine-animations |
 | Rewrite cards, pages, or emails against their sources | `/cook` refine-copy |
@@ -75,6 +75,7 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | [`/learn-copy`](skills/learn-copy/SKILL.md) | Retro a session that wrote user-facing text; propose voice guide, brief, and banned-phrase fixes, and record decisions and terms in ADRs and CONTEXT.md. |
 | [`/retro`](skills/retro/SKILL.md) | Retro a session with `/learn-harness`, `/learn-copy`, and `/learn-taste`; pick fixes from one merged list. |
 | [`/delusional`](skills/delusional/SKILL.md) | Chase absurd goals: 100x faster, half the code deleted, every fixed bug a property test, every implicit invariant proven or refuted. |
+| [`/judge-design`](skills/judge-design/SKILL.md) | Critique a screen or component and settle its look with `/ask-emil` and `/prototype`. |
 
 ### Ops
 
