@@ -18,3 +18,23 @@ updated_at: 27112026
 The Orca worker that `/implement` starts to execute a handoff plan. It is a Subagent with the `implement` Role; the Caller stays the coordinator.
 _Avoid_: implementer
 updated_at: 28112026
+
+## Goals
+
+**Goal**:
+A deliberately extreme target set by `/delusional`, judged against a Baseline.
+_Avoid_: objective, aim
+updated_at: 29112026
+
+**Baseline**:
+The deterministic and formal verification results recorded before a change, rerun after it to judge the change.
+_Avoid_: snapshot, before state
+updated_at: 29112026
+
+**Deterministic verification**:
+Reproducible checks that give the same verdict every run: tests, benchmarks, scripted app runs.
+updated_at: 29112026
+
+**Formal verification**:
+Proof that a property holds for all inputs, or a counterexample that refutes it.
+updated_at: 29112026
