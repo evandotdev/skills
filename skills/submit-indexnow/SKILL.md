@@ -1,7 +1,6 @@
 ---
 name: submit-indexnow
 description: Submits added, changed, redirected, or removed URLs to IndexNow, hosts and checks the key file, then confirms receipt in Bing Webmaster Tools. Run with /submit-indexnow.
-disable-model-invocation: true
 ---
 
 # Submit IndexNow

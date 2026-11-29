@@ -1,7 +1,6 @@
 ---
 name: resolve-merge-conflicts
 description: Resolves conflicts from an in-progress git merge by keeping the intent of both sides, asks the user on semantic conflicts, and verifies the build before concluding the merge. Run with /resolve-merge-conflicts.
-disable-model-invocation: true
 ---
 
 # Resolve Merge Conflicts
