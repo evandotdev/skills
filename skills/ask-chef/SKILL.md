@@ -16,7 +16,7 @@ Listing skills, their sources, or which skill does X: follow [LIST-SKILLS.md](LI
 
 - Overview or install: `README.md`
 - How a named skill works: `<root>/<name>/SKILL.md`, and its references.
-- Which recipe fits a task: `grep -H -m 1 '' <root>/cook/recipes/*.md`, then the matching recipe in full.
+- Which recipe or skill fits a task: the Example workflows table in `README.md`, then `grep -H -m 1 '' <root>/cook/recipes/*.md`, then the matching recipe in full.
 - How `/cook` routes: `<root>/cook/SKILL.md`.
 - Why the library does X, or what a term means: `docs/adr/` and `CONTEXT.md` at the repo root.
 

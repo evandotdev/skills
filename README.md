@@ -28,6 +28,18 @@ Run `/setup-kitchen` on each machine to install the third-party skills this repo
 
 Installs are copies, so rerun `npx skills add -g .` after edits. Eval cases live in `evals/`, outside `skills/`, so they are not installed.
 
+## Example workflows
+
+| Request | Run |
+| --- | --- |
+| Build a feature, fix a bug, speed something up | `/cook` (Feature, Bugfix, Perf recipes) |
+| Critique a screen and settle its look | `/cook` judge-design |
+| Build or polish UI toward a reference | `/designer` |
+| Add or fix animations across a site | `/cook` refine-animations |
+| Rewrite cards, pages, or emails against their sources | `/cook` refine-copy |
+| Capture what a session taught | `/retro` |
+| Continue another session's work | `/resume-from-handoff` |
+
 ## Skills
 
 Grouped by plugin in `.claude-plugin/marketplace.json`.
