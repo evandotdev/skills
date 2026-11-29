@@ -26,6 +26,16 @@ lefthook install   # pre-commit checks from lefthook.yml
 
 Run `/setup-kitchen` on each machine to install the third-party skills this repo uses.
 
+### Hooks installed by skills
+
+These skills write Claude Code hooks into `~/.claude/settings.json`, or a project's `settings.json` when you pick one:
+
+| Hook | Event | Installed by | Does |
+| --- | --- | --- | --- |
+| `wtc "<name>"` | `WorktreeCreate` | `/setup-claude` | Checks out or creates the branch and prints the worktree path. |
+| `wtr "<path>"` | `WorktreeRemove` | `/setup-claude` | Removes the worktree. |
+| `~/.claude/hooks/orca-question-wait.sh` | `Stop` | `/setup-claude`, `/setup-kitchen` | Marks the Orca pane as waiting when Claude's last message ends a line with `?`. Needs `jq` and Orca's `claude-hook.sh`. |
+
 Installs are copies, so rerun `npx skills add -g .` after edits. Eval cases live in `evals/`, outside `skills/`, so they are not installed.
 
 ## Example workflows
