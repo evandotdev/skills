@@ -1,7 +1,7 @@
 # Authoring or modifying a skill
 
 1. Edit only a locally installed skill: the path the project's conventions name (its `CLAUDE.md` or `AGENTS.md`), else `.claude/skills/<name>/`. Never edit a plugin copy (`~/.claude/plugins/`); it is overwritten on update. Frontmatter `name` matches the leaf directory.
-2. Run built-ins `/skill-creator` or `anthropic-skills:skill-creator` in Claude Code, or `/create-skill` in Cursor. Do not draft the skill without it.
+2. Run built-ins `/skill-creator` or `anthropic-skills:skill-creator` in Claude Code, or `/create-skill` in Cursor. Do not draft the skill without it. Any other harness: use its skill-authoring skill if it has one, else draft from this recipe and run step 3.
 3. Validation:
 
 - frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.

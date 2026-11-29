@@ -1,6 +1,6 @@
 ---
 name: browser
-description: Drives the user's agent Chrome through Playwright MCP in extension mode from cursor-agent and Codex, with Orca's built-in browser as the fallback. Claude Code delegates browsing to cursor-agent. Use for any browser task, instead of Claude in Chrome, Cursor's browser, or Codex's browser.
+description: Drives the user's agent Chrome through Playwright MCP in extension mode from any agent with the `playwright` tools, with Orca's built-in browser as the fallback. Harnesses without the `playwright` tools delegate the task to an Orca worker. Use for any browser task, instead of Claude in Chrome, Cursor's browser, or Codex's browser.
 ---
 
 # Browser
@@ -13,13 +13,9 @@ It drives the user's real Chrome profile through the Playwright MCP Bridge exten
 
 If the `playwright` tools are missing or the extension won't connect, use Orca's built-in browser through the `orca` CLI. Its commands are in `orca skills get orca-cli --reference browser`. Orca's browser does not share the user's Chrome logins, so use it only for local and public pages. For a page that needs a session, stop and report the Playwright blocker instead.
 
-## Claude Code
+## Delegating
 
-Do not drive Playwright or Orca from Claude Code. Delegate the whole browser task to `cursor-agent`, using the `browser` entry of `~/.cursor/rules/kitchen-models.mdc`. The worker reads pages and snapshots in its own context and returns only the requested output.
-
-```bash
-cursor-agent -p --approve-mcps --model <browser cursor value> "<task>"
-```
+A harness without the `playwright` tools, or a parent guarding its context (such as Claude Code), does not drive the browser itself. Delegate the whole browser task per [/delegate](../delegate/SKILL.md), with the `browser` entry. The worker reads pages and snapshots in its own context and returns only the requested output.
 
 The task prompt names the goal, the exact output to return (table, pass/fail, findings), the Orca fallback, and these Rules. Read only that output.
 
