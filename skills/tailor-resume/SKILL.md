@@ -1,6 +1,7 @@
 ---
 name: tailor-resume
 description: Tailors the Base Resume ~/personal/cv-private/evan-tan-resume-sg.tex (SG or AU phone, picked by the role's location) to each target role, compiles a PDF per role into ~/personal/cv-private/tailored/, and keeps the website's resume PDF in sync with the base. Use when the user runs /tailor-resume or asks to tailor a resume to a job description or role.
+disable-model-invocation: true
 ---
 
 # Tailor Resume
