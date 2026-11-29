@@ -1,11 +1,11 @@
 ---
 name: delusional
-description: Sets a delusional Goal and proves it against a Baseline. Use when the user runs /delusional, sets a goal, or plans a rewrite, speedup, or deletion.
+description: Sets a delusional goal and proves it against a baseline. Use when the user runs /delusional, sets a goal, or plans a rewrite, speedup, or deletion.
 ---
 
 # Delusional
 
-Make each Goal delusional. Examples:
+A goal is a deliberately extreme target. Make each goal delusional. Examples:
 
 - Make this 100x faster.
 - Delete half the codebase without breaking anything.
@@ -14,11 +14,11 @@ Make each Goal delusional. Examples:
 
 ## Baseline
 
-Record a Baseline before any change:
+A baseline is the measured results recorded before a change and rerun after it. Record one before any change:
 
 - Deterministic verification: existing tests, benchmarks, and app-driving verification skills.
 - Formal verification: properties proven or refuted for all inputs, with whatever prover, model checker, or property tester fits.
 
-After the change, rerun the Baseline. A Goal counts only if the Baseline still holds.
+After the change, rerun the baseline. A goal counts only if the baseline still holds.
 
-**Reply:** per Goal, the target, the result versus Baseline (speedup factor, lines deleted, properties written, invariants proven or refuted with counterexamples), and the ideas left untried.
+**Reply:** per goal, the target, the result versus baseline (speedup factor, lines deleted, properties written, invariants proven or refuted with counterexamples), and the ideas left untried.

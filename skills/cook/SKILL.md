@@ -27,7 +27,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 - Run the recipe's steps up to and including its `/make-plan` step. A recipe with no `/make-plan` step: run `/interview`, then `/make-plan` with the matching row of Plan scopes. Its TODOs are the remaining recipe steps applied to this task.
 - `/handoff` with the argument `implement <recipe> recipe`. The doc names the recipe file, the next step, and the approved plan.
-- `/implement` with the handoff doc path. The Cursor subagent runs the remaining steps per step 5.
+- `/implement` with the handoff doc path. The Orca worker that `/implement` starts runs the remaining steps per step 5.
 - Any of these returns a blocker: stop `/cook` and return it to the caller with its recommended next steps.
 
 5. Run each step in order:

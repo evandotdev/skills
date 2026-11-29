@@ -7,7 +7,7 @@ Catch-all for tasks no other recipe's title matches, coding or not: research, se
    - Scope: what is in, what is out, and blockers found while reading.
    - Rigor: high for one-way doors (deletes, public posts, global config, money, prod), low for reversible local edits.
    If any of these is unclear, run `/interview`. Show the framing and wait for approval before a long or one-way run.
-2. **Design.** Write the phases as a numbered list and add them to the tasklist. Riskiest unknown first. Capture the before state you will compare against. For code changes, plan, hand off, and delegate per `/cook` step 4, with the matching Plan scopes row. Fan out only across independent parts, per [/delegate](../../delegate/SKILL.md). `/principle-guard-context-window`, `/principle-write-less-code`
+2. **Design.** Write the phases as a numbered list and add them to the tasklist. Riskiest unknown first. Capture the baseline, the measured state before any change, to compare against. For code changes, plan, hand off, and delegate per `/cook` step 4, with the matching Plan scopes row. Fan out only across independent parts, per [/delegate](../../delegate/SKILL.md). `/principle-guard-context-window`, `/principle-write-less-code`
 3. **Run each phase as an experiment.** State what it should change, make the smallest change, then check the real artifact against step 1. Keep it if it advanced, revert it if not. Verdict per phase: verified, not verified, or inconclusive; inconclusive is not a pass.
    - Use only what sources say. Write "not in sources" instead of guessing. Use supplied copy word for word.
    - Ask before deletes, public edits, global config, payments, and prod changes.
