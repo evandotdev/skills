@@ -77,6 +77,7 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | [`/delusional`](skills/delusional/SKILL.md) | Chase absurd goals: 100x faster, half the code deleted, every fixed bug a property test, every implicit invariant proven or refuted. |
 | [`/judge`](skills/judge/SKILL.md) | Route a plan or change to every matching judge, or deterministic checks for acceptance criteria, and ask the user about hard cases. |
 | [`/judge-design`](skills/judge-design/SKILL.md) | Critique a screen or component and settle its look with `/ask-emil` and `/prototype`. |
+| [`/verify-change`](skills/verify-change/SKILL.md) | Verify a change with repo checks, `/judge`, and a runtime pass (`/verify` when the harness has it). |
 
 ### Ops
 
