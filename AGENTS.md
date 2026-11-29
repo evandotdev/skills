@@ -21,6 +21,7 @@ Add as needed if scope doesn't match below
 `scripts/check-skills.sh` (pre-commit) enforces layout: plugin membership, README links, frontmatter names, `~` home paths, eval location, recipe headings, no tracked `.mdc`.
 
 - Skill must exist only in `skills/`
+- Skills ship without this repo's `CONTEXT.md`, `docs/`, and README. Define each term a skill uses inside that skill; `CONTEXT.md` is only the authoring reference. A target project's own `CONTEXT.md` and `docs/adr/` are fine to read.
 - Keep `skills/` flat; groups (Engineering, Ops, Marketing/SEO, GTM, WIP) exist only as plugins in `.claude-plugin/marketplace.json`.
 - Slash command is `/<name>` in Cursor and Claude Code.
 - Subagent model changes (recipe, skill, or role entries) go in the defaults table in `skills/setup-kitchen/kitchen-models.md`, the source of `~/.cursor/rules/kitchen-models.mdc`.
