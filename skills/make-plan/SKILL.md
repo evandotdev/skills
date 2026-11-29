@@ -43,6 +43,8 @@ Write these sections in order, plus what the caller's scope requires. Leave out 
 
 # Present
 
+Before presenting, run `/judge` on the plan. `/judge` sets its rigor from the task and asks the cases that rigor marks for asking now, so later autonomous runs do not need to ask. List its decided cases under Key decisions. Add each proposed check to the TODOs as the check for done.
+
 Show the plan and ask the user to approve it or change it. Do not start the TODOs until they approve. Approval leaves no open questions. Define any term you coin before using it in a question.
 
 **Reply:** the plan, and whether the user approved it or what they changed.
