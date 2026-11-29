@@ -73,6 +73,7 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | [`/ubiquitous-language`](skills/ubiquitous-language/SKILL.md)                           | Keep domain terms consistent by documenting them in `CONTEXT.md`.                               |
 | [`/designer`](skills/designer/SKILL.md) | Build UI in a loop toward a reference, with `/ask-emil` picking each step and UI checks after. |
 | [`/learn-copy`](skills/learn-copy/SKILL.md) | Retro a session that wrote user-facing text; propose voice guide, brief, and banned-phrase fixes, and record decisions and terms in ADRs and CONTEXT.md. |
+| [`/retro`](skills/retro/SKILL.md) | Retro a session with `/learn-harness`, `/learn-copy`, and `/learn-taste`; pick fixes from one merged list. |
 | [`/delusional`](skills/delusional/SKILL.md) | Chase absurd goals: 100x faster, half the code deleted, every fixed bug a property test, every implicit invariant proven or refuted. |
 
 ### Ops
@@ -107,7 +108,6 @@ TODO: none of these skills have evals yet. Add them with `/create-skill-eval`, t
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [`/quiz-knowledge`](skills/quiz-knowledge/SKILL.md)                                       | Quiz on topics from a knowledge file and grade answers on first principles, depth, and breadth. |
 | [`/tailor-resume`](skills/tailor-resume/SKILL.md)                                         | Tailor the base LaTeX resume to each target role and compile a PDF per role.             |
-| [`/retro`](skills/retro/SKILL.md) | Retro a session with `/learn-harness`, `/learn-copy`, and `/learn-taste`; pick fixes from one merged list. |
 
 ## Credits
 

@@ -30,6 +30,7 @@
         "./skills/ubiquitous-language",
         "./skills/designer",
         "./skills/learn-copy",
+        "./skills/retro",
         "./skills/delusional"
       ]
     },
@@ -65,8 +66,7 @@
       "source": "./",
       "skills": [
         "./skills/quiz-knowledge",
-        "./skills/tailor-resume",
-        "./skills/retro"
+        "./skills/tailor-resume"
       ]
     }
   ]
