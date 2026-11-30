@@ -4,9 +4,10 @@
       "allowWrite": ["~/.cursor", "~/.config/cursor"]
     },
     "network": {
-      "allowedDomains": ["*.cursor.sh"]
+      "allowedDomains": ["*.cursor.sh"],
+      "allowUnixSockets": ["/Users/evan/Library/Application Support/orca"]
     },
-    "excludedCommands": ["gh*", "cursor-agent*", "orca*"]
+    "excludedCommands": ["gh*", "cursor-agent*", "orca*", "/Applications/Orca.app/*"]
   },
   "permissions": {
     "allow": ["Bash(cursor-agent -p --approve-mcps:*)"]
