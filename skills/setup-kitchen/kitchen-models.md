@@ -15,7 +15,7 @@ Detect the values for the harness you are running in. Keep the other harness's v
 - Cursor: enumerate the model slugs you can pass to a subagent in this session. If you cannot detect any, ask the user to paste their available slugs.
 - Claude Code: the aliases are `opus`, `sonnet`, `haiku`, `fable`, and the efforts are `low`, `medium`, `high`, `xhigh`, `max`.
 
-Never write a value you have not confirmed is available. `inherit-parent` is always valid and is the default. Never write `inherit-parent` in the rule. A missing value uses it.
+Never write a value you have not confirmed is available. Never write a `-fast` slug unless the user explicitly chose one. `inherit-parent` is always valid and is the default. Never write `inherit-parent` in the rule. A missing value uses it.
 
 ### 2. Load current state
 
@@ -33,7 +33,7 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 | bugfix                           | grok-4.7-high          |               |
 | feature                          | grok-4.7-high          |               |
 | perf                             | grok-4.7-high          |               |
-| how explorer                     | composer-2.5-fast      |               |
+| how explorer                     | composer-2.5           |               |
 | implement                        | grok-4.7-high          | sonnet-medium |
 | maintain-verification-skill      | claude-opus-5-5-low    | sonnet-medium |
 | reviewer                         | claude-opus-5-5-medium | opus-medium   |
@@ -48,7 +48,7 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 - `medium — high reasoning`
 - `small — medium reasoning`
 
-**(b) Apply it to the current harness's values only.** `defaults` changes no value. `unlimited`, `large`, `medium`, and `small` set the reasoning token of every real value to `max`, `xhigh`, `high`, or `medium`. The reasoning token is the last token, or the one before a trailing `fast`, on the ladder `max` > `xhigh` > `high` > `medium` > `low`. For Cursor, if the result is not a detected slug, use the same family's detected slug with the highest reasoning at or below the target, else mark the name as needing a choice. `inherit-parent` does not change.
+**(b) Apply it to the current harness's values only.** Normalize any Cursor slug ending in `fast` by dropping that suffix. `defaults` changes no reasoning token. `unlimited`, `large`, `medium`, and `small` set the reasoning token of every real value to `max`, `xhigh`, `high`, or `medium`. The reasoning token is the last token, or the one before a trailing `fast`, on the ladder `max` > `xhigh` > `high` > `medium` > `low`. For Cursor, if the result is not a detected slug, use the same family's detected slug with the highest reasoning at or below the target, else mark the name as needing a choice. `inherit-parent` does not change.
 
 **(c) Show the names and confirm.** Show a table of every name with its `cursor` and `claude` values. Mark any current-harness value that was not detected as needing a choice, and list each entry that step 2 dropped. Ask with the question tool whether to accept as-is or change specific names. Offer the detected values plus `inherit-parent`.
 
@@ -58,7 +58,7 @@ Every current-harness value written must be in the detected set. If one is unava
 
 ### 5. Write the rule
 
-Overwrite the whole file so re-runs stay idempotent. Write an entry only for a name with at least one real value, and omit any `inherit-parent` value. Write recipes first, then ungrouped skills, then grouped skills by group then name, each in file order. Shape:
+Overwrite the whole file so re-runs stay idempotent. Write an entry only for a name with at least one real value, and omit any `inherit-parent` value. Never write a `-fast` slug unless the user explicitly chose one. Write recipes first, then ungrouped skills, then grouped skills by group then name, each in file order. Shape:
 
 ```
 ---
