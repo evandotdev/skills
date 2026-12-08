@@ -1,6 +1,6 @@
 ---
 name: setup-kitchen
-description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in the Claude Code sandbox, installs the Orca question hook, adds the Playwright MCP server to Cursor and Codex, and installs third-party skills (open-seo, Emil Kowalski's, find-skills). Use when the user runs /setup-kitchen or asks to set up the kitchen models.
+description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in the Claude Code sandbox, installs the Orca question hook, adds the Playwright MCP server to Cursor and Codex, and installs third-party skills (open-seo, Emil Kowalski's, find-skills, socratic-tutor). Use when the user runs /setup-kitchen or asks to set up the kitchen models.
 ---
 
 # Setup Kitchen
@@ -27,6 +27,7 @@ description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in
    - `npx skills add -g every-app/open-seo`
    - `npx skills add -g emilkowalski/skills`
    - `npx skills add -g vercel-labs/skills@find-skills`
+   - `npx skills add -g janestreet/agent_skills@socratic-tutor`
 
 Do not install this repo's skills. Remind the user to run `npx skills add -g .` (local) or `npx skills add -g evandotdev/skills` (remote).
 
