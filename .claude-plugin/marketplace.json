@@ -34,7 +34,8 @@
         "./skills/delusional",
         "./skills/judge",
         "./skills/judge-design",
-        "./skills/verify-change"
+        "./skills/verify-change",
+        "./skills/create-chore-cleanup"
       ]
     },
     {
@@ -66,9 +67,7 @@
     {
       "name": "WIP",
       "source": "./",
-      "skills": [
-        "./skills/create-chore-cleanup"
-      ]
+      "skills": []
     }
   ]
 }
