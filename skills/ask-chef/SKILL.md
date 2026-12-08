@@ -11,14 +11,14 @@ Listing skills, their sources, or which skill does X: follow [LIST-SKILLS.md](LI
 
 ## Steps
 
-1. Skills root: the repo's `skills/` (`~/personal/skills/skills/`), which holds every skill in the library, installed or not. Not found: `~/.agents/skills/`, then `https://github.com/evandotdev/skills`. Recipes: `<root>/cook/recipes/`.
+1. Library: [evandotdev/skills](https://github.com/evandotdev/skills). Skills root: its `skills/` folder, which holds every skill, installed or not; read it from the repo when the current folder is a clone, else from GitHub (`https://github.com/evandotdev/skills/tree/main/skills`). Installed copies in `~/.agents/skills/` work offline but miss uninstalled skills. Recipes: `<root>/cook/recipes/`.
 2. Read sources that match the question:
 
-- Overview or install: `README.md` when the repo is found; installed copies have no README, so list `<root>/*/SKILL.md` descriptions instead.
+- Overview or install: the repo's `README.md`; installed copies have no README, so list `<root>/*/SKILL.md` descriptions instead.
 - How a named skill works: `<root>/<name>/SKILL.md`, and its references.
 - Which recipe or skill fits a task: the Example workflows table in `README.md` if present, then `grep -H -m 1 '' <root>/cook/recipes/*.md`, then the matching recipe in full.
 - How `/cook` routes: `<root>/cook/SKILL.md`.
-- What a term means: the skill that uses it; each skill defines its own terms. Why the library does X: the skill's own text, plus `docs/adr/` when the repo is found.
+- What a term means: the skill that uses it; each skill defines its own terms. Why the library does X: the skill's own text, plus the repo's `docs/adr/`.
 
 3. Answer in plain prose with the exact slash command, e.g. `/how`. Cite file paths. If the files do not answer it, say so. Do not guess.
 
