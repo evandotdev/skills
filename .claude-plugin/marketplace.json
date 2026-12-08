@@ -67,10 +67,7 @@
     {
       "name": "WIP",
       "source": "./",
-      "skills": [
-        "./skills/quiz-knowledge",
-        "./skills/tailor-resume"
-      ]
+      "skills": []
     }
   ]
 }

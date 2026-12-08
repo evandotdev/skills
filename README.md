@@ -119,8 +119,6 @@ TODO: none of these skills have evals yet. Add them with `/create-skill-eval`, t
 
 | Skill                                                                                   | For                                                                                             |
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| [`/quiz-knowledge`](skills/quiz-knowledge/SKILL.md)                                       | Quiz on topics from a knowledge file and grade answers on first principles, depth, and breadth. |
-| [`/tailor-resume`](skills/tailor-resume/SKILL.md)                                         | Tailor the base LaTeX resume to each target role and compile a PDF per role.             |
 
 ## Credits
 
