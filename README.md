@@ -98,7 +98,6 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | [`/setup-kitchen`](skills/setup-kitchen/SKILL.md)                                       | Write `~/.cursor/rules/kitchen-models.mdc`, configure Claude and Cursor CLI, add Playwright MCP to Cursor and Codex. |
 | [`/delegate`](skills/delegate/SKILL.md)                                                 | Start subagents and Orca workers with the agent and model from kitchen-models.            |
 | [`/manage-sessions`](skills/manage-sessions/SKILL.md) | List completed agent sessions in this workspace by handoff, task, commit, and idle signals. |
-| [`/cleanup`](skills/cleanup/SKILL.md)                                                   | List disposable files skills leave on disk and delete the ones you approve.                     |
 
 ### Marketing/SEO
 
@@ -119,6 +118,7 @@ TODO: none of these skills have evals yet. Add them with `/create-skill-eval`, t
 
 | Skill                                                                                   | For                                                                                             |
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [`/create-chore-cleanup`](skills/create-chore-cleanup/SKILL.md) | Generate a machine-local `chore-cleanup` skill that lists disposable files on disk and deletes the ones you approve. |
 
 ## Credits
 

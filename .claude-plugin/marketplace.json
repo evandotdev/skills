@@ -45,8 +45,7 @@
         "./skills/setup-claude",
         "./skills/setup-kitchen",
         "./skills/delegate",
-        "./skills/manage-sessions",
-        "./skills/cleanup"
+        "./skills/manage-sessions"
       ]
     },
     {
@@ -67,7 +66,9 @@
     {
       "name": "WIP",
       "source": "./",
-      "skills": []
+      "skills": [
+        "./skills/create-chore-cleanup"
+      ]
     }
   ]
 }
