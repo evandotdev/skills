@@ -102,13 +102,14 @@ Verify: show the user the rendered test output and ask them to confirm it matche
 
 ## Output style, sandbox, permissions
 
-Union each permissions array with existing entries; never remove an entry the user added.
+Union each permissions array and `sandbox.excludedCommands` with existing entries; never remove an entry the user added. `git add` and `git commit` write to `.git`, which the sandbox blocks outside the working directory, so they run unsandboxed; read-only git commands stay sandboxed.
 
 ```json
 {
   "outputStyle": "Concise",
   "sandbox": {
-    "enabled": true
+    "enabled": true,
+    "excludedCommands": ["git add *", "git commit *"]
   },
   "permissions": {
     "allow": [
