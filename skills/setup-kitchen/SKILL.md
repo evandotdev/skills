@@ -5,6 +5,8 @@ description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in
 
 # Setup Kitchen
 
+Before step 1, list the steps below, one line each, with what it changes and why, e.g. `Playwright MCP for Cursor and Codex` — lets /browser drive Chrome. List each third-party skill source in step 5 and each settings entry in step 2 as its own line. Ask with the question tool, multi-select, which to run; run only those picked.
+
 1. Write `~/.cursor/rules/kitchen-models.mdc`. Follow [kitchen-models.md](kitchen-models.md). `kitchen-models.mdc` is generated only at `~/.cursor/rules/`; its source is `kitchen-models.md`.
 2. Merge [claude-settings.json](claude-settings.json) into `~/.claude/settings.json` per [merge-json.md](../setup-claude/merge-json.md), so `cursor-agent` and `orca` run outside the sandbox and Claude Code launches [/browser](../browser/SKILL.md) runs without a prompt. Sandbox changes apply without a restart.
    - Install the Orca question hook per its section in [preferences.md](../setup-claude/preferences.md#orca-question-hook).
