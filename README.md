@@ -88,7 +88,7 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | [`/judge`](skills/judge/SKILL.md) | Route a plan or change to every matching judge, or deterministic checks for acceptance criteria, and ask the user about hard cases. |
 | [`/judge-design`](skills/judge-design/SKILL.md) | Critique a screen or component and settle its look with `/ask-emil` and `/prototype`. |
 | [`/verify-change`](skills/verify-change/SKILL.md) | Verify a change with repo checks, `/judge`, and a runtime pass (`/verify` when the harness has it). |
-| [`/create-chore-cleanup`](skills/create-chore-cleanup/SKILL.md) | Generate a machine-local `chore-cleanup` skill that lists disposable files on disk and deletes the ones you approve. |
+| [`/create-chore-cleanup`](skills/create-chore-cleanup/SKILL.md) | Generate a system- or project-level `chore-cleanup` skill that lists disposable files on disk and deletes the ones you approve. |
 
 ### Ops
 
