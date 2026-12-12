@@ -13,6 +13,7 @@
 
 - `skills/<name>/` -> modular, repeatable steps that recipes can call. Slash command is `/<name>`.
 - `skills/cook/recipes/` -> workflows to achieve X. Run with `/cook`.
+- `docs/output-styles/` -> snapshot of Claude Code's built-in output styles, taken 2026-12-13.
 
 ## Install
 
