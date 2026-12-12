@@ -46,6 +46,27 @@ When Claude's last message ends a line with `?`, mark its Orca pane as waiting s
 
 Needs `jq` and Orca's `~/.orca/agent-hooks/claude-hook.sh`; without them the hook exits silently.
 
+## Ultracave on start
+
+Load the ultracave skill into every session. Without it installed, the hook prints nothing and exits 0.
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat ~/.claude/skills/ultracave/SKILL.md 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 ## Status line
 
 Three lines, plus a fourth while subagents run. Write a bash script to `~/.claude/statusline.sh` that renders the format below (ask before overwriting a different one), then set `statusLine`:
