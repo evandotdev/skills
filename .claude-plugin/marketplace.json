@@ -54,7 +54,8 @@
       "source": "./",
       "skills": [
         "./skills/submit-indexnow",
-        "./skills/seo-competitive-analysis"
+        "./skills/seo-competitive-analysis",
+        "./skills/add-markdown-for-agents"
       ]
     },
     {
@@ -67,9 +68,7 @@
     {
       "name": "WIP",
       "source": "./",
-      "skills": [
-        "./skills/add-markdown-for-agents"
-      ]
+      "skills": []
     }
   ]
 }

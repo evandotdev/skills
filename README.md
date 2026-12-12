@@ -107,6 +107,7 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [`/submit-indexnow`](skills/submit-indexnow/SKILL.md)                                      | Submit changed URLs to IndexNow and check receipt in Bing Webmaster Tools.               |
 | [`/seo-competitive-analysis`](skills/seo-competitive-analysis/SKILL.md)                      | Audit a product's SEO against ranking competitors and recommend an N-phase plan.         |
+| [`/add-markdown-for-agents`](skills/add-markdown-for-agents/SKILL.md) | Serve Markdown to AI agents from the same URL via `Accept: text/markdown`, in any stack. |
 
 ### GTM
 
@@ -117,10 +118,6 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 ### WIP
 
 New skills land here until they have evals (`/create-skill-eval`), then move to a stable plugin.
-
-| Skill | For |
-| --- | --- |
-| [`/add-markdown-for-agents`](skills/add-markdown-for-agents/SKILL.md) | Serve Markdown to AI agents from the same URL via `Accept: text/markdown`, in any stack. |
 
 ## Credits
 
