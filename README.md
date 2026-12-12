@@ -115,7 +115,11 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 
 ### WIP
 
-None yet. New skills land here until they have evals (`/create-skill-eval`), then move to a stable plugin.
+New skills land here until they have evals (`/create-skill-eval`), then move to a stable plugin.
+
+| Skill | For |
+| --- | --- |
+| [`/add-markdown-for-agents`](skills/add-markdown-for-agents/SKILL.md) | Serve Markdown to AI agents from the same URL via `Accept: text/markdown`, in any stack. |
 
 ## Credits
 
