@@ -28,7 +28,7 @@ async rewrites() {
 }
 ```
 
-`app/blog/md/[[...slug]]/route.ts` returns the Markdown with the contract headers and calls `notFound()` when no post matches. Add `Vary: Accept` to HTML via `headers()` in `next.config.ts`. `llms.txt`: `app/llms.txt/route.ts` with `export const dynamic = 'force-static'`.
+`app/blog/md/[[...slug]]/route.ts` returns the Markdown with the contract headers and calls `notFound()` when no post matches. Add `Vary: Accept` to HTML via `headers()` in `next.config.ts`. `llms.txt`, `llms-full.txt`, `sitemap.md`: one `app/<file>/route.ts` each, sharing the page loader, with `export const dynamic = 'force-static'`.
 
 ## Middleware frameworks (e.g. Express, Hono, Astro)
 
