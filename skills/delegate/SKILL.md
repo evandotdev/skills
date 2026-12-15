@@ -8,7 +8,7 @@ description: Delegates work to subagents and Orca workers. Picks each worker's a
 The parent owns the reasoning. Subagents do bulk reads (many files, logs, traces); the parent reads their reports, plus only the files a report leaves open.
 
 - **Model:** the caller's entry in `~/.cursor/rules/kitchen-models.mdc`. A recipe's entry is its file stem. No caller entry, or outside a skill: implementation uses the `implement` entry, web browsing and Reddit the `browser` entry, code review the `reviewer` entry.
-- **Every harness:** an Orca worker per `/orchestration`, whether the parent is Claude Code, Cursor, Codex, Grok, or another Orca worker. Workers may start workers per this skill, up to Orca's fan-out depth. Orca carries every message between coordinator and worker.
+- **Every harness:** an Orca worker per `/orchestration`, whether the parent is Claude Code, Cursor, Codex, or Grok. Only the main thread starts workers (fan-out depth 1); a worker never starts another Orca worker. Orca carries every message between coordinator and worker.
 - **Orca unavailable:** the harness's own subagents, else read in the parent.
 
 1. Check `orca status --json`. Orca unavailable: report the blocker and use the fallback above.
