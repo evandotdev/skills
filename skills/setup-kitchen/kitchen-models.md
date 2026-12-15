@@ -25,18 +25,19 @@ Collect named roles. Search each skill's `SKILL.md` and its reference files for 
 
 Set defaults. Each name defaults to its values in the table below. A name not in the table defaults to `inherit-parent` for both harnesses. If `~/.cursor/rules/kitchen-models.mdc` exists, read its `# budget` line and its values as the current choices. An old flat line `<name>: <slug>` is that name's `cursor` value. Drop any entry whose name was not collected.
 
-| Name                             | Cursor                 | Claude        |
-| -------------------------------- | ---------------------- | ------------- |
-| authoring-or-modifying-a-skill   | claude-opus-5-5-medium | opus-medium   |
-| browser                          | grok-4.7-high          |               |
-| designer                         |                        | sonnet-medium |
-| bugfix                           | grok-4.7-high          |               |
-| feature                          | grok-4.7-high          |               |
-| perf                             | grok-4.7-high          |               |
-| how explorer                     | composer-2.5-fast      |               |
-| implement                        | grok-4.7-high          | sonnet-medium |
-| maintain-verification-skill      | claude-opus-5-5-low    | sonnet-medium |
-| reviewer                         | claude-opus-5-5-medium | opus-medium   |
+| Name                           | Cursor                 | Claude        |
+| ------------------------------ | ---------------------- | ------------- |
+| authoring-or-modifying-a-skill | claude-opus-5-5-medium | opus-medium   |
+| browser                        | grok-4.7-high-fast     |               |
+| bugfix                         | grok-4.7-high-fast     |               |
+| designer                       |                        | sonnet-medium |
+| feature                        | grok-4.7-high-fast     |               |
+| figure-it-out                  |                        | opus-low      |
+| how explorer                   | composer-2.5-fast      |               |
+| implement                      | grok-4.7-high-fast     | sonnet-medium |
+| maintain-verification-skill    | claude-opus-5-5-low    | sonnet-medium |
+| perf                           | grok-4.7-high-fast     |               |
+| reviewer                       | claude-opus-5-5-medium | opus-medium   |
 
 ### 3. Budget, map, and confirm
 
