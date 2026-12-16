@@ -1,6 +1,7 @@
 ---
 name: resume-from-handoff
 description: Find a handoff document written by /handoff and continue the session from it. Use when the user runs /resume-from-handoff or asks to resume from a handoff.
+disable-model-invocation: true
 ---
 
 # Resume from handoff
