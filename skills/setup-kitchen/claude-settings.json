@@ -1,14 +1,38 @@
 {
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
+    "ENABLE_TOOL_SEARCH": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "worktree": {
+    "bgIsolation": "none"
+  },
   "sandbox": {
     "filesystem": {
-      "allowWrite": ["~/.cursor", "~/.config/cursor"]
+      "allowWrite": [
+        "~/.cursor",
+        "~/.config/cursor"
+      ]
     },
     "network": {
-      "allowedDomains": ["*.cursor.sh"]
+      "allowedDomains": [
+        "*.cursor.sh"
+      ]
     },
-    "excludedCommands": ["gh*", "cursor-agent*", "orca*"]
+    "excludedCommands": [
+      "gh*",
+      "cursor-agent*",
+      "orca*",
+      "pnpx skills*"
+    ]
   },
   "permissions": {
-    "allow": ["Bash(cursor-agent -p --approve-mcps:*)"]
+    "allow": [
+      "Bash(cursor-agent -p --approve-mcps:*)",
+      "Bash(pnpx skills:*)"
+    ]
   }
 }
