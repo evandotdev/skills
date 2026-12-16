@@ -35,7 +35,7 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 | figure-it-out                  |                        | opus-low      |
 | how explorer                   | composer-2.5-fast      |               |
 | implement                      | grok-4.7-high-fast     | sonnet-medium |
-| maintain-verification-skill    | claude-opus-5-5-low    | sonnet-medium |
+| maintain-verification-skill    | claude-opus-5-5-low    | opus-low      |
 | perf                           | grok-4.7-high-fast     |               |
 | reviewer                       | claude-opus-5-5-medium | opus-medium   |
 
