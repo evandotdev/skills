@@ -4,7 +4,7 @@ Merge this fragment into `~/.claude/settings.json`. Add new preferences here, no
 
 ## Worktrees
 
-Create and remove worktrees under `<repo>/.worktrees/` with `wtc` and `wtr` helpers on `PATH`. Skip this section when `command -v wtc wtr` finds neither.
+Create and remove worktrees under `<repo>/.worktrees/` with `wtc` and `wtr` helpers on `PATH`. Prompt user to provide `wtc` and `wtr` from `evandotdev/.dotfiles` when not found via `command -v wt{c,r}`. Read the `wtc` and `wtr` scripts to figure out what they do.
 
 ```json
 {
@@ -22,9 +22,6 @@ Create and remove worktrees under `<repo>/.worktrees/` with `wtc` and `wtr` help
   }
 }
 ```
-
-- `wtc <name>` checks out the branch if it exists, else creates it, and prints only the worktree path on stdout.
-- `wtr <name|path>` removes the worktree at that path, or at `.worktrees/<name with / as _>`.
 
 ## Orca question hook
 
@@ -48,7 +45,7 @@ Needs `jq` and Orca's `~/.orca/agent-hooks/claude-hook.sh`; without them the hoo
 
 ## Ultracave on start
 
-Load the ultracave skill into every session. Without it installed, the hook prints nothing and exits 0.
+Load the ultracave skill into every session. Without it installed, the hook prints a warning to the session context and exits 0, so the session still starts.
 
 ```json
 {
@@ -58,7 +55,7 @@ Load the ultracave skill into every session. Without it installed, the hook prin
         "hooks": [
           {
             "type": "command",
-            "command": "cat ~/.claude/skills/ultracave/SKILL.md 2>/dev/null || true"
+            "command": "cat ~/.claude/skills/ultracave/SKILL.md 2>/dev/null || echo 'Warning: ultracave skill not installed at ~/.claude/skills/ultracave'"
           }
         ]
       }
