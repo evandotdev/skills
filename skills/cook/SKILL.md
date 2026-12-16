@@ -26,9 +26,8 @@ The Principles section below grounds every trigger. In your reply, name each pri
 3. Open the todolist/tasklist per Recipes.
 4. Feature, perf, or bugfix task only: plan, hand off, and delegate in this session. Other tasks (e.g. authoring a skill): skip to step 5 and run every recipe step in this session.
 
-- Run the recipe's steps up to and including its `/make-plan` step. A recipe with no `/make-plan` step: run `/interview`, then `/make-plan` with the matching row of Plan scopes. Its TODOs are the remaining recipe steps applied to this task.
-- `/handoff` with the argument `implement <recipe> recipe`. The doc names the recipe file, the next step, and the approved plan.
-- `/implement` with the handoff doc path. The Orca worker that `/implement` starts runs the remaining steps per step 5.
+- Run the recipe's steps up to and including its `/make-plan` step, which writes the plan file with this recipe and its next step under Context. A recipe with no `/make-plan` step: run `/interview`, then `/make-plan` with the matching row of Plan scopes. Its TODOs are the remaining recipe steps applied to this task.
+- `/implement` with the plan file path. The Orca worker that `/implement` starts runs the remaining steps per step 5.
 - Any of these returns a blocker: stop `/cook` and return it to the caller with its recommended next steps.
 
 5. Run each step in order:

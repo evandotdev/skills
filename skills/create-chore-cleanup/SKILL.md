@@ -29,7 +29,7 @@ System level: check each location below. Keep one only if it exists on this mach
 | `~/.agents/skills/` | Skills whose `~/.agents/.skill-lock.json` entry has `sourceType: local` but whose source folder no longer has `skills/<name>/` (stale after renames) | `pnpx skills remove -g -y <name>` |
 | `pnpx skills list -g`, "Missing (in the lock file, not on disk)" | Stale lock entries, by name (no size) | `pnpx skills remove -g -y <name>` |
 
-Project level: check `<repo-root>/.agents/handoff/` (handoff docs older than 7 days) and `<repo-root>/.agents/tmp/`, then look for gitignored build output, caches, and logs (`git status --ignored --short`), never tracked files.
+Project level: check `<repo-root>/.agents/handoff/` and `<repo-root>/.agents/plans/` (handoff docs and plans older than 7 days) and `<repo-root>/.agents/tmp/`, then look for gitignored build output, caches, and logs (`git status --ignored --short`), never tracked files.
 
 System level: then look for machine-specific candidates, and ask the user about each one before adding it:
 
