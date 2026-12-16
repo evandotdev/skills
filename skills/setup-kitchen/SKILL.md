@@ -1,6 +1,7 @@
 ---
 name: setup-kitchen
 description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in the Claude Code sandbox, installs the Orca question hook, adds the Playwright MCP server to Cursor and Codex, and installs third-party skills (open-seo, Emil Kowalski's, find-skills, socratic-tutor, ultracave, Payload, Orca, Cloudflare). Use when the user runs /setup-kitchen or asks to set up the kitchen models.
+disable-model-invocation: true
 ---
 # Setup Kitchen
 

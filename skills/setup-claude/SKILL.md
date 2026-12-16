@@ -1,6 +1,7 @@
 ---
 name: setup-claude
 description: Applies the preferences in preferences.md to a global or project Claude Code settings.json without touching other keys. Use when the user runs /setup-claude or asks to set up Claude Code settings.
+disable-model-invocation: true
 ---
 
 # Setup Claude
