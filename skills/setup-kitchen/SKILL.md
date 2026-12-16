@@ -1,6 +1,6 @@
 ---
 name: setup-kitchen
-description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in the Claude Code sandbox, installs the Orca question hook, adds the Playwright MCP server to Cursor and Codex, and installs third-party skills (open-seo, Emil Kowalski's, find-skills, socratic-tutor, ultracave, Payload, Orca). Use when the user runs /setup-kitchen or asks to set up the kitchen models.
+description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in the Claude Code sandbox, installs the Orca question hook, adds the Playwright MCP server to Cursor and Codex, and installs third-party skills (open-seo, Emil Kowalski's, find-skills, socratic-tutor, ultracave, Payload, Orca, Cloudflare). Use when the user runs /setup-kitchen or asks to set up the kitchen models.
 ---
 
 # Setup Kitchen
@@ -32,6 +32,9 @@ Before step 1, list the steps below, one line each, with what it changes and why
    - `npx skills add -g payloadcms/skills`
    - `npx skills add -g stablyai/orca@orca-cli`
    - `npx skills add -g stablyai/orca@orchestration`
+   - `npx skills add -g stablyai/orca@orca-computer-use`
+   - `npx skills add -g stablyai/orca@orca-linear`
+   - `npx skills add -g cloudflare/skills --skill "*"`
 
 Do not install this repo's skills. Remind the user to run `npx skills add -g .` (local) or `npx skills add -g evandotdev/skills` (remote).
 
