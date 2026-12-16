@@ -33,7 +33,6 @@ Before step 1, list the steps below, one line each, with what it changes and why
    - `npx skills add -g stablyai/orca@orca-cli`
    - `npx skills add -g stablyai/orca@orchestration`
    - `npx skills add -g stablyai/orca@orca-computer-use`
-   - `npx skills add -g stablyai/orca@orca-linear`
    - `npx skills add -g cloudflare/skills --skill "*"`
 
 Do not install this repo's skills. Remind the user to run `npx skills add -g .` (local) or `npx skills add -g evandotdev/skills` (remote).
