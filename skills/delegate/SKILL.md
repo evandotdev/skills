@@ -12,7 +12,13 @@ The parent owns the reasoning. Subagents do bulk reads (many files, logs, traces
 - **Orca unavailable:** the harness's own subagents, else read in the parent.
 
 1. Check `orca status --json`. Orca unavailable: report the blocker and use the fallback above.
-   Cursor workers must run with `--yolo`; `worker-start` has no flag for it. Once per session, the top-level coordinator asks with the question tool whether Orca **Settings → Agents → Agent permissions** is **Full access**. Not yet: have the user set it before starting workers, else every non-allowlisted command waits for approval.
+   Cursor workers must run with `--yolo`; `worker-start` has no flag for it. Before the first Cursor worker, the top-level coordinator reads Orca **Settings → Agents → Agent permissions** for Cursor:
+
+   ```sh
+   sqlite3 -readonly ~/Library/Application\ Support/orca/profiles/local-default/profile-state.db "select coalesce(json_extract(payload,'$.agentPermissionOverrides.cursor'), json_extract(payload,'$.agentPermissionDefault')) from profile_state_documents where domain='settings'"
+   ```
+
+   `full-access`: proceed without asking. Any other value, or the query fails: ask with the question tool whether it is **Full access**. Not yet: have the user set it before starting workers, else every non-allowlisted command waits for approval.
 2. Once per session, top-level coordinator only: `orca orchestration run-create --objective "<task>" --json`. A worker starting workers passes `--parent <its task id>` instead.
 3. Per subagent: `orca orchestration worker-start --task-title "<title>" <agent> --worktree current --json --spec-file <prompt file>`. Write each prompt to a file; quoted `--spec` text with `;` pushes the command into the sandbox. `<agent>` from the entry: each key is an Orca agent id (`cursor`, `claude`, `codex`, `grok`, ...) and its value a model, with `-<effort>` appended for agents that take effort. Take the first key the entry lists: `<id>: <model>-<effort>` gives `--agent <id> --model <model> --effort <effort>`. No entry gives `--agent cursor`. Every spec adds "Run git as `git -C <worktree> <args>`; no `cd ... &&` chains." Every spec also adds "No user is present. Decide open questions with the recommended answer and list each under key decisions in the report; ask the coordinator through Orca only when blocked." A read-only subagent's spec adds "Read-only: do not edit files. Write your return to a report file and send it with `--report-path`."
 4. Start every worker, then wait: `orca orchestration check --wait --types worker_done --json`. A worker's output is its report file.
