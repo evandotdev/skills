@@ -1,7 +1,10 @@
 {
   "env": {
+    "ENABLE_TOOL_SEARCH": "1",
     "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
-    "ENABLE_TOOL_SEARCH": "1"
+    "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1",
+    "API_TIMEOUT_MS": "60000",
+    "BASH_DEFAULT_TIMEOUT_MS": "60000"
   },
   "attribution": {
     "commit": "",
@@ -26,13 +29,152 @@
       "gh*",
       "cursor-agent*",
       "orca*",
-      "pnpx skills*"
-    ]
+      "pnpx skills*",
+      "git add *",
+      "git commit *"
+    ],
+    "enabled": true
   },
   "permissions": {
     "allow": [
       "Bash(cursor-agent -p --approve-mcps:*)",
-      "Bash(pnpx skills:*)"
+      "Bash(pnpx skills:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git diff:*)",
+      "Bash(git fetch:*)",
+      "Bash(git pull:*)",
+      "Bash(git stash:*)",
+      "Bash(git branch:*)",
+      "Bash(git worktree:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh pr comment:*)",
+      "Bash(gh repo view:*)",
+      "Bash(gh issue view:*)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm build:*)",
+      "Bash(pnpm type-check:*)",
+      "Bash(pnpm format:*)",
+      "Bash(jq:*)",
+      "Bash(docker ps:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker compose ps:*)",
+      "Bash(docker compose logs:*)",
+      "Read(.env.example)",
+      "WebSearch"
+    ],
+    "deny": [
+      "Bash(sops:*)",
+      "Read(*.enc*)",
+      "Read(.env)",
+      "Read(.envrc)",
+      "Bash(cat:*.env:*)",
+      "Bash(rm -rf /)",
+      "Bash(chmod -R 777:*)",
+      "Bash(gh auth token:*)",
+      "Bash(gh auth logout:*)",
+      "Bash(gh secret:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh api -X DELETE:*)",
+      "Bash(gh api -X PUT:*)",
+      "Bash(gh api -X PATCH:*)",
+      "Bash(gh api --method DELETE:*)",
+      "Bash(gh api --method PUT:*)",
+      "Bash(gh api --method PATCH:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(git ps:*)",
+      "Bash(gh config:*)",
+      "Bash(git rebase:*)",
+      "Bash(git merge:*)",
+      "Bash(git reset:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr close:*)",
+      "Bash(gh release:*)",
+      "Bash(gh workflow run:*)",
+      "Bash(gh repo edit:*)",
+      "Bash(gh api:*)"
     ]
-  }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat ~/.claude/skills/ultracave/SKILL.md 2>/dev/null || echo 'Warning: ultracave skill not installed at ~/.claude/skills/ultracave'"
+          }
+        ]
+      }
+    ]
+  },
+  "autoCompactEnabled": false,
+  "idleCompaction": false,
+  "modelPicker": {
+    "replaceBuiltInOptions": true,
+    "options": [
+      {
+        "model": "claude-opus-5-5",
+        "label": "Opus 5.5"
+      },
+      {
+        "model": "claude-fable-5-2",
+        "label": "Fable 5.2"
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "label": "Sonnet 5.5"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "label": "Haiku 5.5"
+      },
+      {
+        "model": "claude-fable-5-1",
+        "label": "Fable 5.1"
+      },
+      {
+        "model": "claude-haiku-4-5",
+        "label": "Haiku 4.5"
+      },
+      {
+        "model": "claude-sonnet-5",
+        "label": "Sonnet 5"
+      },
+      {
+        "model": "claude-opus-5",
+        "label": "Opus 5"
+      },
+      {
+        "model": "claude-fable-5",
+        "label": "Fable 5"
+      },
+      {
+        "model": "claude-opus-4-8",
+        "label": "Opus 4.8"
+      },
+      {
+        "model": "claude-opus-4-7",
+        "label": "Opus 4.7"
+      },
+      {
+        "model": "claude-opus-4-6",
+        "label": "Opus 4.6"
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "label": "Sonnet 4.6"
+      }
+    ]
+  },
+  "outputStyle": "Concise"
 }

@@ -13,7 +13,7 @@ Add as needed if scope doesn't match below
 - `principle`: `principle-*` skills.
 - `domain`: domain language (`/ubiquitous-language`).
 - `git`: git workflow skills (`/commit-cc`).
-- `build`: repo setup and install (`/setup-kitchen`, `/setup-claude`).
+- `build`: repo setup and install (`/setup-kitchen`).
 - `wip`: skills and recipes still in progress.
 
 # SKILL GUIDELINES

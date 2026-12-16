@@ -1,6 +1,6 @@
 ---
 name: setup-kitchen
-description: Writes ~/.cursor/rules/kitchen-models.mdc, lets cursor-agent run in the Claude Code sandbox, installs the Orca question hook, adds the Playwright MCP server to Cursor and Codex, and installs third-party skills (open-seo, Emil Kowalski's, find-skills, socratic-tutor, ultracave, Payload, Orca, Cloudflare). Use when the user runs /setup-kitchen or asks to set up the kitchen models.
+description: Writes ~/.cursor/rules/kitchen-models.mdc, merges Claude Code settings (env, model picker, sandbox, permissions, hooks, status line), adds the Playwright MCP server to Cursor and Codex, and installs third-party skills (open-seo, Emil Kowalski's, find-skills, socratic-tutor, ultracave, Payload, Orca, Cloudflare). Use when the user runs /setup-kitchen or asks to set up the kitchen models.
 disable-model-invocation: true
 ---
 # Setup Kitchen
@@ -8,8 +8,8 @@ disable-model-invocation: true
 Before step 1, list the steps below, one line each, with what it changes and why, e.g. `Playwright MCP for Cursor and Codex` — lets `/browser` drive Chrome. List each third-party skill source in step 5 and each settings entry in step 2 as its own line. Ask with the question tool and run only those picked.
 
 1. Write `~/.cursor/rules/kitchen-models.mdc`. Follow [kitchen-models.md](kitchen-models.md). `kitchen-models.mdc` is generated only at `~/.cursor/rules/`; its source is `kitchen-models.md`.
-2. Merge [claude-settings.json](claude-settings.json) into `~/.claude/settings.json` per [merge-json.md](../setup-claude/merge-json.md), so `cursor-agent` and `orca` run outside the sandbox and Claude Code launches [/browser](../browser/SKILL.md) runs without a prompt. Sandbox changes apply without a restart.
-   - Install the Orca question hook per its section in [preferences.md](../setup-claude/preferences.md#orca-question-hook).
+2. Merge [claude-settings.json](claude-settings.json) into `~/.claude/settings.json` per [merge-json.md](merge-json.md): env, model picker, compaction, output style, the ultracave hook, sandbox, and permissions. Union each permissions array and `sandbox.excludedCommands` with existing entries; never remove one the user added. `cursor-agent` and `orca` run outside the sandbox, and `git add` and `git commit` too, since the sandbox blocks writes to `.git` outside the working directory. Sandbox changes apply without a restart.
+   - Install each section of [preferences.md](preferences.md) (worktree hooks, Orca question hook, status line) as its own listed step. Stop and report any helper it needs that is missing from `PATH` (`command -v`).
 3. Add the `playwright` MCP server for [/browser](../browser/SKILL.md). Skip a CLI that already has a `playwright` server. Do not add it to Claude Code: Claude Code delegates browsing to `cursor-agent`.
    - Cursor: merge into `~/.cursor/mcp.json` per merge-json.md: `{"mcpServers": {"playwright": {"command": "pnpx", "args": ["@playwright/mcp@0.0.83", "--extension"]}}}`
    - Codex: append to `~/.codex/config.toml`:
