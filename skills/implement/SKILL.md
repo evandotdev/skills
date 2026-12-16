@@ -1,31 +1,26 @@
 ---
 name: implement
-description: Coordinates a supervised `/implement` worker, via Orca orchestration, to implement an approved plan file from /make-plan. Use when the user runs /implement or asks to hand a plan to Cursor to build.
+description: Implements an approved plan file from /make-plan by fanning its TODOs out to the harness's own subagents, or to Orca workers when the user asks for Cursor, Codex, or another agent. Use when the user runs /implement or /cook hands it a plan.
 ---
 
 # Implement
 
-You are the Orca coordinator. The plan and its reasoning are yours; the `/implement` worker only executes. Do not edit code yourself.
+You are the coordinator. The plan and its reasoning are yours; subagents only execute TODOs. Fan-out depth 1: only you start subagents, and a subagent never starts another.
 
-Load `/orchestration` (or `orca skills get orchestration`) and follow its coordinator loop, safety floor, and completion accounting. This skill adds only plan-specific steps. Fan-out depth 1: only you run `worker-start`.
-
-Blocked before launch (missing plan, CLI or MCP not connected, orchestration off): stop; return the blocker and recommended next steps to the caller.
+Blocked before launch (missing plan, MCP server not connected): stop; return the blocker and recommended next steps to the caller.
 
 1. Use the plan path passed in. Do not pick a plan yourself. No path, or missing file: recommend `/implement <plan-path>`.
-2. Resolve any open questions or undecided risks in the plan with `/interview` before launch. Write the answers into the plan, marked resolved.
-3. Check the worker agent's CLI, picked from the `implement` entry per `/delegate`, is logged in. For Cursor: `cursor-agent status` (else recommend `cursor-agent login`) and `cursor-agent mcp list`. It must list every MCP server the plan's TODOs need, plus `playwright` when a TODO verifies UI. These calls reach the network: if one fails with a network or sandbox error, stop and give the user the exact command to run outside the sandbox.
-4. Start one worker per [/delegate](../delegate/SKILL.md): objective `Implement <plan-path>`, title `Implement <intent>`, `<model>` from the `implement` entry. Orca unavailable here is a blocker: do not implement in the parent.
-
-   `<spec>` meets the Task-spec contract by pointing at the plan, not restating it:
+2. Group the TODOs. A TODO others depend on runs first; independent groups run in parallel. One group: work in the worktree under the plan's Context. Several: give each group its own worktree (Claude Code: `isolation: "worktree"`), then merge them into the plan's worktree yourself.
+3. Start one subagent per group with the harness's own subagents. Model: the `implement` entry of `~/.cursor/rules/kitchen-models.mdc`; missing, inherit yours. Orca workers only when the user asks for Cursor, Codex, or another agent: follow [orca.md](orca.md). Point the brief at the plan; never restate it:
 
    ```text
-   Read <plan-path> in full. Work in the worktree under Context; if it names a recipe and next step, run that recipe from there.
-   Target and change: the plan's TODOs; tick each when its Verify passes. Constraints and ownership: the plan's key decisions; edit only files the TODOs name.
-   Acceptance: every TODO's Verify passes. Commit per TODO.
-   Delegate per /delegate.
+   Read <plan-path> in full. Do TODOs <numbers>; tick each when its Verify passes. Constraints: the plan's key decisions; edit only files those TODOs name. Commit per TODO with /commit-cc.
+   You cannot ask the user. Never start subagents, push, or merge. Stop and return instead of guessing when a Verify fails for a reason the plan does not cover, the root cause looks wrong, or a decision is hard to reverse or touches public APIs, data, security, or billing.
+   Return: TODOs done and not done, commit hashes, decisions you made that the plan did not, blockers with evidence.
    ```
 
-5. Wait per `/delegate`. On `worker_done`, review the commits and diff against each TODO's Verify. Gaps: start a follow-up Task on the same terminal. Otherwise `worker-release`.
-6. After the Dispatch settles, delete the plan file.
+4. Review each return: diff and commits against each TODO's Verify. Gaps the plan covers: start a follow-up subagent. A stop: ask the user with the question tool, or re-run `/make-plan` when the plan is wrong.
+5. Run the remaining recipe steps under the plan's Context yourself (test, verify, PR, review). Never merge or push to the default branch without the user's approval.
+6. Every TODO verified: delete the plan file. Otherwise keep it and give its path.
 
-**Reply:** plan path, effective model (`launch.effective`), TODOs done and not done, commits made, blocker and recommended next steps if stopped.
+**Reply:** plan path, model used, TODOs done and not done, commits, decisions subagents made, blockers and recommended next steps.

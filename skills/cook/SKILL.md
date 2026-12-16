@@ -24,10 +24,10 @@ The Principles section below grounds every trigger. In your reply, name each pri
 - If no skill matches either, use `figure-it-out`.
 
 3. Open the todolist/tasklist per Recipes.
-4. Feature, perf, or bugfix task only: plan, hand off, and delegate in this session. Other tasks (e.g. authoring a skill): skip to step 5 and run every recipe step in this session.
+4. Feature, perf, or bugfix task only: plan, then implement with subagents. Other tasks (e.g. authoring a skill): skip to step 5 and run every recipe step in this session.
 
 - Run the recipe's steps up to and including its `/make-plan` step, which writes the plan file with this recipe and its next step under Context. A recipe with no `/make-plan` step: run `/interview`, then `/make-plan` with the matching row of Plan scopes. Its TODOs are the remaining recipe steps applied to this task.
-- `/implement` with the plan file path. The Orca worker that `/implement` starts runs the remaining steps per step 5.
+- `/implement` with the plan file path. It fans the TODOs out to subagents and runs the remaining recipe steps.
 - Any of these returns a blocker: stop `/cook` and return it to the caller with its recommended next steps.
 
 5. Run each step in order:
@@ -35,7 +35,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 - Step names a skill (`/skill-name`): invoke it with the harness's skill tool or slash command, matching namespaced names such as `<plugin>:skill-name`. Otherwise read the skill's `SKILL.md` and follow it. If the skill is missing, stop and tell the user.
 - Step is a plain instruction: do it.
 - Step fails: stop and report the failure. Do not skip to the next step.
-- Step spawns a subagent: follow [/delegate](../delegate/SKILL.md).
+- Step spawns a subagent: use the harness's own subagents. Model: the caller's entry in `~/.cursor/rules/kitchen-models.mdc` (a recipe's entry is its file stem); missing, inherit yours. Only you start subagents; a subagent never starts another. Orca workers only when the user asks for Cursor, Codex, or another agent, per [/implement](../implement/orca.md).
 
 
 # Recipes

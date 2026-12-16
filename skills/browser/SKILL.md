@@ -15,7 +15,7 @@ If the `playwright` tools are missing or the extension won't connect, use Orca's
 
 ## Delegating
 
-A harness without the `playwright` tools, or a parent guarding its context (such as Claude Code), does not drive the browser itself. Delegate the whole browser task per [/delegate](../delegate/SKILL.md), with the `browser` entry. The worker reads pages and snapshots in its own context and returns only the requested output.
+A harness without the `playwright` tools, or a parent guarding its context (such as Claude Code), does not drive the browser itself. Hand the whole browser task to an Orca worker per [orca.md](../implement/orca.md), with the `browser` entry. The worker reads pages and snapshots in its own context and returns only the requested output.
 
 The task prompt names the goal, the exact output to return (table, pass/fail, findings), the Orca fallback, and these Rules. Read only that output.
 

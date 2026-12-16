@@ -34,9 +34,9 @@ These skills write Claude Code hooks into `~/.claude/settings.json`, or a projec
 
 | Hook | Event | Installed by | Does |
 | --- | --- | --- | --- |
-| `wtc "<name>"` | `WorktreeCreate` | `/setup-claude` | Checks out or creates the branch and prints the worktree path. |
-| `wtr "<path>"` | `WorktreeRemove` | `/setup-claude` | Removes the worktree. |
-| `~/.claude/hooks/orca-question-wait.sh` | `Stop` | `/setup-claude`, `/setup-kitchen` | Marks the Orca pane as waiting when Claude's last message ends a line with `?`. Needs `jq` and Orca's `claude-hook.sh`. |
+| `wtc "<name>"` | `WorktreeCreate` | `/setup-kitchen` | Checks out or creates the branch and prints the worktree path. |
+| `wtr "<path>"` | `WorktreeRemove` | `/setup-kitchen` | Removes the worktree. |
+| `~/.claude/hooks/orca-question-wait.sh` | `Stop` | `/setup-kitchen` | Marks the Orca pane as waiting when Claude's last message ends a line with `?`. Needs `jq` and Orca's `claude-hook.sh`. |
 
 Installs are copies, so rerun `pnpx skills add -g .` after edits. Eval cases live in `evals/`, outside `skills/`, so they are not installed.
 
@@ -97,9 +97,7 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | Skill                                                                                   | For                                                                                             |
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [`/browser`](skills/browser/SKILL.md)                                                   | Drive Chrome through Playwright MCP; Claude Code delegates to cursor-agent.       |
-| [`/setup-claude`](skills/setup-claude/SKILL.md)                                         | Apply preferred Claude Code settings to `~/.claude/settings.json` without touching other keys.  |
 | [`/setup-kitchen`](skills/setup-kitchen/SKILL.md)                                       | Write `~/.cursor/rules/kitchen-models.mdc`, configure Claude and Cursor CLI, add Playwright MCP to Cursor and Codex. |
-| [`/delegate`](skills/delegate/SKILL.md)                                                 | Start subagents and Orca workers with the agent and model from kitchen-models.            |
 | [`/manage-sessions`](skills/manage-sessions/SKILL.md) | List completed agent sessions in this workspace by handoff, task, commit, and idle signals. |
 
 ### Marketing/SEO

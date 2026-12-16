@@ -43,9 +43,7 @@
       "source": "./",
       "skills": [
         "./skills/browser",
-        "./skills/setup-claude",
         "./skills/setup-kitchen",
-        "./skills/delegate",
         "./skills/manage-sessions"
       ]
     },

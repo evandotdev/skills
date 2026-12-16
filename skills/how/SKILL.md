@@ -16,7 +16,7 @@ Explore codebase to answer "how does X work?" questions. Produce architectural e
 # Explorer (Complex Only)
 
 Use decomposition (split complex question into focused subquestions) and/or expansion (rewording/enriching question with related concepts) where fit, but you must not change semantics.
-For each question, spawn one explorer (Cursor: `subagent_type: explore`, `readonly: true`; Claude Code: a read-only worker per [/delegate](../delegate/SKILL.md)).
+For each question, spawn one read-only explorer subagent, model from the `how explorer` entry of `~/.cursor/rules/kitchen-models.mdc`.
 Build each prompt from [references/explorer-prompt.md](references/explorer-prompt.md).
 
 - Use 2-4 subquestions. Each covers a distinct slice with no overlap.

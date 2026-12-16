@@ -19,7 +19,7 @@ Never write a value you have not confirmed is available. `inherit-parent` is alw
 
 ### 2. Load current state
 
-Collect names. The skills root is the parent of this skill's base directory, else `.agents/skills/` in the project, else `~/.agents/skills/`. Recipes: file stems of `<root>/cook/recipes/*.md`. Skills: frontmatter `name` of each `<root>/<name>/SKILL.md`. Skip `/cook`, `/setup-kitchen`, and `/setup-claude`. If a recipe and a skill share a name, label the recipe `recipe <name>`.
+Collect names. The skills root is the parent of this skill's base directory, else `.agents/skills/` in the project, else `~/.agents/skills/`. Recipes: file stems of `<root>/cook/recipes/*.md`. Skills: frontmatter `name` of each `<root>/<name>/SKILL.md`. Skip `/cook` and `/setup-kitchen`. If a recipe and a skill share a name, label the recipe `recipe <name>`.
 
 Collect named roles. Search each skill's `SKILL.md` and its reference files for lines that mention `kitchen-models.mdc`. Each mention of the form ``the `<role>` entry`` names a role, for example `how explorer` in the `/how` skill. Add each role as a name, in file order. A skill with roles uses its role names instead of its own name.
 
@@ -34,7 +34,7 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 | feature                        | grok-4.7-high-fast     |               |
 | figure-it-out                  |                        | opus-low      |
 | how explorer                   | composer-2.5-fast      |               |
-| implement                      | grok-4.7-high-fast     | sonnet-medium |
+| implement                      | grok-4.7-high-fast     | sonnet-low    |
 | maintain-verification-skill    | claude-opus-5-5-low    | opus-low      |
 | perf                           | grok-4.7-high-fast     |               |
 | reviewer                       | claude-opus-5-5-medium | opus-medium   |
@@ -68,7 +68,7 @@ alwaysApply: true
 ---
 # kitchen model configuration. Each entry sets the model of the subagents its recipe or skill spawns, not the skill's own model. Delete a value to inherit the parent's model.
 # Cursor: pass the `cursor` value as `model`. Orca or cursor-agent: pass it as `--model`.
-# Claude Code: split the `claude` value `<alias>-<effort>` and pass `model: <alias>`, `effort: <effort>`, for its own subagents only. Orca workers: per `/delegate` (the `cursor` value, else the `claude` value).
+# Claude Code: split the `claude` value `<alias>-<effort>` and pass `model: <alias>`, `effort: <effort>`, for its own subagents only. Orca workers: per `/implement` orca.md (the `cursor` value, else the `claude` value).
 # File, entry, or value missing for your harness: omit `model` and `effort` (inherits the parent's model).
 # budget: medium (high)
 
