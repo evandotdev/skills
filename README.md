@@ -18,10 +18,10 @@
 ## Install
 
 ```bash
-npx skills add evandotdev/skills
+pnpx skills add evandotdev/skills
 # or during development: install this checkout globally
 cd evandotdev/skills
-npx skills add -g .
+pnpx skills add -g .
 lefthook install   # pre-commit checks from lefthook.yml
 ```
 
@@ -37,7 +37,7 @@ These skills write Claude Code hooks into `~/.claude/settings.json`, or a projec
 | `wtr "<path>"` | `WorktreeRemove` | `/setup-claude` | Removes the worktree. |
 | `~/.claude/hooks/orca-question-wait.sh` | `Stop` | `/setup-claude`, `/setup-kitchen` | Marks the Orca pane as waiting when Claude's last message ends a line with `?`. Needs `jq` and Orca's `claude-hook.sh`. |
 
-Installs are copies, so rerun `npx skills add -g .` after edits. Eval cases live in `evals/`, outside `skills/`, so they are not installed.
+Installs are copies, so rerun `pnpx skills add -g .` after edits. Eval cases live in `evals/`, outside `skills/`, so they are not installed.
 
 ## Example workflows
 

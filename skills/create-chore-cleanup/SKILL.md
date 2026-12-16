@@ -25,8 +25,8 @@ System level: check each location below. Keep one only if it exists on this mach
 | `~/.agents/tmp/` | Temporary files, including `/browser` screenshots | Contents, subfolders too |
 | `~/.agents/handoff/` | Handoff docs older than 7 days | Matching files |
 | `~/.cursor/mcp.json.bak`, `~/.claude/settings.json.bak` | Backups left by `/setup-kitchen` and `/setup-claude` | Files |
-| `~/.agents/skills/` | Skills whose `~/.agents/.skill-lock.json` entry has `sourceType: local` but whose source folder no longer has `skills/<name>/` (stale after renames) | `npx skills remove -g -y <name>` |
-| `npx skills list -g`, "Missing (in the lock file, not on disk)" | Stale lock entries, by name (no size) | `npx skills remove -g -y <name>` |
+| `~/.agents/skills/` | Skills whose `~/.agents/.skill-lock.json` entry has `sourceType: local` but whose source folder no longer has `skills/<name>/` (stale after renames) | `pnpx skills remove -g -y <name>` |
+| `pnpx skills list -g`, "Missing (in the lock file, not on disk)" | Stale lock entries, by name (no size) | `pnpx skills remove -g -y <name>` |
 
 Project level: check `<repo-root>/.agents/handoff/` (handoff docs older than 7 days) and `<repo-root>/.agents/tmp/`, then look for gitignored build output, caches, and logs (`git status --ignored --short`), never tracked files.
 

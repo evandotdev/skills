@@ -19,6 +19,6 @@ List skills. Read-only: do not install, edit, or run any skill.
 - Otherwise `other`
 
 4. Summarize each description in one line of maximum 50 words. Say what it does.
-5. Missing third-party: for each `npx skills add -g <repo>` source in [/setup-kitchen](../setup-kitchen/SKILL.md), flag it `missing` when no `~/.agents/.skill-lock.json` entry has that `source`. Tell the user to run `/setup-kitchen`.
+5. Missing third-party: for each `pnpx skills add -g <repo>` source in [/setup-kitchen](../setup-kitchen/SKILL.md), flag it `missing` when no `~/.agents/.skill-lock.json` entry has that `source`. Tell the user to run `/setup-kitchen`.
 
 **Reply:** one table per category, categories ordered as in `marketplace.json`, then the rest alphabetically. Columns: Skill (`/<name>`), What it does, Source. End with counts per source, then `not installed` skills and `missing` third-party sources.

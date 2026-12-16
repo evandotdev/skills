@@ -25,7 +25,7 @@ Add as needed if scope doesn't match below
 - Keep `skills/` flat; groups (Engineering, Ops, Marketing/SEO, GTM, WIP) exist only as plugins in `.claude-plugin/marketplace.json`.
 - Slash command is `/<name>` in Cursor and Claude Code.
 - Subagent model changes (recipe, skill, or role entries) go in the defaults table in `skills/setup-kitchen/kitchen-models.md`, the source of `~/.cursor/rules/kitchen-models.mdc`.
-- After changing a skill, run `npx skills add -g .`. `~/.claude/CLAUDE.md` points agents at the installed copies in `~/.agents/skills`.
+- After changing a skill, run `pnpx skills add -g .`. `~/.claude/CLAUDE.md` points agents at the installed copies in `~/.agents/skills`.
 - Write "ask with the question tool", never per-harness tool names; only `/answer` names them ([ADR 0001](docs/adr/0001-generic-question-tool-wording.md)).
 - In README.md, group skills under the `skills` heading by marketplace plugin.
 - Credit other authors only in the README.md Credits section, never in skill or recipe text. Per-skill `LICENSE` files stay when a whole skill is copied.

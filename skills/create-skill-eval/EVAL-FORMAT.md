@@ -1,6 +1,6 @@
 # Eval case format
 
-Cases live at the repo root, outside `skills/`, so `npx skills add` never installs them. Layout, matching `evals/answer/`:
+Cases live at the repo root, outside `skills/`, so `pnpx skills add` never installs them. Layout, matching `evals/answer/`:
 
 ```
 evals/<name>/<case>/
