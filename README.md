@@ -8,6 +8,7 @@
 - This repository's skills
 - Cursor Pro+, mainly on Grok 4.6 High
 - Claude Code, mainly for Opus 5.5 Low
+  - Code mode (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`) enabled globally on 2026-12-16 via `/setup-kitchen`
 
 ## Layout
 
