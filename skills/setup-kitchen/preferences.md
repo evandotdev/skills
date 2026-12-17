@@ -4,7 +4,7 @@ Merge this fragment into `~/.claude/settings.json`. Add new preferences here, no
 
 ## Worktrees
 
-Create and remove worktrees under `<repo>/.worktrees/` with `wtc` and `wtr` helpers on `PATH`. Prompt user to provide `wtc` and `wtr` from `evandotdev/.dotfiles` when not found via `command -v wt{c,r}`. Read the `wtc` and `wtr` scripts to figure out what they do.
+Create and remove worktrees under `<repo>/.worktrees/` with `wtc` and `wtr` helpers on `PATH`. Prompt user to provide `wtc` and `wtr` from `evandotdev/.dotfiles` when not found via `command -v wt{c,r}`. Read the `wtc` and `wtr` scripts to figure out what they do.
 
 ```json
 {
@@ -45,7 +45,7 @@ Needs `jq` and Orca's `~/.orca/agent-hooks/claude-hook.sh`; without them the hoo
 
 ## Status line
 
-Three lines, plus a fourth while subagents run. Write a bash script to `~/.claude/statusline.sh` that renders the format below (ask before overwriting a different one), then set `statusLine`:
+Three lines, plus a fourth while subagents run. Copy [statusline.sh](statusline.sh) to `~/.claude/statusline.sh` (ask before overwriting a different one), then set `statusLine`. The script renders the format below; the notes after it say how, for edits to the script:
 
 ```json
 {
