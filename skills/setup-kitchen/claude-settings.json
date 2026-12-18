@@ -16,6 +16,8 @@
   "sandbox": {
     "filesystem": {
       "allowWrite": [
+        "~/repos",
+        "~/.dotfiles",
         "~/.cursor",
         "~/.config/cursor"
       ]
