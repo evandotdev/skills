@@ -1,0 +1,46 @@
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+
+model = "gpt-6.2-sol"
+model_reasoning_effort = "low"
+model_reasoning_summary = "auto"
+
+[mcp_servers.playwright]
+command = "pnpx"
+args = ["@playwright/mcp@0.0.83", "--extension"]
+
+[mcp_servers.multiline]
+command = "python3"
+args = ["-u", "~/.codex/multiline.py"]
+
+[tui]
+status_line_provider = { server = "multiline", tool = "statusline" }
+status_line = ["model", "reasoning", "task-progress", "current-dir", "thread-name", "git-branch", "pull-request-number", "branch-changes", "permissions", "approval-mode", "context-used", "five-hour-limit", "weekly-limit", "thread-id", "fast-mode"]
+status_line_use_colors = true
+agents_overview_grouping = "status"
+theme = "monokai-extended"
+animations = false
+notification_condition = "unfocused"
+mouse_scroll_speed = 2.0
+session_picker_view = "dense"
+collapse_turn_details = true
+
+[features]
+memories = true
+goals = true
+tui_extensions_statusline = true
+
+[features.code_mode]
+enabled = true
+
+[tools.update_plan]
+enabled = true
+
+[memories]
+use_memories = true
+generate_memories = true
+dedicated_tools = true
+disable_on_external_context = false
+min_rollout_idle_hours = 6
+max_rollout_age_days = 14
+max_unused_days = 30
