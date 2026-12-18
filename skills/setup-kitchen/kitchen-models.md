@@ -1,6 +1,6 @@
 # Write kitchen-models.mdc
 
-Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the subagent model per recipe and per skill. It is the single model config for every harness. Each name is an entry with one value per harness: `cursor` (a Cursor model slug), `claude` (a Claude Code `<alias>-<effort>`, for example `opus-medium`), and `codex` (a Codex `<model>-<effort>`, for example `gpt-5.5-medium`).
+Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the subagent model per recipe and per skill. It is the single model config for every harness. Each name is an entry with one value per harness: `cursor` (a Cursor model slug), `claude` (a Claude Code `<model-id>-<effort>`, for example `claude-opus-5-5-medium`), and `codex` (a Codex `<model>-<effort>`, for example `gpt-6.3-astra-medium`).
 
 An entry sets the model of subagents its recipe or skill spawns; the skill runs on the session model. Skills that spawn no subagents need no entry.
 
@@ -13,7 +13,7 @@ Skills that generate or author keep a reasoning model. Only handed-off work goes
 Detect the values for the harness you are running in. Keep the other harnesses' values as loaded in step 2, because you cannot detect them here.
 
 - Cursor: enumerate the model slugs you can pass to a subagent in this session. If you cannot detect any, ask the user to paste their available slugs.
-- Claude Code: the aliases are `opus`, `sonnet`, `haiku`, `fable`, and the efforts are `low`, `medium`, `high`, `xhigh`, `max`.
+- Claude Code: confirm the full model IDs available in this session and their supported efforts (`low`, `medium`, `high`, `xhigh`, `max`). Resolve legacy `<alias>-<effort>` entries to their full model IDs before validating them.
 - Codex: enumerate the model slugs and reasoning efforts you can pass to a subagent in this session. If you cannot detect any, ask the user to paste them (`/model` in Codex lists them).
 
 Never write a value you have not confirmed is available. `inherit-parent` is always valid and is the default. Never write `inherit-parent` in the rule. A missing value uses it.
@@ -26,19 +26,19 @@ Collect named roles. Search each skill's `SKILL.md` and its reference files for 
 
 Set defaults. Each name defaults to its values in the table below. A name not in the table defaults to `inherit-parent` for every harness. If `~/.cursor/rules/kitchen-models.mdc` exists, read its `# budget` line and its values as the current choices. An old flat line `<name>: <slug>` is that name's `cursor` value. Drop any entry whose name was not collected.
 
-| Name                           | Cursor                 | Claude        | Codex |
-| ------------------------------ | ---------------------- | ------------- | ----- |
-| authoring-or-modifying-a-skill | claude-opus-5-5-medium | opus-medium   |       |
-| browser                        | grok-4.7-high-fast     |               |       |
-| bugfix                         | grok-4.7-high-fast     |               |       |
-| designer                       |                        | sonnet-medium |       |
-| feature                        | grok-4.7-high-fast     |               |       |
-| figure-it-out                  |                        | opus-low      |       |
-| how explorer                   | composer-2.5-fast      |               |       |
-| implement                      | grok-4.7-high-fast     | sonnet-low    |       |
-| maintain-verification-skill    | claude-opus-5-5-low    | opus-low      |       |
-| perf                           | grok-4.7-high-fast     |               |       |
-| reviewer                       | claude-opus-5-5-medium | opus-medium   |       |
+| Name                           | Cursor                 | Claude                   | Codex                |
+| ------------------------------ | ---------------------- | ------------------------ | -------------------- |
+| authoring-or-modifying-a-skill | claude-opus-5-5-medium | claude-opus-5-5-medium   | gpt-6.3-astra-medium |
+| browser                        | grok-4.7-high-fast     | claude-haiku-5-5-medium  | gpt-6.1-terra-medium |
+| bugfix                         | grok-4.7-high-fast     | claude-opus-5-5-low      | gpt-6.3-astra-low    |
+| designer                       |                        | claude-sonnet-5-5-medium | gpt-6.1-terra-medium |
+| feature                        | grok-4.7-high-fast     | claude-sonnet-5-5-medium | gpt-6.2-sol-medium   |
+| figure-it-out                  |                        | claude-opus-5-5-low      | gpt-6.3-astra-low    |
+| how explorer                   | composer-2.5-fast      | claude-haiku-5-5-high    | gpt-6.2-sol-low      |
+| implement                      | grok-4.7-high-fast     | claude-sonnet-5-5-medium | gpt-6.2-sol-medium   |
+| maintain-verification-skill    | claude-opus-5-5-low    | claude-opus-5-5-low      | gpt-6.3-astra-low    |
+| perf                           | grok-4.7-high-fast     | claude-opus-5-5-medium   | gpt-6.2-sol-medium   |
+| reviewer                       | claude-opus-5-5-medium | claude-opus-5-5-medium   | gpt-6.3-astra-medium |
 
 ### 3. Budget, map, and confirm
 
@@ -69,7 +69,7 @@ alwaysApply: true
 ---
 # kitchen model configuration. Each entry sets the model of the subagents its recipe or skill spawns, not the skill's own model. Delete a value to inherit the parent's model.
 # Cursor: pass the `cursor` value as `model`. Orca or cursor-agent: pass it as `--model`.
-# Claude Code: split the `claude` value `<alias>-<effort>` and pass `model: <alias>`, `effort: <effort>`, for its own subagents only. Orca workers: per `/implement` orca.md (the `cursor` value, else the `claude` value).
+# Claude Code: split the final effort suffix from the full model ID. When the Agent tool accepts only aliases, pass the family alias as model if it resolves to the specified ID, and pass the effort separately. If the alias resolves to a different version, report the mismatch. Orca workers: per `/implement` orca.md (the `cursor` value, else the `claude` value).
 # Codex: split the `codex` value `<model>-<effort>` and pass the model and reasoning effort to its own subagents.
 # File, entry, or value missing for your harness: omit `model` and `effort` (inherits the parent's model).
 # Every subagent or worker you start: begin its name or description with its full model slug, `<family>-<version>-<effort>` (inherited: your own), e.g. `haiku-5.5-medium: Find callers`.
@@ -77,11 +77,11 @@ alwaysApply: true
 
 commit:
   cursor: grok-4.7-high
-  claude: haiku-low
+  claude: claude-haiku-5-5-low
 how explorer:
   cursor: grok-4.7-high
-  claude: haiku-high
-  codex: gpt-5.5-low
+  claude: claude-haiku-5-5-high
+  codex: gpt-6.2-sol-low
 ```
 
 ### 6. Confirm
