@@ -39,7 +39,7 @@ out="$out | 7d: $(printf '%.0f' "${week:-0}")%$(left "$(j '.rate_limits.seven_da
 mcp_cache="${TMPDIR:-/tmp}/statusline-mcp"
 if [ -z "$(find "$mcp_cache" -mmin -1 2>/dev/null)" ] && mkdir "$mcp_cache.lock" 2>/dev/null; then
   (
-    claude mcp list 2>/dev/null | awk -F' - ' '/ - /{
+    claude mcp list 2>/dev/null | awk -F' - ' '/ - / && $NF !~ /Disabled/{
       n=$1; sub(/: .*/, "", n); sub(/^claude\.ai /, "", n)
       if ($NF ~ /Connected/) ok++; else bad = bad (bad ? ", " : "") tolower(n)
     } END { if (ok + 0) printf "✔ %d mcps", ok; if (bad) printf " ⚠ %s", bad }' >"$mcp_cache.$$" &&
@@ -65,7 +65,8 @@ elif [ -n "$mcp" ] && [ -f "$transcript" ] && [ -n "$size" ]; then
 fi
 [ -n "$mcp" ] && out="$out | $mcp"
 
-path="${dir/#"$HOME"/\~}"
+tilde='~'
+path="${dir/#"$HOME"/$tilde}"
 line2="$path"
 if git -C "$dir" --no-optional-locks rev-parse --git-dir >/dev/null 2>&1; then
   counts=$(git -C "$dir" --no-optional-locks rev-list --left-right --count '@{u}...HEAD' 2>/dev/null)
