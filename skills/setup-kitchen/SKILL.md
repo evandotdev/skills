@@ -31,6 +31,7 @@ Global scope
 - `pnpx skills add -g vercel-labs/skills@find-skills`
 - `pnpx skills add -g janestreet/agent_skills@socratic-tutor`
 - `pnpx skills add -g JuliusBrussee/caveman@ultracave`
+- `pnpx skills add -g shadcn/improve`
 
 
 As needed
