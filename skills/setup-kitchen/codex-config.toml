@@ -23,7 +23,7 @@ animations = false
 notification_condition = "unfocused"
 mouse_scroll_speed = 2.0
 session_picker_view = "dense"
-collapse_turn_details = true
+collapse_turn_details = false
 
 [features]
 memories = true
