@@ -1,12 +1,13 @@
 # Skills say "the question tool", not per-harness tool names
 
-Skills run in Claude Code (`AskUserQuestion`), Cursor (`AskQuestion`), and Codex (none). Skills say "ask with the question tool" and let the agent map it to its harness. Only [/answer](../../skills/answer/SKILL.md) names the per-harness tools and the no-tool fallback.
+Skills say "ask with the question tool" and let the agent map it to its harness. Only [/answer](../../skills/answer/SKILL.md) names the per-harness tools and the no-tool fallback.
 
 | Harness     | Question tool     | Result                                                              |
 | ----------- | ----------------- | ------------------------------------------------------------------- |
 | Claude Code | `AskUserQuestion` | Agent maps "the question tool" to it                                |
 | Cursor      | `AskQuestion`     | Agent maps "the question tool" to it                                |
-| Codex/none  | —                 | `/answer` step 5 fallback: numbered list, lettered options, wait    |
+| Codex       | Depends on mode   | Ask asynchronously in Default mode or synchronously in Plan mode |
+| No tool     | —                 | `/answer` step 5 fallback: numbered list, lettered options, wait    |
 
 Imported skills (Cloudflare, verification skills) keep their own wording.
 
