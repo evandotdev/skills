@@ -120,6 +120,7 @@ New skills land here until they have evals (`/create-skill-eval`), then move to 
 | Skill | For |
 | --- | --- |
 | [`/agentic-metrics`](skills/agentic-metrics/SKILL.md) | Audit a site's readiness for AI agents with is-agentic, ax audit and Lighthouse. |
+| [`/backlink-bro`](skills/backlink-bro/SKILL.md) | Pick the top 100 backlink submission sites for a product, sorted by DR. |
 | [`/create-mcp-server`](skills/create-mcp-server/SKILL.md) | Create a remote MCP server at `/mcp`. |
 | [`/audit-mcp-server`](skills/audit-mcp-server/SKILL.md) | Review MCP compliance, permissions and production readiness without edits. |
 | [`/refine-mcp-server`](skills/refine-mcp-server/SKILL.md) | Improve tool selection, arguments, results and error recovery. |

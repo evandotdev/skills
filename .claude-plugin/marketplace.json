@@ -67,6 +67,7 @@
       "source": "./",
       "skills": [
         "./skills/agentic-metrics",
+        "./skills/backlink-bro",
         "./skills/create-mcp-server",
         "./skills/audit-mcp-server",
         "./skills/refine-mcp-server",
