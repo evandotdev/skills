@@ -1,18 +1,21 @@
 ---
 name: agentic-metrics
-description: Audit a website's readiness for AI agents with is-agentic, ax audit and Lighthouse. Use for /agentic-metrics or a read-only agent readiness report for a URL or domain.
+description: Audit a website's readiness for AI agents with is-agentic, ax audit and Lighthouse. Use for /agentic-metrics or an agent readiness report for a URL or domain.
 ---
 
-For a given website/domain, run these locally:
+# Agentic metrics
 
-1. `pnpx is-agentic www.website.com`
-2. `pnpx ax audit website.com`
-3. pnpx lighthouse https://www.example.com --output=json --output-path=./example-yyyymmdd.json --chrome-flags="--headless=new"
+Run these locally against the site's host (e.g. `www.example.com`). Do not change the website.
 
-for step 3. make sure to have a chrome driver first, capture it in a CHROME_PATH env var like below:
+1. `pnpx is-agentic www.example.com`
+2. `pnpx ax audit www.example.com`
+3. Install Chrome for Lighthouse, then run it:
 
-export CHROME\_PATH="$(npx @puppeteer/browsers install chrome@stable | awk '{print $2}')"
+```bash
+export CHROME_PATH="$(pnpx @puppeteer/browsers install chrome@stable | awk '{print $2}')"
+pnpx lighthouse https://www.example.com --output=json --output-path=docs/growth/<host>-<YYYYMMDD>-lighthouse.json --chrome-flags="--headless=new"
+```
 
-Do not change the website.
+Save the output of steps 1 and 2 next to it as `<host>-<YYYYMMDD>-is-agentic.txt` and `<host>-<YYYYMMDD>-ax.txt`. If an earlier run exists in `docs/growth/`, compare against it.
 
-**Reply:** Report only findings from the three audits. Skip the preamble and use tables where helpful.
+**Reply:** Report only findings from the three audits, and the change since the last saved run. Skip the preamble and use tables where helpful.
