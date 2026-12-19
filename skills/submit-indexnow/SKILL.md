@@ -5,7 +5,7 @@ description: Submits added, changed, redirected, or removed URLs to IndexNow, ho
 
 # Submit IndexNow
 
-Submit added, changed, redirected, or removed URLs. Prioritise repo URLs never submitted.
+Submit added, changed, redirected, or removed URLs. Prioritise repo URLs never submitted. Respect the 100 URLs a day limit.
 
 API reference: [reference.md](reference.md).
 
