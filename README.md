@@ -128,6 +128,10 @@ New skills land here until they have evals (`/create-skill-eval`), then move to 
 | [`/refine-mcp-server`](skills/refine-mcp-server/SKILL.md) | Improve tool selection, arguments, results and error recovery. |
 | [`/eval-mcp-server`](skills/eval-mcp-server/SKILL.md) | Measure agent task success and compare MCP regressions. |
 
+#### Growth recipe
+
+Run [`/cook growth`](skills/cook/recipes/growth.md) in the product repo: market research, growth infrastructure, then backlink submissions.
+
 ## Credits
 
 `/create-verification-skill` and `/maintain-verification-skill` are copied from [pstack](https://github.com/cursor/plugins/tree/main/pstack), MIT License, Copyright (c) 2026 Lauren Tan. See the `LICENSE` file in each skill folder.
