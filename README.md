@@ -118,6 +118,13 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 
 New skills land here until they have evals (`/create-skill-eval`), then move to a stable plugin.
 
+| Skill | For |
+| --- | --- |
+| [`/create-mcp-server`](skills/create-mcp-server/SKILL.md) | Create a remote MCP server at `/mcp`. |
+| [`/audit-mcp-server`](skills/audit-mcp-server/SKILL.md) | Review MCP compliance, permissions and production readiness without edits. |
+| [`/refine-mcp-server`](skills/refine-mcp-server/SKILL.md) | Improve tool selection, arguments, results and error recovery. |
+| [`/eval-mcp-server`](skills/eval-mcp-server/SKILL.md) | Measure agent task success and compare MCP regressions. |
+
 ## Credits
 
 `/create-verification-skill` and `/maintain-verification-skill` are copied from [pstack](https://github.com/cursor/plugins/tree/main/pstack), MIT License, Copyright (c) 2026 Lauren Tan. See the `LICENSE` file in each skill folder.
