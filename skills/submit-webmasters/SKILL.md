@@ -1,27 +1,28 @@
 ---
 name: submit-webmasters
-description: Register a deployed site with search engines, submit sitemaps and verify indexing status.
+description: Register a deployed site with Google, Bing and Brave, submit sitemaps and URLs, and verify indexing status. Use when the user runs /submit-webmasters or asks to submit a site to search engines or check its indexing.
 ---
 # Submit to search engines
 
-Goal: submit URLs, sitemaps to Google, Bing, and Brave, use authorized accounts if absolutely needed.
+Submit URLs and sitemaps to Google, Bing, and Brave. Use APIs first. Drive the user's signed-in browser with `/browser` only for steps with no API (Brave submission, Bing verification).
 
-If the domain name isn't confirmed, explore the codebase, session transcript. Verify and confirm with the user.
+If the domain isn't confirmed, find it in the codebase or session transcript, then confirm it with the user.
+
+Before submitting, check existing registrations and pending submissions on each channel.
 
 ## Google
 
-- Use the [Search Console sitemap API](https://developers.google.com/webmaster-tools/v1/sitemaps/submit) and available via this MCP [https://github.com/AminForou/mcp-gsc](https://github.com/AminForou/mcp-gsc)
+- Use the [Search Console sitemap API](https://developers.google.com/webmaster-tools/v1/sitemaps/submit) through the [mcp-gsc](https://github.com/AminForou/mcp-gsc) MCP server. If it isn't connected, install it per its README, and ask the user to authorize their Search Console account.
+- Submit each sitemap with `submit_sitemap`. Check its processing status with `get_sitemap_details`.
+- Check index coverage with `batch_url_inspection` (or `inspect_url_enhanced` for one URL), and `check_indexing_issues` for URLs not indexed.
 
 ## Brave
 
-- [https://search.brave.com/submit-url](https://search.brave.com/submit-url) with no API or way to automate this,  use `/browser` to automate this.
-  - No daily limit, so respect this by adding a (1s + 0.1-0.5s jitter) between submissions
-- Check registrations and pending submissions first. . For Google,  with encoded property and sitemap parameters. Check the sitemap's processing status after submission.
+- Submit each URL at https://search.brave.com/submit-url with `/browser`; there is no API.
+- Brave publishes no rate limit; wait 1s plus 0.1-0.5s random jitter between submissions.
 
 ## Bing Webmaster Tools
 
-- use `/submit-indexnow`
-
-Record each channel, URL, ISO8601 timestamp, receipt, processing errors and observed index coverage in `docs/growth/distribution.jsonl`. Keep submission and confirmed indexing separate.
+- Use `/submit-indexnow`.
 
 **Reply:** property, submissions, receipts, index coverage, pending checks and access gaps.
