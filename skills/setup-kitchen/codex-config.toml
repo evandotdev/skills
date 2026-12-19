@@ -2,6 +2,7 @@ approval_policy = "on-request"
 approvals_reviewer = "auto_review"
 
 model = "gpt-6.3-astra"
+model_auto_compact_token_limit = 266560 # 98% of 272000 tokens
 model_reasoning_effort = "low"
 model_reasoning_summary = "auto"
 
@@ -19,7 +20,7 @@ status_line = ["model", "reasoning", "task-progress", "current-dir", "thread-nam
 status_line_use_colors = true
 agents_overview_grouping = "status"
 theme = "monokai-extended"
-animations = false
+animations = true
 notification_condition = "unfocused"
 mouse_scroll_speed = 2.0
 session_picker_view = "dense"

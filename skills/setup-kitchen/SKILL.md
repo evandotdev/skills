@@ -10,7 +10,7 @@ Before step 1, list the steps below, one line each, with what it changes and why
 1. Write `~/.cursor/rules/kitchen-models.mdc`. Follow [kitchen-models.md](kitchen-models.md). `kitchen-models.mdc` is generated only at `~/.cursor/rules/`; its source is `kitchen-models.md`.
 2. Merge [claude-settings.json](claude-settings.json) into `~/.claude/settings.json` per [merge-json.md](merge-json.md): env, model picker, compaction, output style, the ultracave hook, sandbox, and permissions. Union each permissions array and `sandbox.excludedCommands` with existing entries; never remove one the user added. `cursor-agent` and `orca` run outside the sandbox, and `git add` and `git commit` too, since the sandbox blocks writes to `.git` outside the working directory. Sandbox changes apply without a restart.
    - Install each section of [preferences.md](preferences.md) (worktree hooks, Orca question hook, status line) as its own listed step. Stop and report any helper it needs that is missing from `PATH` (`command -v`).
-3. Merge [codex-config.toml](codex-config.toml) into `~/.codex/config.toml` and offer [codex-hooks.json](codex-hooks.json) for Orca as a separate choice.
+3. Merge [codex-config.toml](codex-config.toml) into `~/.codex/config.toml` and [sol.config.toml](sol.config.toml) into `~/.codex/sol.config.toml` for `codex -p sol`. Offer [codex-hooks.json](codex-hooks.json) for Orca as a separate choice.
    - For TOML, edit only the selected keys in place. Replace selected values and arrays, preserving sibling keys, comments and local tables such as project trust and hook trust. If `features.code_mode` is a boolean, convert it to the template's table form before setting `enabled`. Validate the existing file and the candidate with a TOML parser before writing. Create a missing file from the selected entries.
    - Offer the Codex status line as one choice. Check for Python 3.8 or newer, then copy [codex-statusline.py](codex-statusline.py) to `~/.codex/multiline.py`. Merge `mcp_servers.multiline`, `tui.status_line_provider`, and `features.tui_extensions_statusline` together. Resolve `python3` and expand the script path to absolute paths before writing the MCP command and args. On reinstall, update the installed script from the skill copy. Restart Codex to load the provider.
    - For hooks, validate both JSON files and append missing hook groups to the corresponding event arrays in their existing order. Match identical groups by JSON value. If an existing group uses the Orca Codex hook with the same matcher, update it in place to keep its index. Preserve unrelated groups and validate the candidate before writing. Create a missing file from the template. Leave hook trust to Codex.
@@ -39,6 +39,10 @@ As needed
 - `pnpx skills add -g every-app/open-seo`
 - `pnpx skills add -g payloadcms/skills`
 - `pnpx skills add -g cloudflare/skills`
+
+MCPs as needed
+
+- https://github.com/AminForou/mcp-gsc
 
 Do not install this repo's skills. Remind the user to run `pnpx skills add -g .` (local) or `pnpx skills add -g evandotdev/skills` (remote).
 
