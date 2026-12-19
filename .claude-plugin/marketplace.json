@@ -68,6 +68,7 @@
       "skills": [
         "./skills/agentic-metrics",
         "./skills/backlink-bro",
+        "./skills/growth-infrastructure",
         "./skills/submit-webmasters",
         "./skills/create-mcp-server",
         "./skills/audit-mcp-server",
