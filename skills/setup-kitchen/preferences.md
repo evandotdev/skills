@@ -23,6 +23,10 @@ Create and remove worktrees under `<repo>/.worktrees/` with `wtc` and `wtr` help
 }
 ```
 
+## Global agent instructions
+
+Symlink [global-AGENTS.md](global-AGENTS.md) from this repo (`~/repos/skills/skills/setup-kitchen/global-AGENTS.md`) to both `~/.claude/CLAUDE.md` (Claude Code) and `~/.codex/AGENTS.md` (Codex) with `ln -sfn` (ask before replacing a different file or link). Edit the repo copy; agents load it at session start. The name is not `AGENTS.md` so agents working in this repo don't load it as folder instructions.
+
 ## Orca question hook
 
 When Claude's last message needs a reply, mark its Orca pane as waiting so it shows under "Needs You", with the question or blocker as the card text. It checks, in order: a `NEEDS_INPUT: <reason>` line, any line ending with `?` (code blocks ignored), then asks `claude -p` (Haiku 5.5, high effort, fast mode) in the background. Symlink [orca-question-wait.sh](orca-question-wait.sh) from this repo (`~/repos/skills/skills/setup-kitchen/orca-question-wait.sh`) to `~/.claude/hooks/orca-question-wait.sh` with `ln -sfn` (ask before replacing a different file), make sure it is executable, then merge:
