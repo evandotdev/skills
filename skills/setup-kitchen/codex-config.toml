@@ -12,7 +12,7 @@ args = ["@playwright/mcp@0.0.83", "--extension"]
 
 [mcp_servers.multiline]
 command = "python3"
-args = ["-u", "~/.codex/multiline.py"]
+args = ["-u", "~/.codex/statusline.py"]
 
 [tui]
 status_line_provider = { server = "multiline", tool = "statusline" }

@@ -36,7 +36,8 @@ These skills write Claude Code hooks into `~/.claude/settings.json`, or a projec
 | --- | --- | --- | --- |
 | `wtc "<name>"` | `WorktreeCreate` | `/setup-kitchen` | Checks out or creates the branch and prints the worktree path. |
 | `wtr "<path>"` | `WorktreeRemove` | `/setup-kitchen` | Removes the worktree. |
-| `~/.claude/hooks/orca-question-wait.sh` | `Stop` | `/setup-kitchen` | Marks the Orca pane as waiting when Claude's last message ends a line with `?`. Needs `jq` and Orca's `claude-hook.sh`. |
+| `~/.claude/hooks/orca-question-wait.sh` | `Stop` (Claude Code, Codex) | `/setup-kitchen` (symlink) | Marks the Orca pane as waiting when the agent's last message has a `NEEDS_INPUT:` line, ends a line with `?`, or Haiku judges it needs a reply; the card shows the question. Needs `jq`, `claude` and Orca's `claude-hook.sh` or `codex-hook.sh`. |
+| ultracave context | `SessionStart` (Codex) | `/setup-kitchen` | Adds `~/.agents/skills/ultracave/SKILL.md` as session context. |
 
 Installs are copies, so rerun `pnpx skills add -g .` after edits. Eval cases live in `evals/`, outside `skills/`, so they are not installed.
 
