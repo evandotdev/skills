@@ -1,13 +1,17 @@
 #!/bin/sh
-# Stop hook: if Claude's last message asks the user something, mark the Orca pane as waiting
-# so it shows in the Agent Dashboard's "Needs You" column. Relies on Orca's Elicitation handling.
+# Stop hook for Claude Code and Codex: if the agent's last message asks the user something, mark the
+# Orca pane as waiting so it shows in the Agent Dashboard's "Needs You" column.
+# Usage: orca-question-wait.sh [claude|codex] (default claude).
+agent=${1:-claude}
+orca_hook="$HOME/.orca/agent-hooks/$agent-hook.sh"
 [ -n "${ORCA_PANE_KEY:-}${ORCA_AGENT_PANE:-}" ] || exit 0
 command -v jq >/dev/null 2>&1 || exit 0
-[ -f "$HOME/.orca/agent-hooks/claude-hook.sh" ] || exit 0
+[ -f "$orca_hook" ] || exit 0
 input=$(cat)
 printf '%s' "$input" | jq -e '.stop_hook_active != true' >/dev/null 2>&1 || exit 0
 msg=$(printf '%s' "$input" | jq -r '.last_assistant_message // empty')
-if [ -z "$msg" ]; then
+# Transcript fallback reads Claude's transcript format only.
+if [ -z "$msg" ] && [ "$agent" = claude ]; then
   t=$(printf '%s' "$input" | jq -r '.transcript_path // empty')
   [ -r "$t" ] && msg=$(tail -n 200 "$t" | jq -rs '[.[]|select(.type=="assistant")|.message.content[]?|select(.type=="text")|.text]|last // empty' 2>/dev/null)
 fi
@@ -25,10 +29,17 @@ else
   q=$(printf '%s\n' "$prose" | grep '?[*_`)"]*[[:space:]]*$' | tail -n 1)
   [ -n "$q" ] && note=$(printf '%s\n' "$q" | clean) && [ -z "$note" ] && note="Agent asked a question"
 fi
+# Orca shows a Claude pane as waiting on Elicitation; for Codex it only does so on PermissionRequest.
+# Either way the event goes only to Orca's dashboard; the agent never sees it.
 send() {
-  payload=$(printf '%s' "$input" | jq -c --arg note "$1" '{hook_event_name:"Elicitation", session_id, transcript_path, cwd,
-    mcp_server_name:"orca-question-hook", message:$note, requested_schema:{}}')
-  printf '%s' "$payload" | sh "$HOME/.orca/agent-hooks/claude-hook.sh"
+  if [ "$agent" = codex ]; then
+    payload=$(printf '%s' "$input" | jq -c --arg note "$1" '{hook_event_name:"PermissionRequest", session_id, turn_id, cwd, model,
+      tool_name:"AskUserQuestion", tool_input:{question:$note, description:$note}}')
+  else
+    payload=$(printf '%s' "$input" | jq -c --arg note "$1" '{hook_event_name:"Elicitation", session_id, transcript_path, cwd,
+      mcp_server_name:"orca-question-hook", message:$note, requested_schema:{}}')
+  fi
+  printf '%s' "$payload" | sh "$orca_hook"
 }
 if [ -n "${note:-}" ]; then
   # Let Orca's own Stop event land first, then switch done to waiting, using Orca's script for auth and transport.

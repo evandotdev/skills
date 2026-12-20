@@ -113,7 +113,37 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat ~/.claude/skills/ultracave/SKILL.md 2>/dev/null || echo 'Warning: ultracave skill not installed at ~/.claude/skills/ultracave'"
+            "command": "cat ~/.agents/skills/ultracave/SKILL.md 2>/dev/null || echo 'Warning: ultracave skill not installed at ~/.agents/skills/ultracave'"
+          }
+        ]
+      }
+    ],
+    "WorktreeCreate": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "wtc \"$(jq -r .name)\""
+          }
+        ]
+      }
+    ],
+    "WorktreeRemove": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "wtr \"$(jq -r .worktree_path)\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/orca-question-wait.sh"
           }
         ]
       }

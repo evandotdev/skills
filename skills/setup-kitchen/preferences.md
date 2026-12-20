@@ -1,27 +1,10 @@
-# Claude Code preferences
+# Preferences
 
-Merge this fragment into `~/.claude/settings.json`. Add new preferences here, not in `SKILL.md`.
+Prose for the hooks in [claude-settings.json](claude-settings.json) and [codex-hooks.json](codex-hooks.json): why each exists, what it needs, and its symlink step. Covers Claude Code and Codex. Only the Claude status line below is merged from here. Add new preferences here, not in `SKILL.md`.
 
 ## Worktrees
 
-Create and remove worktrees under `<repo>/.worktrees/` with `wtc` and `wtr` helpers on `PATH`. Prompt user to provide `wtc` and `wtr` from `evandotdev/.dotfiles` when not found via `command -v wt{c,r}`. Read the `wtc` and `wtr` scripts to figure out what they do.
-
-```json
-{
-  "hooks": {
-    "WorktreeCreate": [
-      { "hooks": [{ "type": "command", "command": "wtc \"$(jq -r .name)\"" }] }
-    ],
-    "WorktreeRemove": [
-      {
-        "hooks": [
-          { "type": "command", "command": "wtr \"$(jq -r .worktree_path)\"" }
-        ]
-      }
-    ]
-  }
-}
-```
+Create and remove worktrees under `<repo>/.worktrees/` with `wtc` and `wtr` helpers on `PATH`. Prompt user to provide `wtc` and `wtr` from `evandotdev/.dotfiles` when not found via `command -v wt{c,r}`. Read the `wtc` and `wtr` scripts to figure out what they do. Claude Code only: Codex has no worktree hook events.
 
 ## Global agent instructions
 
@@ -29,27 +12,19 @@ Symlink [global-AGENTS.md](global-AGENTS.md) from this repo (`~/repos/skills/ski
 
 ## Orca question hook
 
-When Claude's last message needs a reply, mark its Orca pane as waiting so it shows under "Needs You", with the question or blocker as the card text. It checks, in order: a `NEEDS_INPUT: <reason>` line, any line ending with `?` (code blocks ignored), then asks `claude -p` (Haiku 5.5, high effort, fast mode) in the background. Symlink [orca-question-wait.sh](orca-question-wait.sh) from this repo (`~/repos/skills/skills/setup-kitchen/orca-question-wait.sh`) to `~/.claude/hooks/orca-question-wait.sh` with `ln -sfn` (ask before replacing a different file), make sure it is executable, then merge:
+When the agent's last message needs a reply, mark its Orca pane as waiting so it shows under "Needs You", with the question or blocker as the card text. It checks, in order: a `NEEDS_INPUT: <reason>` line, any line ending with `?` (code blocks ignored), then asks `claude -p` (Haiku 5.5, high effort, fast mode) in the background. Symlink [orca-question-wait.sh](orca-question-wait.sh) from this repo (`~/repos/skills/skills/setup-kitchen/orca-question-wait.sh`) to `~/.claude/hooks/orca-question-wait.sh` with `ln -sfn` (ask before replacing a different file), and make sure it is executable. Claude Code runs it from the `Stop` hook in claude-settings.json.
 
-```json
-{
-  "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          { "type": "command", "command": "~/.claude/hooks/orca-question-wait.sh" }
-        ]
-      }
-    ]
-  }
-}
-```
+Codex runs the same script as `orca-question-wait.sh codex` from the `Stop` hook in codex-hooks.json. Orca drops Elicitation for Codex, so the script sends a PermissionRequest through `codex-hook.sh` instead; only Orca's dashboard sees it.
 
-Needs `jq` and Orca's `~/.orca/agent-hooks/claude-hook.sh`; without them the hook exits silently. The Haiku check needs `claude` on `PATH`; without it the hook prints `claude not installed` and exits 1.
+Needs `jq` and Orca's `~/.orca/agent-hooks/<agent>-hook.sh`; without them the hook exits silently. The Haiku check needs `claude` on `PATH`; without it the hook prints `claude not installed` and exits 1.
+
+## ultracave
+
+Loads the ultracave skill at session start so replies stay terse. Claude Code prints `~/.agents/skills/ultracave/SKILL.md`; Codex adds the same file as `additionalContext` JSON. Needs the ultracave skill from step 5.
 
 ## Status line
 
-Three lines, plus a fourth while subagents run. Copy [statusline.sh](statusline.sh) to `~/.claude/statusline.sh` (ask before overwriting a different one), then set `statusLine`. The script renders the format below; the notes after it say how, for edits to the script:
+Three lines, plus a fourth while subagents run. Symlink [claude-statusline.sh](claude-statusline.sh) from this repo (`~/repos/skills/skills/setup-kitchen/claude-statusline.sh`) to `~/.claude/statusline.sh` with `ln -sfn` (ask before replacing a different file), then set `statusLine`. The script renders the format below; the notes after it say how, for edits to the script:
 
 ```json
 {
