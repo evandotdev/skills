@@ -46,14 +46,20 @@ if [ -n "${note:-}" ]; then
   ( sleep 1; send "$note" ) </dev/null >/dev/null 2>&1 &
   exit 0
 fi
-# 3. Last resort: ask Haiku whether the message needs a reply. Runs in the background so Stop isn't delayed.
+# 3. Last resort: ask a small model (Haiku for Claude, gpt-6-luna for Codex) whether the message needs a reply. Runs in the background so Stop isn't delayed.
 # The child runs without Orca pane env, so neither this hook nor Orca's hooks fire for it (no recursion).
 [ -n "$prose" ] || exit 0
-command -v claude >/dev/null 2>&1 || { echo "claude not installed" >&2; exit 1; }
+command -v "$agent" >/dev/null 2>&1 || { echo "$agent not installed" >&2; exit 1; }
+ask='Below (on stdin) is the final message an AI coding agent sent its user before stopping. Does it ask the user anything, wait on a decision, or say the agent is blocked on the user? Reply with exactly one line: "YES: <the question or blocker, max 100 chars>" or "NO".'
+if [ "$agent" = codex ]; then
+  set -- codex exec -m gpt-6-luna -c model_reasoning_effort='"high"' -c service_tier='"fast"' \
+    -s read-only --ephemeral --skip-git-repo-check --color never "$ask"
+else
+  set -- claude -p --model claude-haiku-5-5 --effort high --settings '{"fastMode":true}' --tools "" --no-session-persistence "$ask"
+fi
 (
   verdict=$(printf '%s' "$prose" | tail -c 4000 | env -u ORCA_PANE_KEY -u ORCA_AGENT_PANE \
-    timeout 45 claude -p --model claude-haiku-5-5 --effort high --settings '{"fastMode":true}' --tools "" --no-session-persistence \
-    'Below (on stdin) is the final message an AI coding agent sent its user before stopping. Does it ask the user anything, wait on a decision, or say the agent is blocked on the user? Reply with exactly one line: "YES: <the question or blocker, max 100 chars>" or "NO".' 2>/dev/null | grep -m1 '^YES:')
+    timeout 45 "$@" 2>/dev/null | grep -m1 '^YES:')
   [ -n "$verdict" ] || exit 0
   note=$(printf '%s\n' "${verdict#YES:}" | clean)
   send "${note:-Agent needs input}"
