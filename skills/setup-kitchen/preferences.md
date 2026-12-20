@@ -25,7 +25,7 @@ Create and remove worktrees under `<repo>/.worktrees/` with `wtc` and `wtr` help
 
 ## Orca question hook
 
-When Claude's last message ends a line with `?`, mark its Orca pane as waiting so it shows under "Needs You". Copy [orca-question-wait.sh](orca-question-wait.sh) to `~/.claude/hooks/orca-question-wait.sh` (ask before overwriting a different one), `chmod +x` it, then merge:
+When Claude's last message needs a reply, mark its Orca pane as waiting so it shows under "Needs You", with the question or blocker as the card text. It checks, in order: a `NEEDS_INPUT: <reason>` line, any line ending with `?` (code blocks ignored), then asks `claude -p` (Haiku 5.5, high effort, fast mode) in the background. Symlink [orca-question-wait.sh](orca-question-wait.sh) from this repo (`~/repos/skills/skills/setup-kitchen/orca-question-wait.sh`) to `~/.claude/hooks/orca-question-wait.sh` with `ln -sfn` (ask before replacing a different file), make sure it is executable, then merge:
 
 ```json
 {
@@ -41,7 +41,7 @@ When Claude's last message ends a line with `?`, mark its Orca pane as waiting s
 }
 ```
 
-Needs `jq` and Orca's `~/.orca/agent-hooks/claude-hook.sh`; without them the hook exits silently.
+Needs `jq` and Orca's `~/.orca/agent-hooks/claude-hook.sh`; without them the hook exits silently. The Haiku check needs `claude` on `PATH`; without it the hook prints `claude not installed` and exits 1.
 
 ## Status line
 
