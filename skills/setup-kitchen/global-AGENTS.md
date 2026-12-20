@@ -7,6 +7,12 @@
 - Shared agent skills are in `~/repos/skills`.
 - Git worktrees go in `<repo-root>/.worktrees/`, not in a separate folder under `~/repos/`.
 
+# Editing scripts and config
+
+- Edit the source in `~/repos/skills` (check `readlink` first), not an installed link target or copy.
+- Run `sh -n` or `bash -n` on a changed shell script before it goes live; a broken hook fails every turn.
+- Run `gh` as the first command (use `-R owner/repo` for another repo), not after `cd <path> && gh ...`; the sandbox only exempts commands that start with `gh`.
+
 # Subagents
 
 - Every subagent or worker you start: begin its description with its full model slug, `<family>-<version>-<effort>` e.g. `haiku-5.5-medium: Find callers`.

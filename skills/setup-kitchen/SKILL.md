@@ -5,6 +5,8 @@ disable-model-invocation: true
 ---
 # Setup Kitchen
 
+Files from this repo install as symlinks (`ln -sfn`) to the repo copy, never copies, so edits here apply live.
+
 Before step 1, list the steps below, one line each, with what it changes and why, e.g. `Playwright MCP for Cursor and Codex` — lets `/browser` drive Chrome. List each third-party skill source in step 5 and each settings entry in steps 2 and 3 as its own line. Ask with the question tool and run only those picked.
 
 1. Write `~/.cursor/rules/kitchen-models.mdc`. Follow [kitchen-models.md](kitchen-models.md). `kitchen-models.mdc` is generated only at `~/.cursor/rules/`; its source is `kitchen-models.md`.
