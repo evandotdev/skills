@@ -17,6 +17,7 @@
 
 - Every subagent or worker you start: begin its description with its full model slug, `<family>-<version>-<effort>` e.g. `haiku-5.5-medium: Find callers`.
 - Never let a subagent inherit your model. Set its model and effort explicitly every time.
+- when splitting all of the work up using subagents remember to delete the local worktrees after they're merged into the worktree for the specified feat/perf/bugfix etc.
 
 # Blocked turns (Orca)
 
