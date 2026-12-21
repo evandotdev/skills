@@ -25,7 +25,7 @@ session_picker_view = "dense"
 collapse_turn_details = false
 
 [features]
-memories = true
+memories = false
 goals = true
 tui_extensions_statusline = true
 
@@ -36,8 +36,8 @@ enabled = true
 enabled = true
 
 [memories]
-use_memories = true
-generate_memories = true
+use_memories = false
+generate_memories = false
 dedicated_tools = true
 disable_on_external_context = false
 min_rollout_idle_hours = 6
