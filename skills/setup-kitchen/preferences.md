@@ -18,6 +18,10 @@ Codex runs the same script as `orca-question-wait.sh codex` from the `Stop` hook
 
 Needs `jq` and Orca's `~/.orca/agent-hooks/<agent>-hook.sh`; without them the hook exits silently. The Haiku check needs `claude` on `PATH`; without it the hook prints `claude not installed` and exits 1.
 
+## Subagent slug check
+
+Block a Claude Code subagent whose `model` or `effort` is unset or whose description does not start with its model slug, `<family>-<version>-<effort>: ` (e.g. `haiku-5.5-medium: Find callers`). Symlink [subagent-slug-check.sh](subagent-slug-check.sh) from this repo (`~/repos/skills/skills/setup-kitchen/subagent-slug-check.sh`) to `~/.claude/hooks/subagent-slug-check.sh` with `ln -sfn` (ask before replacing a different file), and make sure it is executable. Claude Code runs it from the `PreToolUse` hook on `Agent` in claude-settings.json. Needs `jq`; without it the hook allows every call.
+
 ## ultracave
 
 Loads the ultracave skill at session start so replies stay terse. Claude Code prints `~/.agents/skills/ultracave/SKILL.md`; Codex adds the same file as `additionalContext` JSON. Needs the ultracave skill from step 5.
