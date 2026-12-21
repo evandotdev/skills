@@ -120,6 +120,7 @@ New skills land here until they have evals (`/create-skill-eval`), then move to 
 | Skill | For |
 | --- | --- |
 | [`/agentic-metrics`](skills/agentic-metrics/SKILL.md) | Audit a site's readiness for AI agents with is-agentic, ax audit and Lighthouse. |
+| [`/no-memories`](skills/no-memories/SKILL.md) | Check harness memories, flag memory-sourced facts, move them into repo files. |
 | [`/backlink-bro`](skills/backlink-bro/SKILL.md) | Pick the top 100 backlink submission sites for a product, sorted by DR. |
 | [`/growth-infrastructure`](skills/growth-infrastructure/SKILL.md) | Add PostHog events, MCP analytics, a feedback prompt and search console registration to a product. |
 | [`/submit-webmasters`](skills/submit-webmasters/SKILL.md) | Register a deployed site with search engines, submit sitemaps and verify indexing status. |
