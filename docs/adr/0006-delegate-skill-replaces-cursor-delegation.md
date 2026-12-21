@@ -4,7 +4,7 @@ Supersedes [0005](0005-orca-cursor-delegation.md). The parent still owns the rea
 
 ## Status
 
-accepted
+superseded by [0007](0007-native-subagents-replace-delegate.md)
 
 ## Considered Options
 

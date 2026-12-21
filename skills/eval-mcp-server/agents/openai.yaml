@@ -1,3 +1,3 @@
 interface:
-  display_name: "Eval MCP Server"
+  display_name: "eval-mcp-server"
   short_description: "Measure MCP tool selection and task success"

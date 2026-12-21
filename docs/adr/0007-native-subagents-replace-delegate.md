@@ -1,11 +1,17 @@
-# Native subagents replace /delegate; Orca is opt-in
+# Use native subagents by default and Orca on request
 
-Supersedes [0006](0006-delegate-skill-replaces-cursor-delegation.md). `/delegate` is deleted. Subagents are the harness's own, with the model from the caller's `kitchen-models.mdc` entry; `/implement` fans a plan's TODOs out to them, defaulting to Claude Sonnet at low effort in Claude Code. Orca workers run only when the user asks for Cursor, Codex, or another agent, per `skills/implement/orca.md`. Fan-out depth 1: only the coordinator starts subagents. Subagents never ask the user, push, or merge; they stop and return to the coordinator.
+This decision supersedes [0006](0006-delegate-skill-replaces-cursor-delegation.md). In three of six audited romme-mono sessions, the user abandoned the Orca workflow, and coordination across the sessions cost about as much as implementation (roughly 770k versus 651k tokens). Native subagents return results directly to the coordinator, so we removed `/delegate` and reserve Orca for explicit requests.
 
-## Why
+## Status
 
-Session audits of romme-mono: coordination overhead (Orca status, ask/reply, follow-ups) cost about as much as implementation (~770k vs ~651k tokens), and the user abandoned the Orca worker path in 3 of 6 lines of work. Native subagents return results directly, enforce depth 1, and cannot reach the user.
+accepted
 
-## Considered
+## Considered Options
 
-- Keep `/delegate` and default it to native subagents — rejected; a skill for spawning subagents restates what each harness already does and adds a hop.
+- Keep `/delegate` with native subagents as the default. This would duplicate each harness’s delegation instructions and add another step.
+
+## Consequences
+
+- Only the coordinator starts subagents. Subagents return blockers to the coordinator and never ask the user, push, or merge.
+- The caller’s `kitchen-models.mdc` entry selects the model. In Claude Code, `/implement` assigns plan TODOs to Claude Sonnet at low effort by default.
+- Requests to use an external coding agent follow the [Orca instructions](../../skills/implement/orca.md).
