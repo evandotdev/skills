@@ -100,12 +100,14 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | [`/setup-kitchen`](skills/setup-kitchen/SKILL.md)                                       | Write `~/.cursor/rules/kitchen-models.mdc`, configure Claude and Cursor CLI, add Playwright MCP to Cursor and Codex. |
 | [`/manage-sessions`](skills/manage-sessions/SKILL.md) | List completed agent sessions in this workspace by handoff, task, commit, and idle signals. |
 
-### Marketing/SEO
+### SEO
 
 | Skill                                                                                   | For                                                                                             |
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [`/submit-indexnow`](skills/submit-indexnow/SKILL.md)                                      | Submit changed URLs to IndexNow and check receipt in Bing Webmaster Tools.               |
 | [`/add-markdown-for-agents`](skills/add-markdown-for-agents/SKILL.md) | Serve Markdown to AI agents from the same URL via `Accept: text/markdown`, in any stack. |
+| [`/backlink-bro`](skills/backlink-bro/SKILL.md) | Pick the top 100 backlink submission sites for a product, sorted by DR. |
+| [`/submit-webmasters`](skills/submit-webmasters/SKILL.md) | Register a deployed site with search engines, submit sitemaps and verify indexing status. |
 
 ### GTM
 
@@ -121,9 +123,7 @@ New skills land here until they have evals (`/create-skill-eval`), then move to 
 | --- | --- |
 | [`/agentic-metrics`](skills/agentic-metrics/SKILL.md) | Audit a site's readiness for AI agents with is-agentic, ax audit and Lighthouse. |
 | [`/no-memories`](skills/no-memories/SKILL.md) | Check harness memories, flag memory-sourced facts, move them into repo files. |
-| [`/backlink-bro`](skills/backlink-bro/SKILL.md) | Pick the top 100 backlink submission sites for a product, sorted by DR. |
 | [`/growth-infrastructure`](skills/growth-infrastructure/SKILL.md) | Add PostHog events, MCP analytics, a feedback prompt and search console registration to a product. |
-| [`/submit-webmasters`](skills/submit-webmasters/SKILL.md) | Register a deployed site with search engines, submit sitemaps and verify indexing status. |
 | [`/create-mcp-server`](skills/create-mcp-server/SKILL.md) | Create a remote MCP server at `/mcp`. |
 | [`/audit-mcp-server`](skills/audit-mcp-server/SKILL.md) | Review MCP compliance, permissions and production readiness without edits. |
 | [`/refine-mcp-server`](skills/refine-mcp-server/SKILL.md) | Improve tool selection, arguments, results and error recovery. |

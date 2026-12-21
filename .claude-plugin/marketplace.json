@@ -47,11 +47,13 @@
       ]
     },
     {
-      "name": "Marketing/SEO",
+      "name": "SEO",
       "source": "./",
       "skills": [
         "./skills/submit-indexnow",
-        "./skills/add-markdown-for-agents"
+        "./skills/add-markdown-for-agents",
+        "./skills/backlink-bro",
+        "./skills/submit-webmasters"
       ]
     },
     {
@@ -67,9 +69,7 @@
       "skills": [
         "./skills/agentic-metrics",
         "./skills/no-memories",
-        "./skills/backlink-bro",
         "./skills/growth-infrastructure",
-        "./skills/submit-webmasters",
         "./skills/create-mcp-server",
         "./skills/audit-mcp-server",
         "./skills/refine-mcp-server",
