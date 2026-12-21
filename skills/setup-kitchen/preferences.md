@@ -22,10 +22,6 @@ Needs `jq` and Orca's `~/.orca/agent-hooks/<agent>-hook.sh`; without them the ho
 
 Block a Claude Code subagent whose `model` or `effort` is unset or whose description does not start with its model slug, `<family>-<version>-<effort>: ` (e.g. `haiku-5.5-medium: Find callers`). Symlink [subagent-slug-check.sh](subagent-slug-check.sh) from this repo (`~/repos/skills/skills/setup-kitchen/subagent-slug-check.sh`) to `~/.claude/hooks/subagent-slug-check.sh` with `ln -sfn` (ask before replacing a different file), and make sure it is executable. Claude Code runs it from the `PreToolUse` hook on `Agent` in claude-settings.json. Needs `jq`; without it the hook allows every call.
 
-## ultracave
-
-Loads the ultracave skill at session start so replies stay terse. Claude Code prints `~/.agents/skills/ultracave/SKILL.md`; Codex adds the same file as `additionalContext` JSON. Needs the ultracave skill from step 5.
-
 ## Status line
 
 Three lines, plus a fourth while subagents run. Symlink [claude-statusline.sh](claude-statusline.sh) from this repo (`~/repos/skills/skills/setup-kitchen/claude-statusline.sh`) to `~/.claude/statusline.sh` with `ln -sfn` (ask before replacing a different file), then set `statusLine`. The script renders the format below; the notes after it say how, for edits to the script:

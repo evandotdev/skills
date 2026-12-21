@@ -108,16 +108,6 @@
     ]
   },
   "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "cat ~/.agents/skills/ultracave/SKILL.md 2>/dev/null || echo 'Warning: ultracave skill not installed at ~/.agents/skills/ultracave'"
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": "Agent",
