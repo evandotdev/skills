@@ -43,6 +43,7 @@ Add as needed if scope doesn't match below
 - In README.md, group skills under the `skills` heading by marketplace plugin.
 - Credit other authors only in the README.md Credits section, never in skill or recipe text. Per-skill `LICENSE` files stay when a whole skill is copied.
 - Before writing or changing a skill, work through [thoughts](docs/thoughts.md). Never edit `docs/thoughts.md`; it is handwritten by the user.
+- Never add Orca's own hook entries to `/setup-kitchen` templates; Orca owns them ([ADR 0010](docs/adr/0010-orca-owns-its-agent-hooks.md)).
 - Eval format and run command: [EVAL-FORMAT.md](skills/create-skill-eval/EVAL-FORMAT.md).
 
 # RECIPE GUIDELINES

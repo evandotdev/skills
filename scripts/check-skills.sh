@@ -28,6 +28,8 @@ for r in $(git ls-files 'skills/cook/recipes/*.md'); do
   git show ":$r" | grep -q '^\*\*Reply:\*\*' || fail "$r: missing a final **Reply:** line"
 done
 
+orca_owned=$(git grep --cached -lF '.orca/agent-hooks' -- skills/setup-kitchen/claude-settings.json skills/setup-kitchen/codex-hooks.json)
+[ -z "$orca_owned" ] || fail "Orca owns its hook entries (docs/adr/0010-orca-owns-its-agent-hooks.md); remove them from: $orca_owned"
 
 tracked_mdc=$(git ls-files '*.mdc')
 [ -z "$tracked_mdc" ] || fail "tracked .mdc files (generate them, do not commit): $tracked_mdc"
