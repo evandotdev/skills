@@ -7,6 +7,11 @@
 - Shared agent skills are in `~/repos/skills`.
 - Git worktrees go in `<repo-root>/.worktrees/`, not in a separate folder under `~/repos/`.
 
+# Writing code
+
+- Before writing code, read relevant project documentation to understand domain terms, business goals, and past decisions. Look for ADRs in `docs/adr/`, other files in `docs/`, and project guides such as `CONTEXT.md`, `VOICE.md`, and `GROWTH.md`. Use that context when naming things and expressing business rules.
+- Do not add code comments. Make code self-documenting. Use the project's domain terms to name types, functions, variables, and constants so readers can understand the rules and context. If a block needs explanation, simplify it or extract a clearly named function.
+
 # Editing scripts and config
 
 - Edit the source in `~/repos/skills` (check `readlink` first), not an installed link target or copy.

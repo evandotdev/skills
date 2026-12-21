@@ -5,6 +5,15 @@ CLAUDE.md is a symlink to this file; edit AGENTS.md.
 - When adding new skills, put them in the "WIP" section on the installer unless told otherwise.
 - When running `/antislop`, apply every rewrite without asking. Leave code spans and blocks unchanged.
 
+# WRITING CODE
+
+- Do not add code comments. Make code self-documenting. Use the project's domain terms to name types, functions, variables, and constants so readers can understand the rules and context. If a block needs explanation, simplify it or extract a clearly named function.
+
+# PORTABILITY
+
+- Keep setup, skills, and repo tooling portable. Reuse existing tools where practical. Document required runtimes, versions, and packages instead of assuming they are installed.
+- When code is needed, state the language choice, explain why it fits, and compare two alternatives on portability, type safety, and error messages. Prefer statically typed languages with clear, actionable diagnostics. See [ADR 0009](docs/adr/0009-portable-tooling.md).
+
 # COMMIT SCOPE GUIDELINES
 
 Add as needed if scope doesn't match below
