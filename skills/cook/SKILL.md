@@ -35,7 +35,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 - Step names a skill (`/skill-name`): invoke it with the harness's skill tool or slash command, matching namespaced names such as `<plugin>:skill-name`. Otherwise read the skill's `SKILL.md` and follow it. If the skill is missing, stop and tell the user.
 - Step is a plain instruction: do it.
 - Step fails: stop and report the failure. Do not skip to the next step.
-- Step spawns a subagent: use the harness's own subagents. Model: the caller's entry in `~/.cursor/rules/kitchen-models.mdc` (a recipe's entry is its file stem); missing, inherit yours. Only you start subagents; a subagent never starts another. Orca workers only when the user asks for Cursor, Codex, or another agent, per [/implement](../implement/orca.md).
+- Step spawns a subagent: use the harness's own subagents. Model: the caller's entry in `~/.cursor/rules/kitchen-models.mdc` (a recipe's entry is its file stem); missing, inherit yours. Only you start subagents; a subagent never starts another. Orca workers only when the user asks for an external coding agent, per [/implement](../implement/orca.md).
 
 
 # Recipes

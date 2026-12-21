@@ -1,6 +1,6 @@
 ---
 name: manage-sessions
-description: Lists completed agent sessions for the current workspace across harnesses (Claude Code, Cursor, Codex), judged by picked-up handoffs, resolved tasks, commits, and idle time. Use when the user runs /manage-sessions or asks which sessions are done, finished, stale, or safe to close.
+description: Lists completed coding agent sessions in the current workspace, judged by picked-up handoffs, resolved tasks, commits, and idle time. Use when the user runs /manage-sessions or asks which sessions are done, finished, stale, or safe to close.
 ---
 
 List completed sessions. Read-only: never move, edit, or delete session files.

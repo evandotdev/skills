@@ -1,6 +1,6 @@
 # Runtime pass
 
-Use this when the harness has no built-in `/verify`, such as another harness (Cursor, Codex, Pi) or a local model.
+Use this when the coding agent has no built-in `/verify` command.
 
 ## Scope
 

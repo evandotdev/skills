@@ -1,6 +1,6 @@
 # Orca workers
 
-Use only when the user asks for a Cursor, Codex, or other non-native worker. Load `/orchestration` (or `orca skills get orchestration`) and follow its coordinator loop and safety floor. Only the coordinator runs `worker-start`.
+Use only when the user asks for an external coding agent. Load `/orchestration` (or `orca skills get orchestration`) and follow its coordinator loop and safety floor. Only the coordinator runs `worker-start`.
 
 1. `orca status --json`. Orca unavailable: stop and return the blocker; do not fall back silently.
 2. Check the worker's CLI is logged in and has every MCP server the TODOs need, plus `playwright` when a TODO verifies UI. Cursor: `cursor-agent status` (else recommend `cursor-agent login`) and `cursor-agent mcp list`. These calls reach the network: on a network or sandbox error, stop and give the user the exact command to run outside the sandbox.

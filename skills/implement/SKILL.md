@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implements an approved plan file from /make-plan by fanning its TODOs out to the harness's own subagents, or to Orca workers when the user asks for Cursor, Codex, or another agent. Use when the user runs /implement or /cook hands it a plan.
+description: Implements an approved plan file from /make-plan by fanning its TODOs out to the harness's own subagents, or to Orca workers when the user asks for an external coding agent. Use when the user runs /implement or /cook hands it a plan.
 ---
 
 # Implement
@@ -11,7 +11,7 @@ Blocked before launch (missing plan, MCP server not connected): stop; return the
 
 1. Use the plan path passed in. Do not pick a plan yourself. No path, or missing file: recommend `/implement <plan-path>`.
 2. Group the TODOs. A TODO others depend on runs first; independent groups run in parallel. One group: work in the worktree under the plan's Context. Several: give each group its own worktree (Claude Code: `isolation: "worktree"`), then merge them into the plan's worktree yourself.
-3. Start one subagent per group with the harness's own subagents. Model: the `implement` entry of `~/.cursor/rules/kitchen-models.mdc`; missing, inherit yours. Orca workers only when the user asks for Cursor, Codex, or another agent: follow [orca.md](orca.md). Point the brief at the plan; never restate it:
+3. Start one subagent per group with the harness's own subagents. Model: the `implement` entry of `~/.cursor/rules/kitchen-models.mdc`; missing, inherit yours. Orca workers only when the user asks for an external coding agent: follow [orca.md](orca.md). Point the brief at the plan; never restate it:
 
    ```text
    Read <plan-path> in full. Do TODOs <numbers>; tick each when its Verify passes. Constraints: the plan's key decisions; edit only files those TODOs name. Commit per TODO with /commit-cc.
