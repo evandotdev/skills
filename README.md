@@ -109,6 +109,13 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | [`/backlink-bro`](skills/backlink-bro/SKILL.md) | Pick the top 100 backlink submission sites for a product, sorted by DR. |
 | [`/submit-webmasters`](skills/submit-webmasters/SKILL.md) | Register a deployed site with search engines, submit sitemaps and verify indexing status. |
 
+### GEO
+
+| Skill | For |
+| --- | --- |
+| [`/agentic-metrics`](skills/agentic-metrics/SKILL.md) | Audit a site's readiness for AI agents with is-agentic, ax audit and Lighthouse. |
+| [`/growth-infrastructure`](skills/growth-infrastructure/SKILL.md) | Add PostHog events, MCP analytics, a feedback prompt and search console registration to a product. |
+
 ### GTM
 
 | Skill | For |
@@ -121,9 +128,7 @@ New skills land here until they have evals (`/create-skill-eval`), then move to 
 
 | Skill | For |
 | --- | --- |
-| [`/agentic-metrics`](skills/agentic-metrics/SKILL.md) | Audit a site's readiness for AI agents with is-agentic, ax audit and Lighthouse. |
 | [`/no-memories`](skills/no-memories/SKILL.md) | Check harness memories, flag memory-sourced facts, move them into repo files. |
-| [`/growth-infrastructure`](skills/growth-infrastructure/SKILL.md) | Add PostHog events, MCP analytics, a feedback prompt and search console registration to a product. |
 | [`/create-mcp-server`](skills/create-mcp-server/SKILL.md) | Create a remote MCP server at `/mcp`. |
 | [`/audit-mcp-server`](skills/audit-mcp-server/SKILL.md) | Review MCP compliance, permissions and production readiness without edits. |
 | [`/refine-mcp-server`](skills/refine-mcp-server/SKILL.md) | Improve tool selection, arguments, results and error recovery. |

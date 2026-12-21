@@ -57,6 +57,14 @@
       ]
     },
     {
+      "name": "GEO",
+      "source": "./",
+      "skills": [
+        "./skills/agentic-metrics",
+        "./skills/growth-infrastructure"
+      ]
+    },
+    {
       "name": "GTM",
       "source": "./",
       "skills": [
@@ -67,9 +75,7 @@
       "name": "WIP",
       "source": "./",
       "skills": [
-        "./skills/agentic-metrics",
         "./skills/no-memories",
-        "./skills/growth-infrastructure",
         "./skills/create-mcp-server",
         "./skills/audit-mcp-server",
         "./skills/refine-mcp-server",
