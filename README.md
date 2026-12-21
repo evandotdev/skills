@@ -51,7 +51,6 @@ Installs are copies, so rerun `pnpx skills add -g .` after edits. Eval cases liv
 | Build or polish UI toward a reference | `/designer` |
 | Add or fix animations across a site | `/cook` refine-animations |
 | Rewrite cards, pages, or emails against their sources | `/cook` refine-copy |
-| Capture what a session taught | `/retro` |
 | Continue another session's work | `/resume-from-handoff` |
 
 ## Skills
@@ -87,7 +86,6 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | [`/ubiquitous-language`](skills/ubiquitous-language/SKILL.md)                           | Keep domain terms consistent by documenting them in `CONTEXT.md`.                               |
 | [`/designer`](skills/designer/SKILL.md) | Build UI in a loop toward a reference, with `/ask-emil` picking each step and UI checks after. |
 | [`/learn-copy`](skills/learn-copy/SKILL.md) | Retro a session that wrote user-facing text; propose voice guide, brief, and banned-phrase fixes, and record decisions and terms in ADRs and CONTEXT.md. |
-| [`/retro`](skills/retro/SKILL.md) | Retro a session with `/learn-harness`, `/learn-copy`, and `/learn-taste`; pick fixes from one merged list. |
 | [`/delusional`](skills/delusional/SKILL.md) | Chase absurd goals: 100x faster, half the code deleted, every fixed bug a property test, every implicit invariant proven or refuted. |
 | [`/judge`](skills/judge/SKILL.md) | Route a plan or change to every matching judge, or deterministic checks for acceptance criteria, and ask the user about hard cases. |
 | [`/judge-design`](skills/judge-design/SKILL.md) | Critique a screen or component and settle its look with `/ask-emil` and `/prototype`. |
