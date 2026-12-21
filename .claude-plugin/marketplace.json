@@ -34,7 +34,8 @@
         "./skills/judge",
         "./skills/judge-design",
         "./skills/verify-change",
-        "./skills/create-chore-cleanup"
+        "./skills/create-chore-cleanup",
+        "./skills/dont-use-memories-they-get-stale"
       ]
     },
     {
@@ -75,7 +76,6 @@
       "name": "WIP",
       "source": "./",
       "skills": [
-        "./skills/no-memories",
         "./skills/create-mcp-server",
         "./skills/audit-mcp-server",
         "./skills/refine-mcp-server",

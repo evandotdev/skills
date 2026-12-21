@@ -91,6 +91,7 @@ Grouped by plugin in `.claude-plugin/marketplace.json`.
 | [`/judge-design`](skills/judge-design/SKILL.md) | Critique a screen or component and settle its look with `/ask-emil` and `/prototype`. |
 | [`/verify-change`](skills/verify-change/SKILL.md) | Verify a change with repo checks, `/judge`, and a runtime pass (`/verify` when the harness has it). |
 | [`/create-chore-cleanup`](skills/create-chore-cleanup/SKILL.md) | Generate a system- or project-level `chore-cleanup` skill that lists disposable files on disk and deletes the ones you approve. |
+| [`/dont-use-memories-they-get-stale`](skills/dont-use-memories-they-get-stale/SKILL.md) | Check harness memories, flag memory-sourced facts, move them into repo files. |
 
 ### Ops
 
@@ -128,7 +129,6 @@ New skills land here until they have evals (`/create-skill-eval`), then move to 
 
 | Skill | For |
 | --- | --- |
-| [`/no-memories`](skills/no-memories/SKILL.md) | Check harness memories, flag memory-sourced facts, move them into repo files. |
 | [`/create-mcp-server`](skills/create-mcp-server/SKILL.md) | Create a remote MCP server at `/mcp`. |
 | [`/audit-mcp-server`](skills/audit-mcp-server/SKILL.md) | Review MCP compliance, permissions and production readiness without edits. |
 | [`/refine-mcp-server`](skills/refine-mcp-server/SKILL.md) | Improve tool selection, arguments, results and error recovery. |
