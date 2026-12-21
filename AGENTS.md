@@ -18,9 +18,10 @@ Add as needed if scope doesn't match below
 
 # SKILL GUIDELINES
 
-`scripts/check-skills.sh` (pre-commit) enforces layout: plugin membership, README links, frontmatter names, `~` home paths, eval location, recipe headings, no tracked `.mdc`.
+`scripts/check-skills.sh` (pre-commit) enforces layout: plugin membership, README links, frontmatter names, Codex display names and invocation policies (Go 1.26+ with go.yaml.in/yaml/v4), `~` home paths, eval location, recipe headings, no tracked `.mdc`.
 
 - Skill must exist only in `skills/`
+- The plugin installer copies each skill folder in full. Keep only runtime files under `skills/`. Keep repository maintenance tools, tests, fixtures, and development notes outside `skills/` and out of plugin manifests. Put checks in `scripts/`, Go tests in `scripts/check-skills/tests/`, and skill evals in `evals/<skill>/`. See [ADR 0002](docs/adr/0002-runtime-only-skill-folders.md).
 - Skills ship without this repo's `CONTEXT.md`, `docs/`, and README. Define each term a skill uses inside that skill; `CONTEXT.md` is only the authoring reference. A target project's own `CONTEXT.md` and `docs/adr/` are fine to read.
 - Keep `skills/` flat; groups (Engineering, Ops, Marketing/SEO, GTM, WIP) exist only as plugins in `.claude-plugin/marketplace.json`.
 - Slash command is `/<name>` in Cursor and Claude Code.
