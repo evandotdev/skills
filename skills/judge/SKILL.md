@@ -5,11 +5,11 @@ description: Judges a plan or a change. Routes it to every matching judge skill,
 
 # Judge
 
-The caller passes a plan (before code) or a change (after code), plus the request, the ADR in `docs/adr/` if one covers it, and any evidence.
+The caller passes a plan  or a change, plus the request, the ADR in `docs/adr/` if one covers it, and any evidence.
 
 ## 1. Route
 
-A judge is a skill named `judge-*` that grades one kind of work. List judges: project skills named `judge-*`, installed `judge-*` skills, and `judge-*` skills in this library. Match each to the kind of work the plan or change touches, such as `/judge-design` for UI. Run every judge that matches, not only the first.
+A judge is a skill named `judge-*` that grades one kind of work. List judges: project skills named `judge-*`, installed `judge-*` skills, and `judge-*` skills in this library. Match each to the kind of work the plan or change touches, such as `/judge-design` for UI. Fan out and run every judge that matches, not only the first.
 
 ## 2. Acceptance criteria
 
@@ -18,7 +18,7 @@ Write criteria for any part of the work no judge covers. Write them from the req
 Do not save criteria to a file. Propose a deterministic check for each, in this order:
 
 - a test, type, or lint rule the repo's existing tools run, such as a unit test, a `tsc` type, an `eslint` or `biome` rule, or a script in CI
-- a feature in the project's verification skill when only a run of the app can prove it: run `/create-verification-skill`, or `/maintain-verification-skill` when the skill exists
+- a feature in the project's verification skill when only a run of the app can prove it: run `/create-verification-skill` or `/maintain-verification-skill` when the generated verification skill exists
 
 For a change, grade each criterion against the evidence: pass, fail, or unclear, with the evidence quoted.
 
@@ -41,8 +41,8 @@ No cases: skip to step 4 and ask nothing.
 
 Rigor is how much of the judgment goes to the user. Decide it yourself from the task, never from the caller or the user's wording:
 
-- high: the work has a one-way door, such as deletes, public posts, global config, finances, production, database, or security.
-- low: the work is a reversible local edit
+- high rigor: the work has a one-way door, such as deletes, public posts, global config, finances, production, database, or security.
+- low rigor: the work is a reversible local edit
 - normal: anything else, such as a reversible change to shared code
 
 State the rigor and why in the reply. Ask with the question tool, recommended answer first, in one batch:
