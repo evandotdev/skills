@@ -19,20 +19,22 @@ elif [ "$five_pct" -ge 40 ]; then five_color=$'\e[1;38;5;208m'
 else five_color=$'\e[1;32m'; fi
 
 out="$slug"
-[ -n "$effort" ] && out="$out ($effort)"
+[ -n "$effort" ] && out="$out-$effort"
 out="$white$out$reset"
-out="$out | ctx: $(printf '%.0f' "${ctx:-0}")%"
+out="$out | ctx:$(printf '%.0f' "${ctx:-0}")%"
 # Time left until a resets_at epoch, as its two largest units.
 left() {
   [ -z "$1" ] && return
   local s=$(( ${1%.*} - $(date +%s) )); [ "$s" -lt 0 ] && s=0
   local d=$((s / 86400)) h=$((s % 86400 / 3600)) m=$((s % 3600 / 60))
-  if [ "$d" -gt 0 ]; then echo " (in ${d}d${h}h)"
-  elif [ "$h" -gt 0 ]; then echo " (in ${h}h${m}m)"
-  else echo " (in ${m}m)"; fi
+  if [ "$d" -gt 0 ]; then echo "${d}d${h}h"
+  elif [ "$h" -gt 0 ]; then echo "${h}h${m}m"
+  else echo "${m}m"; fi
 }
-out="$out | ${five_color}5h: $five_pct%$(left "$(j '.rate_limits.five_hour.resets_at')")$reset"
-out="$out | 7d: $(printf '%.0f' "${week:-0}")%$(left "$(j '.rate_limits.seven_day.resets_at')")"
+five_left=$(left "$(j '.rate_limits.five_hour.resets_at')")
+week_left=$(left "$(j '.rate_limits.seven_day.resets_at')")
+resets="$five_left${five_left:+${week_left:+/}}$week_left"
+usage="${five_color}5h:$five_pct%$reset 7d:$(printf '%.0f' "${week:-0}")%${resets:+ (in $resets)}"
 
 # refreshInterval reruns this often; `claude mcp list` takes seconds, so cache it 60s and refresh in the
 # background, showing the stale value meanwhile. mkdir is the lock; mv swaps in a complete file.
@@ -40,9 +42,8 @@ mcp_cache="${TMPDIR:-/tmp}/statusline-mcp"
 if [ -z "$(find "$mcp_cache" -mmin -1 2>/dev/null)" ] && mkdir "$mcp_cache.lock" 2>/dev/null; then
   (
     claude mcp list 2>/dev/null | awk -F' - ' '/ - / && $NF !~ /Disabled/{
-      n=$1; sub(/: .*/, "", n); sub(/^claude\.ai /, "", n)
-      if ($NF ~ /Connected/) ok++; else bad = bad (bad ? ", " : "") tolower(n)
-    } END { if (ok + 0) printf "✔ %d mcps", ok; if (bad) printf " ⚠ %s", bad }' >"$mcp_cache.$$" &&
+      if ($NF ~ /Connected/) ok++; else bad++
+    } END { if (ok + bad) printf "✔%dmcps err:%d", ok, bad }' >"$mcp_cache.$$" &&
       mv "$mcp_cache.$$" "$mcp_cache"
     rmdir "$mcp_cache.lock"
   ) </dev/null >/dev/null 2>&1 &
@@ -57,11 +58,11 @@ size=$(j '.context_window.context_window_size')
 exact=$([ -f "$transcript" ] && grep -oE '\| MCP (tools|server instructions) \| [^|]* \| [0-9.]+% \|' "$transcript" |
   tail -2 | awk -F'|' '{gsub(/[ %]/, "", $4); s += $4} END { if (NR) printf "%.0f", s }')
 if [ -n "$mcp" ] && [ -n "$exact" ]; then
-  mcp="${mcp/ mcps/ mcps ($exact% ctx)}"
+  mcp="${mcp/mcps/mcps (ctx:$exact%)}"
 elif [ -n "$mcp" ] && [ -f "$transcript" ] && [ -n "$size" ]; then
   chars=$( { grep '"mcp_instructions_delta"' "$transcript" | tail -1 | jq -r '.attachment.addedBlocks[]?'
     grep '"deferred_tools_delta"' "$transcript" | tail -1 | jq -r '.attachment.addedNames[]? | select(startswith("mcp__"))'; } 2>/dev/null | wc -c)
-  mcp="${mcp/ mcps/ mcps ($(( (chars / 4 * 100 + size / 2) / size ))% ctx)}"
+  mcp="${mcp/mcps/mcps (ctx:$(( (chars / 4 * 100 + size / 2) / size ))%)}"
 fi
 [ -n "$mcp" ] && out="$out | $mcp"
 
@@ -78,13 +79,15 @@ if git -C "$dir" --no-optional-locks rev-parse --git-dir >/dev/null 2>&1; then
   line2="$line2 +$ahead -$behind"
   gd=$(git -C "$dir" rev-parse --absolute-git-dir 2>/dev/null)
   gc=$(git -C "$dir" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)
+  branch=$(git -C "$dir" --no-optional-locks branch --show-current 2>/dev/null)
   if [ -n "$gd" ] && [ "$gd" != "$gc" ]; then
     pre="${path%%/.worktrees/*}"
     short="$(sed -E 's#/(\.?[^/]{1,3})[^/]*#/\1#g' <<<"$pre")${path#"$pre"}"
     line2="${line2/#"$path"/$short}"
-    branch=$(git -C "$dir" --no-optional-locks branch --show-current 2>/dev/null)
-    line2="$white${branch:-$(basename "$gd")}$reset | $line2"
+    branch=${branch:-$(basename "$gd")}
   fi
+  branch=${branch:-$(git -C "$dir" --no-optional-locks rev-parse --short HEAD 2>/dev/null)}
+  [ -n "$branch" ] && line2="$white$branch$reset $line2"
 fi
 line3="fast: $fast"
 email=$(jq -r '.oauthAccount.emailAddress // empty' "${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json" 2>/dev/null)
@@ -106,4 +109,4 @@ if [ -n "$transcript" ] && [ -d "$subdir" ]; then
 ⎇ $agents"
 fi
 
-printf '%s\n%s' "$out" "$line2"
+printf '%s\n%s\n%s' "$out" "$usage" "$line2"
