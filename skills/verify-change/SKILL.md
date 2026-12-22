@@ -24,7 +24,7 @@ No configured checks: say so and continue. Never install a linter to fill the ga
 
 ## 3. Judge
 
-Run `/judge` on the change with the static check results as evidence. Grade its criteria again with the runtime evidence in step 4, and run any proposed check the repo now has.
+Run `/judge` on the change with the static check results as evidence. When a `/make-plan` plan file covers the change, pass its path as the request, so `/judge` grades against the plan's decided cases and checks and does not ask them again. Grade its criteria again with the runtime evidence in step 4, and run any proposed check the repo now has.
 
 ## 4. Runtime
 
