@@ -1,0 +1,4 @@
+interface:
+  display_name: "setup-eval-env"
+  short_description: "Propose and verify isolation for agent evaluations"
+  default_prompt: "Use $setup-eval-env to inspect this project's eval boundaries, propose choices and ask for approval before making changes."

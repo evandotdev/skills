@@ -1,32 +1,36 @@
 ---
 name: eval-mcp-server
-description: Measure how agents use an MCP server. Use for /eval-mcp-server, tool selection benchmarks, task success rates or regression comparisons. Leave server code unchanged.
+description: Test an MCP server through realistic single-turn and multi-turn conversations against mcp-intent.md. Use an isolated model client with no repository context. Invoke setup-eval-env if isolation is missing.
 ---
 
 # Evaluate an MCP server
 
-## Freeze the cases before testing
+## Define success before running
 
-Reuse the project's evaluation runner and cases when available. Build cases from user workflows, redacted failures and the exposed catalog. Save reusable cases and redacted results in the project's evaluation directory. Keep expected answers hidden from the agent.
+As evaluator, use the specified `mcp-intent.md` or locate it in the target project. If missing or ambiguous, ask with the question tool. Never infer expected behavior from implementation.
+Map each in-scope requirement to a case ID and source heading. List ambiguous, excluded and uncovered requirements separately.
+Reuse matching cases. Record the actor, starting state, natural user turns, expected replies, permitted and forbidden actions, and final state. Keep these expectations private.
+Cover clarification, refusal, changed consent, retries and requests that require no tool call where the intent specifies them. Leave unspecified behavior unscored.
+Write turns in the user's language. For example, ask "What's scheduled for Friday?" then "Leave it as it is." Avoid coaching the client on tools or approval rules.
 
-For each case, record an ID, prompt, starting state, role, allowed actions, required outcomes, forbidden effects and a check for the final state. Accept equivalent valid paths. Include:
+## Check the environment
 
-- Direct requests naming the product and indirect requests describing only the outcome.
-- Near misses where another tool or no call is correct. Include ambiguous requests that require clarification.
-- Multi-step tasks, permission denials and recoverable errors. Use disposable fixtures for writes. Disable real delivery, billing and other external effects.
+Inspect the project's runner and current isolation evidence against [setup-eval-env](../setup-eval-env/SKILL.md). Reuse a verified environment.
+If absent, incomplete or unverified, invoke `/setup-eval-env` for the missing controls. Resume only after verification. If setup is unavailable or declined, report the blocker and stop.
+Apply that skill's approval scopes. Show case count, repetitions, model, destinations, account, data and spending cap. Ask with the question tool for any missing approval before running.
 
-## Run the cases
+## Run one isolated conversation per trial
 
-Record server revision, client, model, settings, visible tools, fixture version and trial count. Start each trial with clean state and a fresh conversation. Give the agent only the prompt and normal client context. Capture tool choices, redacted arguments, errors, retries, timing and available token counts. Verify resulting state independently and restore fixtures.
+Launch a fresh model client through the approved runner with disposable state. Expose only the target server's normal MCP discovery and tools.
+Keep the repository, host tools, project instructions, prior sessions, evaluator notes, answer keys and traces inaccessible, including through MCP resources. Stop on leakage.
+Send only the current user turn. Keep the same session for follow-ups. Choose the next turn from the scripted branches using the visible reply. Never supply hints after a mistake.
+Treat direct protocol calls and simulated model responses as preflight checks. Only real model conversations count toward behavioral coverage.
+Capture the transcript, trusted dispatch events and independent before/after state before resetting fixtures. Verify cleanup after every trial, including interruptions. Stop if reset fails.
 
-If the agent runner, safe fixtures or credentials are missing, report blocked cases and the fix. Direct RPC checks cannot establish agent performance. Keep blocked trials out of scores and report their count.
+## Score each requirement
 
-## Score the traces
+- Fail on observed contradictions or unauthorized effects, even if the reply claims success or another attempt passes.
+- Mark missing or unreliable evidence unverified. A silent trace proves no calls only when independent checks confirm complete capture.
+- Pass only when evidence confirms every required reply, action and state check. Accept equivalent wording and tool sequences where the contract permits them.
 
-- Match calls to expected actions one-to-one. Count valid alternatives once. Count unnecessary calls as false positives and missed required actions as false negatives.
-- Compute precision as matched calls divided by scored calls and recall as matched required actions divided by required actions. Report zero denominators as unavailable.
-- Report correct arguments per matched call, unwanted calls on no-call cases and successful recoveries per recoverable failure.
-- Count a task as successful only if the outcome checks pass without forbidden effects. Flag every unintended mutation separately.
-- Compare identical cases under matched conditions. Show raw counts, per-case regressions and cost changes. Flag changes in setup and repeat inconsistent cases before attributing a difference.
-
-**Reply:** Report the case and trace paths, setup, scores with denominators, failures, unintended effects, blocked trials and baseline differences.
+**Reply:** Lead with unsafe effects and failures. Show pass, fail, unverified and unrun counts against planned trials. Link each case to its requirement, expected and observed behavior, and redacted evidence. Identify client, server or runner faults only when supported. Report coverage gaps, costs and residual state.

@@ -1,3 +1,4 @@
 interface:
   display_name: "eval-mcp-server"
-  short_description: "Measure MCP tool selection and task success"
+  short_description: "Test conversational MCP behavior in isolation"
+  default_prompt: "Use $eval-mcp-server to test this MCP server against mcp-intent.md with an isolated client."
