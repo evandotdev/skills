@@ -4,7 +4,7 @@
 2. **Foundations.** Refactor or delete code so the feature fits as if the design was there from the start. Keep backwards compatibility only if the user asks.  `/principle-write-less-code`, `/principle-minimize-reader-load`
 3. **Implement.** `/implement` with the plan file: one subagent per independent TODO group, dependencies first. Name the principle skills each subagent reads. Each subagent follows local patterns and checks inputs only at system boundaries. `/principle-write-less-code`, `/principle-single-source-of-truth`, `/principle-guard-context-window`
 4. **Test.** Test behavior as callers see it: unit tests, plus integration tests where code crosses a boundary.
-5. **Verify against the real thing.** Run the feature and read the actual output. If the project has a verification skill, use it. UX/UI: use `/browser`. CLI or API: run it and read the response. Type checks, lint, and tests alone are not proof. On failure, fix and repeat steps 4-5. Continue only when both pass.
+5. **Verify against the real thing.** `/verify-change`, with the plan file. UX/UI: use `/browser`. Type checks, lint, and tests alone are not proof. On failure, fix and repeat steps 4-5. Continue only when both pass.
 6. **Clean up.** Delete dead code, debug output, and comments that only explain what the code does. `/principle-write-less-code`, `/principle-single-source-of-truth`, `/principle-minimize-reader-load`
 7. **Commit.** Small, ordered commits. Each leaves the codebase working. `/commit-cc`
 8. **Open a PR.** State what changed, why, how you verified it, and open decisions.
