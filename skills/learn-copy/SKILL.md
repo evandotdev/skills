@@ -8,7 +8,7 @@ Find where copy went wrong in one session and propose fixes so the next draft la
 # Pick the session
 
 - Default: the current session, while its struggles are still in context.
-- If the user names a past session, or this one is too long to recall well, read its log. Resolve the log directory per [/handoff](../handoff/SKILL.md); [/manage-sessions](../manage-sessions/SKILL.md) lists candidates.
+- If the user names a past session, or this one is too long to recall well, read its log. Resolve the log directory per [/handoff](../handoff/SKILL.md).
 
 # Find struggles and decisions
 

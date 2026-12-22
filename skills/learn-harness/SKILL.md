@@ -7,7 +7,7 @@ Find where the agent struggled in one session and propose environment fixes so t
 # Pick the session
 
 - Default: the current session, while its struggles are still in context.
-- If the user names a past session, or this one is too long to recall well, read its log. Resolve the log directory per [/handoff](../handoff/SKILL.md); [/manage-sessions](../manage-sessions/SKILL.md) lists candidates.
+- If the user names a past session, or this one is too long to recall well, read its log. Resolve the log directory per [/handoff](../handoff/SKILL.md).
 
 # Find struggles
 

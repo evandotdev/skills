@@ -43,8 +43,7 @@
       "source": "./",
       "skills": [
         "./skills/browser",
-        "./skills/setup-kitchen",
-        "./skills/manage-sessions"
+        "./skills/setup-kitchen"
       ]
     },
     {
