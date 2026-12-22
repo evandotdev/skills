@@ -35,6 +35,7 @@ Add as needed if scope doesn't match below
 - Keep `skills/` flat; groups (Engineering, Ops, SEO, GEO, GTM, WIP) exist only as plugins in `.claude-plugin/marketplace.json`.
 - Use "coding agent" for generic references. Name a product only when its specific behavior, commands, or configuration matter.
 - Slash command is `/<name>` in Cursor and Claude Code.
+- Frontmatter `description` is read by every coding agent. Name skills in plain words ("the cook skill", "invokes the cook skill"), never `/<name>` or `$<name>`; `check-skills` rejects both.
 - Whenever `SKILL.md` includes `disable-model-invocation`, set `policy.allow_implicit_invocation` explicitly in the skill’s `agents/openai.yaml` to the opposite boolean (true for false, false for true). If the Claude Code flag is removed, remove the Codex restriction too.
 - In every `agents/openai.yaml`, set `interface.display_name` to the exact `name` from `SKILL.md`, preserving case and hyphens (e.g. `create-verification-skill`).
 - Subagent model changes (recipe, skill, or role entries) go in the defaults table in `skills/setup-kitchen/kitchen-models.md`, the source of `~/.cursor/rules/kitchen-models.mdc`.

@@ -3,8 +3,13 @@ package validate
 import (
 	"bytes"
 	"fmt"
+	"regexp"
+	"strings"
+
 	"go.yaml.in/yaml/v4"
 )
+
+var agentSpecificInvocation = regexp.MustCompile("(^|[\\s(\"'`])[/$][a-z][a-z0-9-]*")
 
 func parse(data []byte) (map[string]any, error) {
 	var fields map[string]any
@@ -26,6 +31,10 @@ func Skill(name string, body, config []byte) error {
 	}
 	if skill["name"] != name {
 		return fmt.Errorf("SKILL.md: name must equal %q", name)
+	}
+	description, _ := skill["description"].(string)
+	if invocation := strings.TrimLeft(agentSpecificInvocation.FindString(description), " \t\n(\"'`"); invocation != "" {
+		return fmt.Errorf("SKILL.md: description uses %q, one agent's invocation syntax; name the skill in plain words, e.g. \"the %s skill\"", invocation, invocation[1:])
 	}
 	flag, explicit := skill["disable-model-invocation"]
 	disabled, boolean := flag.(bool)
