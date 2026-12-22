@@ -1,0 +1,4 @@
+interface:
+  display_name: "self-improve"
+  short_description: "Find skills and principles that would improve existing skills"
+  default_prompt: "Use $self-improve to propose which skills and principles to apply to this library's existing skills, ranked by expected improvement."

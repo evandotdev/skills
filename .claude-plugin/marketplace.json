@@ -77,7 +77,8 @@
       "skills": [
         "./skills/create-mcp-server",
         "./skills/eval-mcp-server",
-        "./skills/setup-eval-env"
+        "./skills/setup-eval-env",
+        "./skills/self-improve"
       ]
     }
   ]
