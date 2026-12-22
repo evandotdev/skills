@@ -77,8 +77,6 @@
       "source": "./",
       "skills": [
         "./skills/create-mcp-server",
-        "./skills/audit-mcp-server",
-        "./skills/refine-mcp-server",
         "./skills/eval-mcp-server"
       ]
     }

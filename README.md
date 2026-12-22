@@ -130,8 +130,6 @@ New skills land here until they have evals (`/create-skill-eval`), then move to 
 | Skill | For |
 | --- | --- |
 | [`/create-mcp-server`](skills/create-mcp-server/SKILL.md) | Create a remote MCP server at `/mcp`. |
-| [`/audit-mcp-server`](skills/audit-mcp-server/SKILL.md) | Review MCP compliance, permissions and production readiness without edits. |
-| [`/refine-mcp-server`](skills/refine-mcp-server/SKILL.md) | Improve tool selection, arguments, results and error recovery. |
 | [`/eval-mcp-server`](skills/eval-mcp-server/SKILL.md) | Measure agent task success and compare MCP regressions. |
 
 #### Growth recipe
