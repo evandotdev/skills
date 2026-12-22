@@ -1,6 +1,6 @@
 ---
 name: create-skill-eval
-description: Writes eval cases for an existing skill into evals/<name>/<case>/ at the repo root, in the `claude plugin eval` layout (prompt.md, case.yaml, graders/). Use when the user runs /create-skill-eval, asks to add, write, or expand evals or test cases for a skill, or wants a skill's behavior pinned down with graders.
+description: Writes eval cases for an existing skill into evals/<name>/<case>/ at the repo root, in the `claude plugin eval` layout (prompt.md, case.yaml, graders/). Use when the user invokes the create-skill-eval skill, asks to add, write, or expand evals or test cases for a skill, or wants a skill's behavior pinned down with graders.
 ---
 
 # Create Skill Eval

@@ -1,6 +1,6 @@
 ---
 name: make-plan
-description: Writes an implementation plan to a file before any code changes, from a scope the caller passes. The plan states reasoning steps, key decisions, data shapes, and essential TODOs such as cross-service refactors, log checks, and MCP connection checks. Use when the user runs /make-plan, a recipe calls it, or the user asks for a plan before building, fixing, or refactoring.
+description: Writes an implementation plan to a file before any code changes, from a scope the caller passes. The plan states reasoning steps, key decisions, data shapes, and essential TODOs such as cross-service refactors, log checks, and MCP connection checks. Use when the user invokes the make-plan skill, a recipe calls it, or the user asks for a plan before building, fixing, or refactoring.
 ---
 
 Take the scope from the caller, investigate, then write the plan.

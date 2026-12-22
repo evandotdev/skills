@@ -1,6 +1,6 @@
 ---
 name: designer
-description: Builds UI in a loop against the codebase or a reference site, with /ask-emil picking each next skill and /break-ui, /find-animation-opportunities, and /mobile-native checking the result. Use when the user runs /designer, wants a designer subagent, starts a design system, or asks to iteratively build or polish UI toward a reference, even without naming the skill.
+description: Builds UI in a loop against the codebase or a reference site, with the ask-emil skill picking each next skill and the break-ui, find-animation-opportunities, and mobile-native skills checking the result. Use when the user invokes the designer skill, wants a designer subagent, starts a design system, or asks to iteratively build or polish UI toward a reference, even without naming the skill.
 ---
 # Designer
 

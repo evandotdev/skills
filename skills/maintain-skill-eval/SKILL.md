@@ -1,6 +1,6 @@
 ---
 name: maintain-skill-eval
-description: Audits a skill's eval cases in evals/<name>/ against its current SKILL.md and references, flagging drifted, irrelevant, and contradicting cases and graders, then fixes the approved ones. Use when the user runs /maintain-skill-eval, after a skill's instructions change, or asks whether a skill's evals are stale, still valid, or out of date.
+description: Audits a skill's eval cases in evals/<name>/ against its current SKILL.md and references, flagging drifted, irrelevant, and contradicting cases and graders, then fixes the approved ones. Use when the user invokes the maintain-skill-eval skill, after a skill's instructions change, or asks whether a skill's evals are stale, still valid, or out of date.
 ---
 
 # Maintain Skill Eval

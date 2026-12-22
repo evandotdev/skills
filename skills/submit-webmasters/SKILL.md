@@ -1,6 +1,6 @@
 ---
 name: submit-webmasters
-description: Register a deployed site with Google, Bing and Brave, submit sitemaps and URLs, and verify indexing status. Use when the user runs /submit-webmasters or asks to submit a site to search engines or check its indexing.
+description: Register a deployed site with Google, Bing and Brave, submit sitemaps and URLs, and verify indexing status. Use when the user invokes the submit-webmasters skill or asks to submit a site to search engines or check its indexing.
 ---
 # Submit to search engines
 

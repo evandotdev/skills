@@ -1,6 +1,6 @@
 ---
 name: verify-change
-description: Verifies a change in any repo. Runs the repo's static checks, grades it with /judge, then drives the running app. Use when the user runs /verify-change, asks to verify, prove, or check that a change works, or before calling a feature, bugfix, or perf change done.
+description: Verifies a change in any repo. Runs the repo's static checks, grades it with the judge skill, then drives the running app. Use when the user invokes the verify-change skill, asks to verify, prove, or check that a change works, or before calling a feature, bugfix, or perf change done.
 ---
 
 # Verify change

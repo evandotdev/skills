@@ -1,6 +1,6 @@
 ---
 name: agentic-metrics
-description: Audit a website's readiness for AI agents with is-agentic, ax audit and Lighthouse. Use for /agentic-metrics or an agent readiness report for a URL or domain.
+description: Audit a website's readiness for AI agents with is-agentic, ax audit and Lighthouse. Use when the user invokes the agentic-metrics skill or asks for an agent readiness report for a URL or domain.
 ---
 
 # Agentic metrics

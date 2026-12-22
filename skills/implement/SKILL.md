@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implements an approved plan file from /make-plan by fanning its TODOs out to the harness's own subagents, or to Orca workers when the user asks for an external coding agent. Use when the user runs /implement or /cook hands it a plan.
+description: Implements an approved plan file from the make-plan skill by fanning its TODOs out to the harness's own subagents, or to Orca workers when the user asks for an external coding agent. Use when the user invokes the implement skill or the cook skill hands it a plan.
 ---
 
 # Implement

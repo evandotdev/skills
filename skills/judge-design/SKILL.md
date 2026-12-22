@@ -1,6 +1,6 @@
 ---
 name: judge-design
-description: Critiques an existing screen or component and settles its look, with /ask-emil judging and /prototype picking between fair fixes. Use when the user runs /judge-design, asks to critique or judge a UI, or /judge routes a UI change here.
+description: Critiques an existing screen or component and settles its look, with the ask-emil skill judging and the prototype skill picking between fair fixes. Use when the user invokes the judge-design skill, asks to critique or judge a UI, or the judge skill routes a UI change here.
 ---
 
 # Judge design

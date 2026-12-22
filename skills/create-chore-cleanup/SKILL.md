@@ -1,6 +1,6 @@
 ---
 name: create-chore-cleanup
-description: Generates a `chore-cleanup` skill, at system or project level, that lists disposable files skills and agent tools leave on disk, with sizes, and deletes the ones the user approves. Use when the user runs /create-chore-cleanup, or asks for a cleanup skill or to clear leftover agent files.
+description: Generates a `chore-cleanup` skill, at system or project level, that lists disposable files skills and agent tools leave on disk, with sizes, and deletes the ones the user approves. Use when the user invokes the create-chore-cleanup skill, or asks for a cleanup skill or to clear leftover agent files.
 disable-model-invocation: true
 ---
 

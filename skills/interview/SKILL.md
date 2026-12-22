@@ -1,6 +1,6 @@
 ---
 name: interview
-description: Interviews the user about a feature, bugfix, or perf change to pin down what it is, who it is for, and what must work out of the box, then records the result as an ADR in docs/adr/. Use when the user runs /interview or wants to scope a change before building it.
+description: Interviews the user about a feature, bugfix, or perf change to pin down what it is, who it is for, and what must work out of the box, then records the result as an ADR in docs/adr/. Use when the user invokes the interview skill or wants to scope a change before building it.
 ---
 
 Interview the user to scope one change. Do not change code.

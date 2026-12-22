@@ -1,6 +1,6 @@
 ---
 name: how
-description: Explains how a subsystem, code path, or feature works. Use when the user asks "how does X work", wants a code walkthrough before changing something, or runs /how.
+description: Explains how a subsystem, code path, or feature works. Use when the user asks "how does X work", wants a code walkthrough before changing something, or invokes the how skill.
 ---
 
 Explore codebase to answer "how does X work?" questions. Produce architectural explanations at the level of a senior engineer onboarding onto a subsystem, enough to build a working mental model, not so much that it reads like annotated source code.

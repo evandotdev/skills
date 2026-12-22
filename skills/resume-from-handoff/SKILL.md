@@ -1,6 +1,6 @@
 ---
 name: resume-from-handoff
-description: Find a handoff document written by /handoff and continue the session from it. Use when the user runs /resume-from-handoff or asks to resume from a handoff.
+description: Find a handoff document written by the handoff skill and continue the session from it. Use when the user invokes the resume-from-handoff skill or asks to resume from a handoff.
 disable-model-invocation: true
 ---
 

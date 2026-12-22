@@ -1,6 +1,6 @@
 ---
 name: answer
-description: Extracts the open questions from the last assistant message and walks the user through answering them with an interactive question UI. Use when the user runs /answer or says to answer your questions.
+description: Extracts the open questions from the last assistant message and walks the user through answering them with an interactive question UI. Use when the user invokes the answer skill or says to answer your questions.
 ---
 
 # Answer

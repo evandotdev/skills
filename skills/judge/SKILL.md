@@ -1,6 +1,6 @@
 ---
 name: judge
-description: Judges a plan or a change. Routes it to every matching judge skill, such as /judge-design for UI, proposes deterministic checks for acceptance criteria no judge covers, and asks the user about ambiguous, hard, and edge cases. Use when the user runs /judge, when /make-plan or /verify-change calls it, or when asked to judge, grade, review against the request, or define acceptance criteria or checks.
+description: Judges a plan or a change. Routes it to every matching judge skill, such as judge-design for UI, proposes deterministic checks for acceptance criteria no judge covers, and asks the user about ambiguous, hard, and edge cases. Use when the user invokes the judge skill, when the make-plan or verify-change skill calls it, or when asked to judge, grade, review against the request, or define acceptance criteria or checks.
 ---
 
 # Judge

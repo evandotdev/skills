@@ -1,6 +1,6 @@
 ---
 name: cook
-description: Routes a task to one of the user's recipes and runs it. Use when the user runs /cook, names a recipe, or asks to run a recipe.
+description: Routes a task to one of the user's recipes and runs it. Use when the user invokes the cook skill, names a recipe, or asks to run a recipe.
 disable-model-invocation: true
 ---
 

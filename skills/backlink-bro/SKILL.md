@@ -1,6 +1,6 @@
 ---
 name: backlink-bro
-description: Finds up to 100 directories, launch platforms, and marketplaces that fit a product, with submission links ranked by Ahrefs Domain Rating (DR). Use when the user runs /backlink-bro or asks where to list or submit a product for backlinks.
+description: Finds up to 100 directories, launch platforms, and marketplaces that fit a product, with submission links ranked by Ahrefs Domain Rating (DR). Use when the user invokes the backlink-bro skill or asks where to list or submit a product for backlinks.
 ---
 
 # Backlink Bro

@@ -1,6 +1,6 @@
 ---
 name: submit-indexnow
-description: Submits added, changed, redirected, or removed URLs to IndexNow, hosts and checks the key file, then confirms receipt in Bing Webmaster Tools. Run with /submit-indexnow.
+description: Submits added, changed, redirected, or removed URLs to IndexNow, hosts and checks the key file, then confirms receipt in Bing Webmaster Tools. Use when the user invokes the submit-indexnow skill.
 ---
 
 # Submit IndexNow

@@ -1,6 +1,6 @@
 ---
 name: create-mcp-server
-description: Build a remote Model Context Protocol (MCP) server for the current app, with tools scoped to confirmed user intents. Use for /create-mcp-server or to expose app workflows through a new MCP endpoint.
+description: Build a remote Model Context Protocol (MCP) server for the current app, with tools scoped to confirmed user intents. Use when the user invokes the create-mcp-server skill or asks to expose app workflows through a new MCP endpoint.
 ---
 # Create an MCP server
 

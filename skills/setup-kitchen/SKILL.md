@@ -1,6 +1,6 @@
 ---
 name: setup-kitchen
-description: Writes ~/.cursor/rules/kitchen-models.mdc, merges Claude Code settings (env, model picker, sandbox, permissions, hooks, status line), merges Codex settings, response style and Orca question hooks, installs the Codex status line, adds the Playwright MCP server to Cursor, and installs third-party skills (open-seo, Emil Kowalski's, find-skills, socratic-tutor, Payload, Orca, Cloudflare). Use when the user runs /setup-kitchen or asks to set up the kitchen models.
+description: Writes ~/.cursor/rules/kitchen-models.mdc, merges Claude Code settings (env, model picker, sandbox, permissions, hooks, status line), merges Codex settings, response style and Orca question hooks, installs the Codex status line, adds the Playwright MCP server to Cursor, and installs third-party skills (open-seo, Emil Kowalski's, find-skills, socratic-tutor, Payload, Orca, Cloudflare). Use when the user invokes the setup-kitchen skill or asks to set up the kitchen models.
 disable-model-invocation: true
 ---
 # Setup Kitchen

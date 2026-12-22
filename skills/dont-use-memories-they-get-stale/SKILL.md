@@ -1,6 +1,6 @@
 ---
 name: dont-use-memories-they-get-stale
-description: Checks whether harness memories (Claude Code auto memory, Codex memories) are on, recommends turning them off, names facts an answer drew from them, and records each fact in an ADR, copy decision, or agent instruction with /learn-copy, /learn-harness, or /learn-taste before deleting the memory files. Use when the user runs /dont-use-memories-they-get-stale, asks whether memories are enabled, or an answer relies on something remembered from a past session.
+description: Checks whether harness memories (Claude Code auto memory, Codex memories) are on, recommends turning them off, names facts an answer drew from them, and records each fact in an ADR, copy decision, or agent instruction with the learn-copy, learn-harness, or learn-taste skill before deleting the memory files. Use when the user invokes the dont-use-memories-they-get-stale skill, asks whether memories are enabled, or an answer relies on something remembered from a past session.
 ---
 Harness memories are a second, hidden source of truth: other agents and people cannot read or review them. Keep knowledge in repo files instead, per `/principle-single-source-of-truth`.
 

@@ -1,6 +1,6 @@
 ---
 name: growth-infrastructure
-description: Adds product observability to a codebase with PostHog events, PostHog MCP analytics, a feedback prompt and search console registration, then baselines agent readiness. Use when the user runs /growth-infrastructure or asks to set up growth analytics or tracking for a product.
+description: Adds product observability to a codebase with PostHog events, PostHog MCP analytics, a feedback prompt and search console registration, then baselines agent readiness. Use when the user invokes the growth-infrastructure skill or asks to set up growth analytics or tracking for a product.
 ---
 
 # Growth Infrastructure

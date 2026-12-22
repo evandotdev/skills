@@ -1,13 +1,13 @@
 ---
 name: reddit-market-research
 description: >-
-  Browse Reddit with the user's authenticated Chrome through /browser to
+  Browse Reddit with the user's authenticated Chrome through the browser skill to
   collect market research. Identifies relevant and adjacent
   subreddits, then launches parallel subagents to extract pain points, products
   used, pros/cons, and pricing models from posts and comments. Use when the
   user asks for Reddit market research, competitor research on Reddit,
   subreddit pain-point analysis, VOC from Reddit, or invokes
-  /reddit-market-research.
+  the reddit-market-research skill.
 ---
 
 # Reddit Market Research

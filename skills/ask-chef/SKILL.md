@@ -1,6 +1,6 @@
 ---
 name: ask-chef
-description: Answers questions about the evandotdev/skills library, its skills and recipes, and how to use them, including how /cook routes a request, and lists every skill available in this session with its source. Use when the user runs /ask-chef, asks how a skill or recipe works, which recipe fits a task, which skills are installed, where a skill comes from, or which skill does X.
+description: Answers questions about the evandotdev/skills library, its skills and recipes, and how to use them, including how the cook skill routes a request, and lists every skill available in this session with its source. Use when the user invokes the ask-chef skill, asks how a skill or recipe works, which recipe fits a task, which skills are installed, where a skill comes from, or which skill does X.
 ---
 
 # Ask Chef

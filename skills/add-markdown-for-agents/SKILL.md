@@ -1,6 +1,6 @@
 ---
 name: add-markdown-for-agents
-description: "Makes a site's pages serve Markdown to AI agents from the same URL through content negotiation (`Accept: text/markdown`), with `Vary: Accept`, a `<link rel=\"alternate\" type=\"text/markdown\">` tag, a `Link` header, an `llms.txt` index, `llms-full.txt`, and `sitemap.md`, in any stack. Use when the user runs /add-markdown-for-agents, asks to make pages agent-friendly or LLM-readable, serve Markdown to agents, cut token cost for crawlers, or add llms.txt-style Markdown versions of pages."
+description: "Makes a site's pages serve Markdown to AI agents from the same URL through content negotiation (`Accept: text/markdown`), with `Vary: Accept`, a `<link rel=\"alternate\" type=\"text/markdown\">` tag, a `Link` header, an `llms.txt` index, `llms-full.txt`, and `sitemap.md`, in any stack. Use when the user invokes the add-markdown-for-agents skill, asks to make pages agent-friendly or LLM-readable, serve Markdown to agents, cut token cost for crawlers, or add llms.txt-style Markdown versions of pages."
 ---
 # Add Markdown for agents
 

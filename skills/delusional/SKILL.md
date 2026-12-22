@@ -1,6 +1,6 @@
 ---
 name: delusional
-description: Sets a delusional goal and proves it against a baseline. Use when the user runs /delusional, sets a goal, or plans a rewrite, speedup, or deletion.
+description: Sets a delusional goal and proves it against a baseline. Use when the user invokes the delusional skill, sets a goal, or plans a rewrite, speedup, or deletion.
 ---
 
 # Delusional
