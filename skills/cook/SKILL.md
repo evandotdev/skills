@@ -61,6 +61,6 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Guard Context Window**: when context fills up from large outputs, long files, repeated reads, or fan-out planning.
 - **Minimize Reader Load**: when reviewing or shaping hard-to-trace code, or adding layers or state.
 - **Single Source of Truth**: when the same choice, value, or rule appears in more than one place, or when you brief a subagent.
-- **Write Less Code**: when editing code, evaluating diff size, or tempted to add abstractions, layers, or options.
+- **Write Less Code**: before writing code, when evaluating diff size, or when tempted to add abstractions, layers, or options.
 
 **Reply:** recipe picked, what each step did, and every item the recipe's `**Reply:**` line names.
