@@ -18,7 +18,7 @@ grep -c '.' SKILL.md
 - run `/antislop` on the new or changed text and apply its rewrites.
 - if the repo has `docs/thoughts.md`, answer each of its questions for this skill and fix what they expose. Never edit that file.
 
-4. After the skill changes, ask with the question tool whether to generate and run evals. On yes, write cases with `/create-skill-eval` into `<repo root>/evals/<name>/`, never inside the skill folder. Run `./run-evals <name>` from the repo root; it moves the cases into the skill for `claude plugin eval` and back to `evals/<name>/` afterward. Report its score and report link.
+4. After the skill changes, if `<repo root>/evals/<name>/` already holds cases, run `/maintain-skill-eval` on them. Then ask with the question tool whether to generate and run evals. On yes, write cases with `/create-skill-eval` into `<repo root>/evals/<name>/`, never inside the skill folder. Run `./run-evals <name>` from the repo root; it moves the cases into the skill for `claude plugin eval` and back to `evals/<name>/` afterward. Report its score and report link.
 5. Follow any project rules for registering a new skill (README listing, installer, model defaults). New skills go in the WIP plugin; default paths come from `~/.claude/CLAUDE.md` Sources.
 Link reference tables; never copy them into another skill.
 **When in doubt, delete. Keep only text that changes a decision, link to other skills instead of repeating them, and propose a new skill when a workflow keeps coming up.**
