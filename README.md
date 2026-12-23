@@ -30,7 +30,7 @@ Run `/setup-kitchen` on each machine to install the third-party skills this repo
 
 ### Hooks installed by skills
 
-These skills write Claude Code hooks into `~/.claude/settings.json`, or a project's `settings.json` when you pick one:
+Shared hooks come from `skills/setup-kitchen/` and merge into `~/.claude/settings.json` and `~/.codex/hooks.json`. Orca manages its own agent hooks separately.
 
 | Hook | Event | Installed by | Does |
 | --- | --- | --- | --- |
