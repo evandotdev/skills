@@ -21,6 +21,12 @@
         "~/.dotfiles",
         "~/.cursor",
         "~/.config/cursor"
+      ],
+      "denyRead": [
+        "~/.config/gh",
+        "~/.claude.json",
+        "~/.claude/.credentials.json",
+        "~/.claude/backups"
       ]
     },
     "network": {
@@ -32,7 +38,6 @@
       "gh*",
       "cursor-agent*",
       "orca*",
-      "pnpx skills*",
       "git add *",
       "git commit *"
     ],
@@ -41,7 +46,6 @@
   "permissions": {
     "allow": [
       "Bash(cursor-agent -p --approve-mcps:*)",
-      "Bash(pnpx skills:*)",
       "Bash(git status:*)",
       "Bash(git log:*)",
       "Bash(git show:*)",
@@ -78,6 +82,14 @@
       "Read(*.enc*)",
       "Read(.env)",
       "Read(.envrc)",
+      "WebFetch(domain:api.github.com)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.claude.json)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/.claude/backups/**)",
+      "Bash(security find-generic-password:*)",
+      "Bash(security find-internet-password:*)",
+      "Bash(security dump-keychain:*)",
       "Bash(cat:*.env:*)",
       "Bash(rm -rf /)",
       "Bash(chmod -R 777:*)",
