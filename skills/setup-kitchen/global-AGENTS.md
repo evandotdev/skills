@@ -27,3 +27,8 @@
 # Blocked turns (Orca)
 
 - When you end a turn blocked on the user (missing credential, decision, access, failing step you can't get past) and the message doesn't end with a question, put a final line `NEEDS_INPUT: <one-line reason>`. Orca's Stop hook uses it to put the pane in "Needs You".
+
+# Pitch material
+
+- Put a named, linked source and its date next to every claim or statistic in pitch decks, proposals and research slides. Open the page to verify it before citing.
+- Use no source dated before May 2026. Cut or flag a statistic that has none.
