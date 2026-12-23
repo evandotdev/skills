@@ -18,6 +18,11 @@
 - Run `sh -n` or `bash -n` on a changed shell script before it goes live; a broken hook fails every turn.
 - Run `gh` as the first command (use `-R owner/repo` for another repo), not after `cd <path> && gh ...`; the sandbox only exempts commands that start with `gh`.
 
+# Package updates
+
+- Never install or upgrade to a package version released less than 7 days ago. npm enforces this through `min-release-age` in `~/.npmrc`.
+- Homebrew has no such setting. Upgrade with `brew-upgrade-aged`, never `brew upgrade`. It holds back every formula and cask released within the last 7 days.
+
 # Subagents
 
 - Every subagent or worker you start: begin its description with its full model slug, `<family>-<version>-<effort>` e.g. `haiku-5.5-medium: Find callers`.
