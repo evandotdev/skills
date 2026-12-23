@@ -1,6 +1,6 @@
 # Write kitchen-models.mdc
 
-Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the subagent model per recipe and per skill. It is the single model config for every harness. Each name is an entry with one value per harness: `cursor` (a Cursor model slug), `claude` (a Claude Code `<model-id>-<effort>`, for example `claude-opus-5-5-medium`), and `codex` (a Codex `<model>-<effort>`, for example `gpt-6.3-astra-medium`).
+Write `~/.cursor/rules/kitchen-models.mdc`, an always-applied rule that sets the subagent model per recipe and per skill. It is the single model config for every harness. Each name is an entry with one value per harness: `cursor` (a Cursor model slug), `claude` (a Claude Code `<model-id>-<effort>`, for example `claude-opus-5-6-medium`), and `codex` (a Codex `<model>-<effort>`, for example `gpt-6.3-astra-medium`).
 
 An entry sets the model of subagents its recipe or skill spawns; the skill runs on the session model. Skills that spawn no subagents need no entry.
 
@@ -28,17 +28,17 @@ Set defaults. Each name defaults to its values in the table below. A name not in
 
 | Name                           | Cursor                 | Claude                   | Codex                |
 | ------------------------------ | ---------------------- | ------------------------ | -------------------- |
-| authoring-or-modifying-a-skill | claude-opus-5-5-medium | claude-opus-5-5-medium   | gpt-6.3-astra-medium |
+| authoring-or-modifying-a-skill | claude-opus-5-6-medium | claude-opus-5-6-medium   | gpt-6.3-astra-medium |
 | browser                        | grok-4.7-high-fast     | claude-haiku-5-5-medium  | gpt-6.1-terra-medium |
-| bugfix                         | grok-4.7-high-fast     | claude-opus-5-5-low      | gpt-6.3-astra-low    |
-| designer                       |                        | claude-sonnet-5-5-medium | gpt-6.1-terra-medium |
-| feature                        | grok-4.7-high-fast     | claude-sonnet-5-5-medium | gpt-6.2-sol-medium   |
-| figure-it-out                  |                        | claude-opus-5-5-low      | gpt-6.3-astra-low    |
+| bugfix                         | grok-4.7-high-fast     | claude-opus-5-6-low      | gpt-6.3-astra-low    |
+| designer                       |                        | claude-sonnet-5-6-medium | gpt-6.1-terra-medium |
+| feature                        | grok-4.7-high-fast     | claude-sonnet-5-6-medium | gpt-6.2-sol-medium   |
+| figure-it-out                  |                        | claude-opus-5-6-low      | gpt-6.3-astra-low    |
 | how explorer                   | composer-2.5-fast      | claude-haiku-5-5-high    | gpt-6.2-sol-low      |
-| implement                      | grok-4.7-high-fast     | claude-sonnet-5-5-medium | gpt-6.2-sol-medium   |
-| maintain-verification-skill    | claude-opus-5-5-low    | claude-opus-5-5-low      | gpt-6.3-astra-low    |
-| perf                           | grok-4.7-high-fast     | claude-opus-5-5-medium   | gpt-6.2-sol-medium   |
-| reviewer                       | claude-opus-5-5-medium | claude-opus-5-5-medium   | gpt-6.3-astra-medium |
+| implement                      | grok-4.7-high-fast     | claude-sonnet-5-6-medium | gpt-6.2-sol-medium   |
+| maintain-verification-skill    | claude-opus-5-6-low    | claude-opus-5-6-low      | gpt-6.3-astra-low    |
+| perf                           | grok-4.7-high-fast     | claude-opus-5-6-medium   | gpt-6.2-sol-medium   |
+| reviewer                       | claude-opus-5-6-medium | claude-opus-5-6-medium   | gpt-6.3-astra-medium |
 
 ### 3. Budget, map, and confirm
 

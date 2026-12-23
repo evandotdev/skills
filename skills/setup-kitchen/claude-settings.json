@@ -169,12 +169,20 @@
     "replaceBuiltInOptions": true,
     "options": [
       {
+        "model": "claude-opus-5-6",
+        "label": "Opus 5.6"
+      },
+      {
         "model": "claude-opus-5-5",
         "label": "Opus 5.5"
       },
       {
         "model": "claude-fable-5-2",
         "label": "Fable 5.2"
+      },
+      {
+        "model": "claude-sonnet-5-6",
+        "label": "Sonnet 5.6"
       },
       {
         "model": "claude-sonnet-5-5",

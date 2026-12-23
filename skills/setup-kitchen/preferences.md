@@ -41,7 +41,7 @@ Four lines, plus a fifth while subagents run. Symlink [claude-statusline.sh](cla
 Example:
 
 ```
-opus-5-5-low | ctx:11% | ✔9mcps (ctx:3%) err:2
+opus-5-6-low | ctx:11% | ✔9mcps (ctx:3%) err:2
 5h:18% 7d:21% (in 3h40m/5d4h)
 feat/x ~/pro/acm/.worktrees/acme-web/feat-x +2 -0
 y***u@example.com | fast: off
@@ -61,7 +61,7 @@ y***u@example.com | fast: off
 Script rules:
 
 - Read status JSON from stdin with `jq`.
-- Slug: `.model.id`, `claude-opus-5-5[1m]` → `opus-5-5`. Fall back to `.model.display_name`.
+- Slug: `.model.id`, `claude-opus-5-6[1m]` → `opus-5-6`. Fall back to `.model.display_name`.
 - Effort: `.effort.level`. Fast: `on` when `.fast_mode` is `true`, else `off`.
 - Usage: `.context_window.used_percentage`, `.rate_limits.five_hour.used_percentage`, `.rate_limits.seven_day.used_percentage`, rounded to whole numbers. Show all three segments as soon as Claude Code starts. Render a missing or null field as `0%`, e.g. `ctx:0%` before any context is used.
 - Resets: `.rate_limits.five_hour.resets_at` and `.rate_limits.seven_day.resets_at`, Unix epoch seconds. Show time left from now as the two largest units, `XdYh`, `XhYm`, or `Xm`. Show only the one present when a field is missing, and omit the parentheses when both are.
