@@ -34,7 +34,7 @@ Shared hooks come from `skills/setup-kitchen/` and merge into `~/.claude/setting
 
 | Hook | Event | Installed by | Does |
 | --- | --- | --- | --- |
-| Concise replies | `SessionStart` and `UserPromptSubmit` (Codex) | `/setup-kitchen` | Adds the response style instructions from `codex-hooks.json` at session start and on every prompt. |
+| Concise replies | `SessionStart` and `UserPromptSubmit` (Claude Code and Codex) | `/setup-kitchen` | Adds the same response style instructions at session start and on every prompt. |
 | `wtc "<name>"` | `WorktreeCreate` | `/setup-kitchen` | Checks out or creates the branch and prints the worktree path. |
 | `wtr "<path>"` | `WorktreeRemove` | `/setup-kitchen` | Removes the worktree. |
 | `~/.claude/hooks/orca-question-wait.sh` | `Stop` (Claude Code, Codex) | `/setup-kitchen` (symlink) | Marks the Orca pane as waiting when the agent's last message has a `NEEDS_INPUT:` line, ends a line with `?`, or Haiku judges it needs a reply; the card shows the question. Needs `jq`, `claude` and Orca's `claude-hook.sh` or `codex-hook.sh`. |

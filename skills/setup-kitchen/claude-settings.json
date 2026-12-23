@@ -161,6 +161,28 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s\\n' '{\"hookSpecificOutput\": {\"hookEventName\": \"SessionStart\", \"additionalContext\": \"Be extremely concise; sacrifice grammar for brevity.\\n- Lead with the result. No preamble, recap, or narrating steps/plans.\\n- Simple answers: 1-3 sentences. Formatting only for real structure.\\n- No hedging; caveats only if they change the next step.\\n- Full detail when asked, for that request only.\\n- Never shorten errors, test output, security warnings, or destructive-action confirmations.\\n- Preserve code, commands, paths, API names, negations, numbers and units verbatim.\\n- Each fact once. One word when enough.\\n- Use normal prose for ambiguity and anything persisted outside chat.\"}}'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s\\n' '{\"hookSpecificOutput\": {\"hookEventName\": \"UserPromptSubmit\", \"additionalContext\": \"Be extremely concise; sacrifice grammar for brevity.\\n- Lead with the result. No preamble, recap, or narrating steps/plans.\\n- Simple answers: 1-3 sentences. Formatting only for real structure.\\n- No hedging; caveats only if they change the next step.\\n- Full detail when asked, for that request only.\\n- Never shorten errors, test output, security warnings, or destructive-action confirmations.\\n- Preserve code, commands, paths, API names, negations, numbers and units verbatim.\\n- Each fact once. One word when enough.\\n- Use normal prose for ambiguity and anything persisted outside chat.\"}}'",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   },
   "autoCompactEnabled": false,
@@ -230,5 +252,5 @@
       }
     ]
   },
-  "outputStyle": "Concise"
+  "outputStyle": "Proactive"
 }
