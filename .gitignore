@@ -3,3 +3,4 @@
 .cc-writes/
 evals/*/results/
 .DS_Store
+.worktrees/
