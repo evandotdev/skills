@@ -1,5 +1,7 @@
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
+default_permissions = "global"
+web_search = "cached"
 
 model_auto_compact_token_limit = 266560 # 98% of 272000 tokens
 model_reasoning_summary = "concise"
@@ -25,6 +27,7 @@ session_picker_view = "dense"
 collapse_turn_details = false
 
 [features]
+network_proxy = true
 memories = false
 goals = true
 tui_extensions_statusline = true
@@ -43,3 +46,36 @@ disable_on_external_context = false
 min_rollout_idle_hours = 6
 max_rollout_age_days = 14
 max_unused_days = 30
+
+[shell_environment_policy.filters]
+"*TOKEN*" = "exclude"
+"*SECRET*" = "exclude"
+"*PASSWORD*" = "exclude"
+"*API_KEY*" = "exclude"
+
+[permissions.global.filesystem]
+":root" = "read"
+":tmpdir" = "write"
+":slash_tmp" = "write"
+"~/repos" = "write"
+"~/.dotfiles" = "write"
+"~/.cursor" = "write"
+"~/.config/cursor" = "write"
+"~/.config/gh" = "deny"
+"~/.claude.json" = "deny"
+"~/.claude/.credentials.json" = "deny"
+"~/.claude/backups" = "deny"
+"~/.codex/auth.json" = "deny"
+"~/.ssh" = "deny"
+"~/.aws" = "deny"
+"~/.npmrc" = "deny"
+"/**/*.env" = "deny"
+"/**/.envrc" = "deny"
+"/**/*.enc*" = "deny"
+
+[permissions.global.network]
+enabled = true
+
+[permissions.global.network.domains]
+"*.cursor.sh" = "allow"
+"api.github.com" = "deny"
