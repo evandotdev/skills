@@ -5,7 +5,7 @@
 - Look in `~/repos/` first when you need a project.
 - Exception: dotfiles are in `~/.dotfiles` (branch `main`).
 - Shared agent skills are in `~/repos/skills`.
-- Git worktrees go in `<repo-root>/.worktrees/`, not in a separate folder under `~/repos/`.
+- From the repository root use `wtc "<branch>"` to create worktrees under `<repo-root>/.worktrees/`. After merging, verify the worktree is clean and run `wtr "<absolute-worktree-path>"`.
 
 # Writing code
 
@@ -26,6 +26,7 @@
 # Subagents
 
 - Every subagent or worker you start: begin its description with its full model slug, `<family>-<version>-<effort>` e.g. `haiku-5.5-medium: Find callers`.
+- For Codex, prefix the task message with the exact model and reasoning effort, e.g. `gpt-6.3-astra-medium: Find callers`. Set `model` and `reasoning_effort` explicitly and use `fork_turns="none"` when required for overrides.
 - Never let a subagent inherit your model. Set its model and effort explicitly every time.
 - when splitting all of the work up using subagents remember to delete the local worktrees after they're merged into the worktree for the specified feat/perf/bugfix etc.
 

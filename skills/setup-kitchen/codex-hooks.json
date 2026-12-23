@@ -32,6 +32,18 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(spawn_agent|Agent|Bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/repos/skills/skills/setup-kitchen/codex-pre-tool.py\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

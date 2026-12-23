@@ -4,7 +4,7 @@ Prose for the hooks in [claude-settings.json](claude-settings.json) and [codex-h
 
 ## Worktrees
 
-Create and remove worktrees under `<repo>/.worktrees/` with `wtc` and `wtr` helpers on `PATH`. Prompt user to provide `wtc` and `wtr` from `evandotdev/.dotfiles` when not found via `command -v wt{c,r}`. Read the `wtc` and `wtr` scripts to figure out what they do. Claude Code only: Codex has no worktree hook events.
+Create and remove worktrees under `<repo>/.worktrees/` with `wtc` and `wtr` helpers on `PATH`. Prompt user to provide `wtc` and `wtr` from `evandotdev/.dotfiles` when not found via `command -v wt{c,r}`. Read the `wtc` and `wtr` scripts to figure out what they do. Claude Code runs the helpers on worktree events. Codex follows the global instructions and runs [codex-pre-tool.py](codex-pre-tool.py) on Bash to reject direct Git worktree add/remove commands. The helpers own worktree behavior and safety checks for both clients. This checks common shell commands only. Wrappers and dynamically constructed commands can bypass it.
 
 ## Global agent instructions
 
@@ -19,6 +19,8 @@ Codex runs the same script as `orca-question-wait.sh codex` from the `Stop` hook
 Needs `jq` and Orca's `~/.orca/agent-hooks/<agent>-hook.sh`; without them the hook exits silently. The Haiku check needs `claude` on `PATH`; without it the hook prints `claude not installed` and exits 1.
 
 ## Subagent slug check
+
+Codex runs [codex-pre-tool.py](codex-pre-tool.py) directly from this checkout on `spawn_agent`. It requires an explicit model and reasoning effort and checks their exact prefix on the description or task message. Both Codex checks need Python 3.
 
 Block a Claude Code subagent whose `model` or `effort` is unset or whose description does not start with its model slug, `<family>-<version>-<effort>: ` (e.g. `haiku-5.5-medium: Find callers`). Symlink [subagent-slug-check.sh](subagent-slug-check.sh) from this repo (`~/repos/skills/skills/setup-kitchen/subagent-slug-check.sh`) to `~/.claude/hooks/subagent-slug-check.sh` with `ln -sfn` (ask before replacing a different file), and make sure it is executable. Claude Code runs it from the `PreToolUse` hook on `Agent` in claude-settings.json. Needs `jq`; without it the hook allows every call.
 
