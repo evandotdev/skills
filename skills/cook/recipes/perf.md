@@ -4,7 +4,7 @@
 2. **Implement.** Make one change at a time, so that each gain stays measurable. Behavior must not change. `/principle-write-less-code`, `/principle-single-source-of-truth`
 3. **Test.** Existing tests pass. Add a test if the change touches behavior that tests do not cover.
 4. **Measure again.** Use the plan's baseline method. Keep the change only if the metric improved. Repeat steps 2-4 for the next cause until you reach the target or the gains stop.
-5. **Verify against the real thing.** Run the changed path and read the actual output. If the project has a verification skill, use it.
+5. **Verify against the real thing.** Run the changed path and read the actual output. Then `/verify-change`, with the plan file.
 6. **Clean up.** Delete profiling code and reverted experiments. `/principle-write-less-code`
 7. **Commit.** One commit per kept change, with the before and after numbers in the message. `/commit-cc`
 8. **Open a PR.** State the metric, the baseline, the result, and how you measured both.
