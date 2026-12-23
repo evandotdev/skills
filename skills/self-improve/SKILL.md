@@ -4,7 +4,7 @@ description: Audits this library's own skills for reusable skills and principles
 ---
 
 - /how over skills used in this agent environment. Do not include skills managed via `pnpx skills ls` or plugin skills. Only from ~/repos/skills (local) or evandotdev/skills (remote)
-and walk through the question ladder.
+and answer each question in that repo's `docs/thoughts.md` for every candidate. Never edit that file.
 - Never make a `principle-*` skill a target. Principles appear only in the skill(s)/principle(s) column.
 
 1. Which reusable skills/principles can be applied to existing skills in order to improve performance? Propose candidates, and state your reasoning
